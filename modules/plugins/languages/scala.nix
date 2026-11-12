@@ -48,6 +48,12 @@ in {
         default = ["metals"];
       };
 
+      filetypes = mkOption {
+        type = listOf str;
+        default = ["scala" "sbt" "java"];
+        description = "Filetypes to attach to. Note: metals has basic Java support, but it should be disabled if nvim-jdtls is used.";
+      };
+
       extraMappings = {
         listCommands = mkMappingOption "List Metals commands" "<leader>lc";
       };
@@ -148,7 +154,7 @@ in {
 
             vim.api.nvim_create_autocmd('FileType', {
                 group = lsp_group,
-                pattern = {'java', 'scala', 'sbt'},
+                pattern = ${toLuaObject cfg.lsp.filetypes},
                 callback = function()
                     require('metals').initialize_or_attach(metals_config)
                 end,
