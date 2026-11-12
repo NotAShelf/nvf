@@ -5,13 +5,14 @@
   ...
 }: let
   inherit (lib.generators) mkLuaInline;
+  inherit (lib.lists) optionals;
   inherit (lib.modules) mkIf mkMerge;
   inherit (lib.nvim.dag) entryAfter;
   inherit (lib.nvim.lua) toLuaObject;
   inherit (lib.nvim.types) mkGrammarOption luaInline;
   inherit (lib.options) mkOption mkEnableOption mkPackageOption literalExpression;
   inherit (lib.strings) optionalString;
-  inherit (lib.types) attrsOf anything bool;
+  inherit (lib.types) attrsOf anything bool listOf str;
   mkMappingOption = config.vim.lib.mkMappingOption "Metals";
 
   listCommandsAction =
@@ -50,7 +51,8 @@ in {
 
       filetypes = mkOption {
         type = listOf str;
-        default = ["scala" "sbt" "java"];
+        default = ["scala" "sbt"] ++ optionals (! config.vim.languages.java.enable) ["java"];
+        defaultText = literalExpression ''["scala" "sbt"] ++ optionals (! config.vim.languages.java.enable) ["java"]'';
         description = "Filetypes to attach to. Note: metals has basic Java support, but it should be disabled if nvim-jdtls is used.";
       };
 
