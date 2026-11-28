@@ -29,6 +29,7 @@ in {
     ./gleam.nix
     ./glsl.nix
     ./go.nix
+    ./graphql.nix
     ./haskell.nix
     ./hcl.nix
     ./helm.nix
