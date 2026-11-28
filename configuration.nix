@@ -128,6 +128,7 @@ isMaximal: {
       powershell.enable = false;
       protobuf.enable = false;
       zsh.enable = false;
+      graphql.enable = false;
 
       # Nim LSP is broken on Darwin and therefore
       # should be disabled by default. Users may still enable
