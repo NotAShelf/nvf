@@ -1,70 +1,3 @@
-<div class="option" id="option-vim.opts.cursorlineopt">
-  <h3 class="option-name">
-    <a href="#option-vim.opts.cursorlineopt" class="option-anchor">vim.opts.cursorlineopt</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Highlight the text line of the cursor with CursorLine hl-CursorLine</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>one of "line", "screenline", "number", "both"</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">line</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/wrapper/rc/options.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/wrapper/rc/options.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-vim.opts.mouse">
-  <h3 class="option-name">
-    <a href="#option-vim.opts.mouse" class="option-anchor">vim.opts.mouse</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Set modes for mouse support.</p>
-<ul>
-<li>n - normal</li>
-<li>v - visual</li>
-<li>i - insert</li>
-<li>c - command-line</li>
-<li>h - all modes when editing a help file</li>
-<li>a - all modes</li>
-<li>r - for hit-enter and more-prompt prompt</li>
-</ul>
-<p>This option takes a string to ensure proper conversion to the corresponding Lua type.
-As such, we do not check the value passed to this option. Please ensure that any value
-that is set here is a valid value as per <a href="https://neovim.io/doc/user/options.html#'mouse'%22">neovim documentation</a>.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">nvi</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">a</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/wrapper/rc/options.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/wrapper/rc/options.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-vim.opts.shiftwidth">
-  <h3 class="option-name">
-    <a href="#option-vim.opts.shiftwidth" class="option-anchor">vim.opts.shiftwidth</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Number of spaces to use for each step of (auto)indent. Used for
-<code class="nixos-option">cindent</code>, <code>&gt;&gt;</code>, <code>&lt;&lt;</code>, etc.</p>
-<p>When zero the <code class="nixos-option">tabstop</code> value will be used.</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>signed integer</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">8</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/wrapper/rc/options.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/wrapper/rc/options.nix&gt;</a></code></dd>
-  </dl>
-</div>
 <div class="option" id="option-vim.opts.signcolumn">
   <h3 class="option-name">
     <a href="#option-vim.opts.signcolumn" class="option-anchor">vim.opts.signcolumn</a>
@@ -1841,6 +1774,57 @@ option.</p>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
     <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">c</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/statusline/lualine/lualine.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/statusline/lualine/lualine.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-vim.statusline.lualine.integrations.breadcrumbs.navbuddy.mappings.delete">
+  <h3 class="option-name">
+    <a href="#option-vim.statusline.lualine.integrations.breadcrumbs.navbuddy.mappings.delete" class="option-anchor">vim.statusline.lualine.integrations.breadcrumbs.navbuddy.mappings.delete</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Delete the node. [Navbuddy]</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">d</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/statusline/lualine/lualine.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/statusline/lualine/lualine.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-vim.statusline.lualine.integrations.breadcrumbs.navbuddy.mappings.foldCreate">
+  <h3 class="option-name">
+    <a href="#option-vim.statusline.lualine.integrations.breadcrumbs.navbuddy.mappings.foldCreate" class="option-anchor">vim.statusline.lualine.integrations.breadcrumbs.navbuddy.mappings.foldCreate</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Create a new fold of the node. [Navbuddy]</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">f</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/statusline/lualine/lualine.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/statusline/lualine/lualine.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-vim.statusline.lualine.integrations.breadcrumbs.navbuddy.mappings.foldDelete">
+  <h3 class="option-name">
+    <a href="#option-vim.statusline.lualine.integrations.breadcrumbs.navbuddy.mappings.foldDelete" class="option-anchor">vim.statusline.lualine.integrations.breadcrumbs.navbuddy.mappings.foldDelete</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Delete the current fold of the node. [Navbuddy]</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">F</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">

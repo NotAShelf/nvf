@@ -1,54 +1,3 @@
-<div class="option" id="option-vim.tabline.nvimBufferline.setupOpts.options.buffer_close_icon">
-  <h3 class="option-name">
-    <a href="#option-vim.tabline.nvimBufferline.setupOpts.options.buffer_close_icon" class="option-anchor">vim.tabline.nvimBufferline.setupOpts.options.buffer_close_icon</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Icon for close button</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">&nbsp;󰅖&nbsp;</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code>vim.tabline.nvimBufferline.setupOpts.options.buffer_close_icon</code></dd>
-  </dl>
-</div>
-<div class="option" id="option-vim.tabline.nvimBufferline.setupOpts.options.close_command">
-  <h3 class="option-name">
-    <a href="#option-vim.tabline.nvimBufferline.setupOpts.options.close_command" class="option-anchor">vim.tabline.nvimBufferline.setupOpts.options.close_command</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Command to run when closing a buffer</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>string or (luaInline)</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">_type</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">lua-inline</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">expr</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">''</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;function(bufnum)</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;require("bufdelete").bufdelete(bufnum,&nbsp;false)</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;end</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;</span><span style="color:rgb(152,195,121);">''</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code>vim.tabline.nvimBufferline.setupOpts.options.close_command</code></dd>
-  </dl>
-</div>
-<div class="option" id="option-vim.tabline.nvimBufferline.setupOpts.options.close_icon">
-  <h3 class="option-name">
-    <a href="#option-vim.tabline.nvimBufferline.setupOpts.options.close_icon" class="option-anchor">vim.tabline.nvimBufferline.setupOpts.options.close_icon</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Icon for close button</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">&nbsp;&nbsp;</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code>vim.tabline.nvimBufferline.setupOpts.options.close_icon</code></dd>
-  </dl>
-</div>
 <div class="option" id="option-vim.tabline.nvimBufferline.setupOpts.options.color_icons">
   <h3 class="option-name">
     <a href="#option-vim.tabline.nvimBufferline.setupOpts.options.color_icons" class="option-anchor">vim.tabline.nvimBufferline.setupOpts.options.color_icons</a>
@@ -1759,5 +1708,58 @@ in the docs.</p>
   </dl>
   <dl class="option-details option-sources">
     <dt>Declared in</dt><dd class="option-value"><code>vim.terminal.toggleterm.setupOpts.direction</code></dd>
+  </dl>
+</div>
+<div class="option" id="option-vim.terminal.toggleterm.setupOpts.size">
+  <h3 class="option-name">
+    <a href="#option-vim.terminal.toggleterm.setupOpts.size" class="option-anchor">vim.terminal.toggleterm.setupOpts.size</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Integer or Lua function which is passed to the current terminal</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>(luaInline) or signed integer</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(97,175,239);">mkLuaInline</span>&nbsp;<span style="color:rgb(152,195,121);">''</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;</span><span style="color:rgb(198,120,221);">function</span><span style="color:rgb(132,139,152);">(</span><span style="color:rgb(232,102,113);">term</span><span style="color:rgb(132,139,152);">)</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:rgb(198,120,221);">if</span><span style="color:rgb(152,195,121);">&nbsp;</span><span style="color:rgb(232,102,113);">term</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">direction</span><span style="color:rgb(152,195,121);">&nbsp;</span><span style="color:rgb(171,178,191);">==</span><span style="color:rgb(152,195,121);">&nbsp;</span><span style="color:rgb(152,195,121);">"horizontal"</span><span style="color:rgb(152,195,121);">&nbsp;</span><span style="color:rgb(198,120,221);">then</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:rgb(198,120,221);">return</span><span style="color:rgb(152,195,121);">&nbsp;</span><span style="color:rgb(209,154,102);">15</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:rgb(198,120,221);">elseif</span><span style="color:rgb(152,195,121);">&nbsp;</span><span style="color:rgb(232,102,113);">term</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">direction</span><span style="color:rgb(152,195,121);">&nbsp;</span><span style="color:rgb(171,178,191);">==</span><span style="color:rgb(152,195,121);">&nbsp;</span><span style="color:rgb(152,195,121);">"vertical"</span><span style="color:rgb(152,195,121);">&nbsp;</span><span style="color:rgb(198,120,221);">then</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:rgb(198,120,221);">return</span><span style="color:rgb(152,195,121);">&nbsp;</span><span style="color:rgb(171,178,191);">vim</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">o</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">columns</span><span style="color:rgb(152,195,121);">&nbsp;</span><span style="color:rgb(171,178,191);">*</span><span style="color:rgb(152,195,121);">&nbsp;</span><span style="color:rgb(209,154,102);">0.4</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:rgb(198,120,221);">end</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;</span><span style="color:rgb(198,120,221);">end</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">''</span><br></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code>vim.terminal.toggleterm.setupOpts.size</code></dd>
+  </dl>
+</div>
+<div class="option" id="option-vim.terminal.toggleterm.setupOpts.winbar.enabled">
+  <h3 class="option-name">
+    <a href="#option-vim.terminal.toggleterm.setupOpts.winbar.enabled" class="option-anchor">vim.terminal.toggleterm.setupOpts.winbar.enabled</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to enable winbar in terminal.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">true</span></code></pre></body></html>
+</body></html></dd>
+    <dt>Example</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">true</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code>vim.terminal.toggleterm.setupOpts.winbar.enabled</code></dd>
+  </dl>
+</div>
+<div class="option" id="option-vim.terminal.toggleterm.setupOpts.winbar.name_formatter">
+  <h3 class="option-name">
+    <a href="#option-vim.terminal.toggleterm.setupOpts.winbar.name_formatter" class="option-anchor">vim.terminal.toggleterm.setupOpts.winbar.name_formatter</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Winbar formatter function.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>luaInline</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(97,175,239);">mkLuaInline</span>&nbsp;<span style="color:rgb(152,195,121);">''</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;</span><span style="color:rgb(198,120,221);">function</span><span style="color:rgb(132,139,152);">(</span><span style="color:rgb(232,102,113);">term</span><span style="color:rgb(132,139,152);">)</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:rgb(198,120,221);">return</span><span style="color:rgb(152,195,121);">&nbsp;</span><span style="color:rgb(232,102,113);">term</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">name</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;</span><span style="color:rgb(198,120,221);">end</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">''</span><br></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code>vim.terminal.toggleterm.setupOpts.winbar.name_formatter</code></dd>
   </dl>
 </div>
