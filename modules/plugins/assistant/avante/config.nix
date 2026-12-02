@@ -10,6 +10,8 @@ in {
   config = mkIf cfg.enable {
     vim = {
       startPlugins = [
+        "mega-cmdparse"
+        "mega-logging"
         "plenary-nvim"
         "dressing-nvim"
         "nui-nvim"
