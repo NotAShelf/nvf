@@ -78,7 +78,7 @@ in {
           function()
             if vim.b.nvf_format_save == nil and not vim.g.nvf_format_save then
               return
-            elseif vim.b.nvf_format_save then
+            elseif vim.b.nvf_format_save == false then
               return
             else
               return {lsp_format = "fallback", timeout_ms = 500}
@@ -105,7 +105,7 @@ in {
             function()
               if vim.b.nvf_format_save == nil and not vim.g.nvf_format_save then
                 return
-              elseif vim.b.nvf_format_save then
+              elseif vim.b.nvf_format_save == false then
                 return
               else
                 return ${toLuaObject defaultFormatAfterSaveOpts}
