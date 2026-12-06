@@ -13,4 +13,5 @@
   attrsets = import ./attrsets.nix {inherit lib;};
   lua = import ./lua.nix {inherit lib;};
   neovimConfiguration = import ../modules {inherit self inputs lib;};
+  meta = import ./meta.nix {inherit lib;};
 }
