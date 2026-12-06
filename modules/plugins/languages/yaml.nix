@@ -13,7 +13,7 @@
   cfg = config.vim.languages.yaml;
 
   defaultServers = ["yaml-language-server"];
-  servers = ["yaml-language-server" "gitlab-ci-ls"];
+  servers = ["yaml-language-server" "gitlab-ci-ls" "shopware-lsp"];
 
   defaultFormat = ["prettier"];
   formats = ["prettier" "deno" "injected"];
