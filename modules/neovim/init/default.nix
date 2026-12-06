@@ -12,5 +12,6 @@
     ./mappings.nix
     ./spellcheck.nix
     ./util.nix
+    ./vendor.nix
   ];
 }
