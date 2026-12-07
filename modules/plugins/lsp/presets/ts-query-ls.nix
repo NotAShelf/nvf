@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.ts-query-ls;
 in {
@@ -18,9 +18,12 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.ts-query-ls = {
-      enable = true;
-      cmd = [(getExe pkgs.ts_query_ls)];
+    vim = {
+      vendor.executables.checks = [pkgs.ts_query_ls.meta.mainProgram];
+      lsp.servers.ts-query-ls = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.ts_query_ls)];
+      };
     };
   };
 }

@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.millet;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.millet = {
-      enable = true;
-      cmd = [(getExe pkgs.millet)];
-      root_markers = [".git" "millet.toml"];
+    vim = {
+      vendor.executables.checks = [pkgs.millet.meta.mainProgram];
+      lsp.servers.millet = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.millet)];
+        root_markers = [".git" "millet.toml"];
+      };
     };
   };
 }

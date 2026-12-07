@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.powershell-editor-services;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.powershell-editor-services = {
-      enable = true;
-      cmd = [(getExe pkgs.powershell-editor-services) "-LogLevel" "Error" "-Stdio"];
-      root_markers = [".git"];
+    vim = {
+      vendor.executables.checks = [pkgs.powershell-editor-services.meta.mainProgram];
+      lsp.servers.powershell-editor-services = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.powershell-editor-services) "-LogLevel" "Error" "-Stdio"];
+        root_markers = [".git"];
+      };
     };
   };
 }

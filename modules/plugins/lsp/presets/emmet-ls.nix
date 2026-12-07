@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.emmet-ls;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.emmet-ls = {
-      enable = true;
-      cmd = [(getExe pkgs.emmet-ls) "--stdio"];
-      root_markers = [".git"];
+    vim = {
+      vendor.executables.checks = [pkgs.emmet-ls.meta.mainProgram];
+      lsp.servers.emmet-ls = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.emmet-ls) "--stdio"];
+        root_markers = [".git"];
+      };
     };
   };
 }

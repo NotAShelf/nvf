@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.glsl_analyzer;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.glsl_analyzer = {
-      enable = true;
-      cmd = [(getExe pkgs.glsl_analyzer)];
-      root_markers = [".git"];
+    vim = {
+      vendor.executables.checks = [pkgs.glsl_analyzer.meta.mainProgram];
+      lsp.servers.glsl_analyzer = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.glsl_analyzer)];
+        root_markers = [".git"];
+      };
     };
   };
 }
