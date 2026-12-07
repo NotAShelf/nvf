@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.awk-language-server;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.awk-language-server = {
-      enable = true;
-      cmd = [(getExe pkgs.awk-language-server)];
-      root_markers = [".git"];
+    vim = {
+      vendor.executables.checks = [pkgs.awk-language-server.meta.mainProgram];
+      lsp.servers.awk-language-server = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.awk-language-server)];
+        root_markers = [".git"];
+      };
     };
   };
 }

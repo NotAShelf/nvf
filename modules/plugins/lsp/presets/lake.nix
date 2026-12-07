@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe';
+  inherit (lib.nvim.meta) getVendorExe';
 
   cfg = config.vim.lsp.presets.lake;
 in {
@@ -19,10 +19,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.lake = {
-      enable = true;
-      cmd = [(getExe' pkgs.lean4 "lake") "serve" "--"];
-      root_markers = ["lakefile.lean" "lakefile.toml" "lean-toolchain" ".git"];
+    vim = {
+      vendor.executables.checks = ["lake"];
+      lsp.servers.lake = {
+        enable = true;
+        cmd = [(getVendorExe' config pkgs pkgs.lean4 "lake") "serve" "--"];
+        root_markers = ["lakefile.lean" "lakefile.toml" "lean-toolchain" ".git"];
+      };
     };
   };
 }

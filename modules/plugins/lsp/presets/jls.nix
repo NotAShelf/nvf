@@ -7,7 +7,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.jls;
 in {
@@ -19,19 +19,22 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.jls = {
-      enable = true;
-      cmd = [(getExe (inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.jls))];
-      root_markers = [
-        ".git"
-        ".java-version"
-        "pom.xml"
-        "build.xml"
-        "build.gradle"
-        "build.gradle.kts"
-        "settings.gradle"
-        "settings.gradle.kts"
-      ];
+    vim = {
+      vendor.executables.checks = [inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.jls.meta.mainProgram];
+      lsp.servers.jls = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs (inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.jls))];
+        root_markers = [
+          ".git"
+          ".java-version"
+          "pom.xml"
+          "build.xml"
+          "build.gradle"
+          "build.gradle.kts"
+          "settings.gradle"
+          "settings.gradle.kts"
+        ];
+      };
     };
   };
 }
