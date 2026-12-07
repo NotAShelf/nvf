@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.docker-language-server;
 in {
@@ -18,19 +18,22 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.docker-language-server = {
-      enable = true;
-      cmd = [(getExe pkgs.docker-language-server) "start" "--stdio"];
-      root_markers = [
-        ".git"
-        "Dockerfile"
-        "docker-compose.yaml"
-        "docker-compose.yml"
-        "compose.yaml"
-        "compose.yml"
-        "docker-bake.json"
-        "docker-bake.hcl"
-      ];
+    vim = {
+      vendor.executables.checks = [pkgs.docker-language-server.meta.mainProgram];
+      lsp.servers.docker-language-server = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.docker-language-server) "start" "--stdio"];
+        root_markers = [
+          ".git"
+          "Dockerfile"
+          "docker-compose.yaml"
+          "docker-compose.yml"
+          "compose.yaml"
+          "compose.yml"
+          "docker-bake.json"
+          "docker-bake.hcl"
+        ];
+      };
     };
   };
 }

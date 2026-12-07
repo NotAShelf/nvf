@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.intelephense;
 in {
@@ -24,10 +24,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.intelephense = {
-      enable = true;
-      cmd = [(getExe pkgs.intelephense) "--stdio"];
-      root_markers = [".git"];
+    vim = {
+      vendor.executables.checks = [pkgs.intelephense.meta.mainProgram];
+      lsp.servers.intelephense = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.intelephense) "--stdio"];
+        root_markers = [".git"];
+      };
     };
   };
 }

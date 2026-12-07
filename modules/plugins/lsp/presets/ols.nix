@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
 
   cfg = config.vim.lsp.presets.ols;
@@ -19,14 +19,17 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.ols = {
-      enable = true;
-      cmd = [(getExe pkgs.ols)];
-      root_dir = mkLuaInline ''
-        function(bufnr, on_dir)
-          local fname = vim.api.nvim_buf_get_name(bufnr)
-          on_dir(util.root_pattern('ols.json', '.git', '*.odin')(fname))
-        end'';
+    vim = {
+      vendor.executables.checks = [pkgs.ols.meta.mainProgram];
+      lsp.servers.ols = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.ols)];
+        root_dir = mkLuaInline ''
+          function(bufnr, on_dir)
+            local fname = vim.api.nvim_buf_get_name(bufnr)
+            on_dir(util.root_pattern('ols.json', '.git', '*.odin')(fname))
+          end'';
+      };
     };
   };
 }

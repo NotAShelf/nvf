@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.protols;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.protols = {
-      enable = true;
-      cmd = [(getExe pkgs.protols) "--stdio"];
-      root_markers = ["protols.toml" ".git"];
+    vim = {
+      vendor.executables.checks = [pkgs.protols.meta.mainProgram];
+      lsp.servers.protols = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.protols) "--stdio"];
+        root_markers = ["protols.toml" ".git"];
+      };
     };
   };
 }

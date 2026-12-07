@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.pyrefly;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.pyrefly = {
-      enable = true;
-      cmd = [(getExe pkgs.pyrefly) "lsp"];
-      root_markers = [".git" "pyrefly.toml"];
+    vim = {
+      vendor.executables.checks = [pkgs.pyrefly.meta.mainProgram];
+      lsp.servers.pyrefly = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.pyrefly) "lsp"];
+        root_markers = [".git" "pyrefly.toml"];
+      };
     };
   };
 }
