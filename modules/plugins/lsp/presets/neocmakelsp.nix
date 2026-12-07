@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.neocmakelsp;
 in {
@@ -18,12 +18,15 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.neocmakelsp = {
-      enable = true;
-      cmd = [(getExe pkgs.neocmakelsp) "stdio"];
-      root_markers = [".git" ".gersemirc"];
-      capabilities = {
-        textDocument.completion.completionItem.snippetSupport = true;
+    vim = {
+      vendor.executables.checks = [pkgs.neocmakelsp.meta.mainProgram];
+      lsp.servers.neocmakelsp = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.neocmakelsp) "stdio"];
+        root_markers = [".git" ".gersemirc"];
+        capabilities = {
+          textDocument.completion.completionItem.snippetSupport = true;
+        };
       };
     };
   };

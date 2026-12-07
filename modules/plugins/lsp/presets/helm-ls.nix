@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.helm-ls;
 in {
@@ -18,13 +18,16 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.helm-ls = {
-      enable = true;
-      cmd = [(getExe pkgs.helm-ls) "serve"];
-      root_markers = [".git" "Chart.yaml"];
-      capabilities = {
-        didChangeWatchedFiles = {
-          dynamicRegistration = true;
+    vim = {
+      vendor.executables.checks = [pkgs.helm-ls.meta.mainProgram];
+      lsp.servers.helm-ls = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.helm-ls) "serve"];
+        root_markers = [".git" "Chart.yaml"];
+        capabilities = {
+          didChangeWatchedFiles = {
+            dynamicRegistration = true;
+          };
         };
       };
     };

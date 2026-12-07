@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.clojure-lsp;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.clojure-lsp = {
-      enable = true;
-      cmd = [(getExe pkgs.clojure-lsp)];
-      root_markers = [".git" "project.clj"];
+    vim = {
+      vendor.executables.checks = [pkgs.clojure-lsp.meta.mainProgram];
+      lsp.servers.clojure-lsp = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.clojure-lsp)];
+        root_markers = [".git" "project.clj"];
+      };
     };
   };
 }

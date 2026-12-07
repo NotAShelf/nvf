@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.rumdl;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.rumdl = {
-      enable = true;
-      cmd = [(getExe pkgs.rumdl) "server"];
-      root_markers = [".git" ".rumdl.toml" "rumdl.toml" ".config/rumdl.toml" "pyproject.toml"];
+    vim = {
+      vendor.executables.checks = [pkgs.rumdl.meta.mainProgram];
+      lsp.servers.rumdl = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.rumdl) "server"];
+        root_markers = [".git" ".rumdl.toml" "rumdl.toml" ".config/rumdl.toml" "pyproject.toml"];
+      };
     };
   };
 }
