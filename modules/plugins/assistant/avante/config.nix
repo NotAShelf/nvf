@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: let
   inherit (lib.modules) mkIf;
@@ -16,8 +17,8 @@ in {
       ];
 
       lazy.plugins = {
-        avante-nvim = {
-          package = "avante-nvim";
+        "avante.nvim" = {
+          package = pkgs.vimPlugins.avante-nvim;
           setupModule = "avante";
           inherit (cfg) setupOpts;
           event = ["DeferredUIEnter"];

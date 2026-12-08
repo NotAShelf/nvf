@@ -39,19 +39,6 @@
       "url": "https://github.com/VidocqH/auto-indent.nvim/archive/46801cf8857d42a20a73c40b0a5d3dfe8b2b6192.tar.gz",
       "hash": "sha256-dubpVupLfc81Jvb4woSQ63n2+VsJCRjnvDzkFTQE2MQ="
     },
-    "avante-nvim": {
-      "type": "Git",
-      "repository": {
-        "type": "GitHub",
-        "owner": "yetone",
-        "repo": "avante.nvim"
-      },
-      "branch": "main",
-      "submodules": false,
-      "revision": "421209b946d208b2ab27ca95378c2b0073188ae6",
-      "url": "https://github.com/yetone/avante.nvim/archive/421209b946d208b2ab27ca95378c2b0073188ae6.tar.gz",
-      "hash": "sha256-nAVPe7mwHNtTbEMkPDamRJd6OYz8N35TBKMPB9lFKpI="
-    },
     "base16": {
       "type": "Git",
       "repository": {
