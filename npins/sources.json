@@ -1189,6 +1189,38 @@
       "url": "https://github.com/oclay1st/maven.nvim/archive/fc1ff4e36fe6b82886c8231e1d42060aa281419a.tar.gz",
       "hash": "sha256-V4dRepF0mapgZGF8mz5s/LL7HVwn823XErdzhemZKKE="
     },
+    "mega-cmdparse": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "ColinKennedy",
+        "repo": "mega.cmdparse"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v1.2.1",
+      "revision": "6eafaaec19e8c99717f099df8542a0275be258d6",
+      "url": "https://api.github.com/repos/ColinKennedy/mega.cmdparse/tarball/refs/tags/v1.2.1",
+      "hash": "sha256-CwsAxuRnhrGqzmWfPEW0ZX4ohWZ7bNpCYbKYCpDLw60="
+    },
+    "mega-logging": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "ColinKennedy",
+        "repo": "mega.logging"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v1.1.6",
+      "revision": "194ad8c300186e73c3eb1ebeb3ede42eb219be3b",
+      "url": "https://api.github.com/repos/ColinKennedy/mega.logging/tarball/refs/tags/v1.1.6",
+      "hash": "sha256-hV7uJyu0XszGLOvcRcDNDE9P6d8GTxBX+la1lQVxx2s="
+    },
     "mellow": {
       "type": "Git",
       "repository": {
