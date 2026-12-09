@@ -24,7 +24,7 @@
       inherit (lib.nvim) neovimConfiguration;
     };
 
-    inherit (lib.importJSON ./npins/sources.json) pins;
+    pins = import ./.tack;
 
     homeModules = {
       nvf = import ./flake/modules/home-manager.nix {inherit lib inputs;};
@@ -161,7 +161,7 @@
           deadnix # dead code finder
 
           # So that we can interact with plugin sources
-          npins
+          tack
 
           # Formatters
           alejandra
