@@ -18,6 +18,10 @@
   usingBlinkCmp = config.vim.autocomplete.blink-cmp.enable;
   conformCfg = config.vim.formatter.conform-nvim;
   conformFormatOnSave = conformCfg.enable && conformCfg.setupOpts.format_on_save != null;
+  formatAction =
+    if conformCfg.enable
+    then "function() require('conform').format({ lsp_format = 'fallback' }) end"
+    else "vim.lsp.buf.format";
 
   augroup = "nvf_lsp";
   mappingDefinitions = options.vim.lsp.mappings;
@@ -62,7 +66,9 @@ in {
           desc = "LSP on-attach create format on save autocmd";
           callback = mkLuaInline ''
             function(ev)
-              if vim.b.disableFormatSave or not vim.g.formatsave then
+              if vim.b.nvf_format_save == nil and not vim.g.nvf_format_save then
+                return
+              elseif vim.b.nvf_format_save == false then
                 return
               end
 
@@ -95,7 +101,7 @@ in {
         });
 
       pluginRC.lsp-setup = entryBefore ["autocmds"] ''
-        vim.g.formatsave = ${boolToString cfg.formatOnSave};
+        vim.g.nvf_format_save = ${boolToString cfg.formatOnSave};
 
         local attach_keymaps = function(client, bufnr)
           ${mkBinding mappings.goToDeclaration "vim.lsp.buf.declaration"}
@@ -142,8 +148,16 @@ in {
           ${mkBinding mappings.signatureHelp "vim.lsp.buf.signature_help"}
           ${mkBinding mappings.renameSymbol "vim.lsp.buf.rename"}
           ${mkBinding mappings.codeAction "vim.lsp.buf.code_action"}
-          ${mkBinding mappings.format "vim.lsp.buf.format"}
-          ${mkBinding mappings.toggleFormatOnSave "function() vim.b.disableFormatSave = not vim.b.disableFormatSave end"}
+          ${mkBinding mappings.format formatAction}
+          ${mkBinding mappings.toggleFormatOnSave ''
+          function()
+            if vim.b.nvf_format_save == nil then
+              vim.b.nvf_format_save = not vim.g.nvf_format_save
+            else
+              vim.b.nvf_format_save = not vim.b.nvf_format_save
+            end
+          end
+        ''}
         end
 
         default_on_attach = function(client, bufnr)

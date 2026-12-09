@@ -24,10 +24,12 @@ in {
     ./fish.nix
     ./fluent.nix
     ./fsharp.nix
+    ./gdscript.nix
     ./gettext.nix
     ./gleam.nix
     ./glsl.nix
     ./go.nix
+    ./graphql.nix
     ./haskell.nix
     ./hcl.nix
     ./helm.nix
@@ -53,6 +55,8 @@ in {
     ./odin.nix
     ./openscad.nix
     ./php.nix
+    ./powershell.nix
+    ./protobuf.nix
     ./pug.nix
     ./python.nix
     ./qml.nix

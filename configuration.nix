@@ -96,6 +96,7 @@ isMaximal: {
       fish.enable = false;
       fluent.enable = false;
       fsharp.enable = false;
+      gdscript.enable = false;
       gettext.enable = false;
       gleam.enable = false;
       glsl.enable = false;
@@ -123,8 +124,11 @@ isMaximal: {
       twig.enable = false;
       vala.enable = false;
       vue.enable = false;
-      zsh.enable = false;
       http.enable = false;
+      powershell.enable = false;
+      protobuf.enable = false;
+      zsh.enable = false;
+      graphql.enable = false;
 
       # Nim LSP is broken on Darwin and therefore
       # should be disabled by default. Users may still enable
@@ -136,6 +140,8 @@ isMaximal: {
 
     visuals = {
       nvim-scrollbar.enable = isMaximal;
+      neoscroll-nvim.enable = false;
+      twilight-nvim.enable = false;
       satellite-nvim.enable = false;
       nvim-web-devicons.enable = true;
       nvim-cursorline.enable = true;
@@ -153,7 +159,6 @@ isMaximal: {
     statusline = {
       lualine = {
         enable = true;
-        theme = "catppuccin";
 
         integrations.breadcrumbs = {
           vanilla.enable = !isMaximal;
@@ -229,6 +234,9 @@ isMaximal: {
 
     utility = {
       ccc.enable = false;
+      smart-paste-nvim.enable = false;
+      guess-indent-nvim.enable = false;
+      auto-indent-nvim.enable = false;
       vim-wakatime.enable = false;
       diffview-nvim.enable = true;
       yanky-nvim.enable = false;
