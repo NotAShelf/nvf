@@ -38,7 +38,7 @@ in
     };
 
     mvnJdk = jdk;
-    mvnHash = "sha256-PNBuentUs+bv7IKK1mg9ZbisW7FtsENX/0bpkJ6qa6w=";
+    mvnHash = "sha256-2HEZClbtiFAWuR8aIgaW1nMl05aI/tShnQFBptamfKQ=";
 
     # Upstream test sources do not compile as of 0.9.0.
     mvnParameters = "-Dmaven.test.skip=true";
