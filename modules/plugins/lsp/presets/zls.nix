@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.zls;
 in {
@@ -18,11 +18,14 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.zls = {
-      enable = true;
-      cmd = [(getExe pkgs.zls)];
-      root_markers = [".git" "zls.json"];
-      workspace_required = false;
+    vim = {
+      vendor.executables.checks = [pkgs.zls.meta.mainProgram];
+      lsp.servers.zls = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.zls)];
+        root_markers = [".git" "zls.json"];
+        workspace_required = false;
+      };
     };
   };
 }

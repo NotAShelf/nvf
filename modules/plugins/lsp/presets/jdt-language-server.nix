@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
   inherit (lib.nvim.dag) entryBefore;
 
@@ -21,11 +21,12 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
+      vendor.executables.checks = [pkgs.jdt-language-server.meta.mainProgram];
       lsp.servers.jdt-language-server = {
         enable = true;
         cmd = mkLuaInline ''
           {
-            '${getExe pkgs.jdt-language-server}',
+            '${getVendorExe config pkgs pkgs.jdt-language-server}',
             '-configuration',
             get_jdtls_config_dir(),
             '-data',

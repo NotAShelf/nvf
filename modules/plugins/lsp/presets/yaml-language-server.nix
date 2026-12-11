@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.yaml-language-server;
 in {
@@ -18,15 +18,18 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.yaml-language-server = {
-      enable = true;
-      cmd = [(getExe pkgs.yaml-language-server) "--stdio"];
-      root_markers = [".git"];
-      settings = {
-        # https://github.com/redhat-developer/vscode-redhat-telemetry#how-to-disable-telemetry-reporting
-        redhat = {
-          telemetry = {
-            enabled = false;
+    vim = {
+      vendor.executables.checks = [pkgs.yaml-language-server.meta.mainProgram];
+      lsp.servers.yaml-language-server = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.yaml-language-server) "--stdio"];
+        root_markers = [".git"];
+        settings = {
+          # https://github.com/redhat-developer/vscode-redhat-telemetry#how-to-disable-telemetry-reporting
+          redhat = {
+            telemetry = {
+              enabled = false;
+            };
           };
         };
       };

@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.jq-lsp;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.jq-lsp = {
-      enable = true;
-      cmd = [(getExe pkgs.jq-lsp)];
-      root_markers = [".git"];
+    vim = {
+      vendor.executables.checks = [pkgs.jq-lsp.meta.mainProgram];
+      lsp.servers.jq-lsp = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.jq-lsp)];
+        root_markers = [".git"];
+      };
     };
   };
 }

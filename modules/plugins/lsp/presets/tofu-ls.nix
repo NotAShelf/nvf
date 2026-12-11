@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.tofu-ls;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.tofu-ls = {
-      enable = true;
-      cmd = [(getExe pkgs.tofu-ls) "serve"];
-      root_markers = [".git"];
+    vim = {
+      vendor.executables.checks = [pkgs.tofu-ls.meta.mainProgram];
+      lsp.servers.tofu-ls = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.tofu-ls) "serve"];
+        root_markers = [".git"];
+      };
     };
   };
 }

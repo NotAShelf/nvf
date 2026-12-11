@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.zuban;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.zuban = {
-      enable = true;
-      cmd = [(getExe pkgs.zuban) "server"];
-      root_markers = [".git"];
+    vim = {
+      vendor.executables.checks = [pkgs.zuban.meta.mainProgram];
+      lsp.servers.zuban = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.zuban) "server"];
+        root_markers = [".git"];
+      };
     };
   };
 }

@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.sqls;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.sqls = {
-      enable = true;
-      cmd = [(getExe pkgs.sqls)];
-      root_markers = ["config.yml"];
+    vim = {
+      vendor.executables.checks = [pkgs.sqls.meta.mainProgram];
+      lsp.servers.sqls = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.sqls)];
+        root_markers = ["config.yml"];
+      };
     };
   };
 }

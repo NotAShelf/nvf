@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe';
+  inherit (lib.nvim.meta) getVendorExe';
 
   cfg = config.vim.lsp.presets.vscode-css-language-server;
 in {
@@ -18,15 +18,18 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.vscode-css-language-server = {
-      enable = true;
-      cmd = [(getExe' pkgs.vscode-langservers-extracted "vscode-css-language-server") "--stdio"];
-      root_markers = [".git" "package.json"];
-      init_options = {provideFormatter = true;};
-      settings = {
-        css.validate = true;
-        scss.validate = true;
-        less.validate = true;
+    vim = {
+      vendor.executables.checks = ["vscode-css-language-server"];
+      lsp.servers.vscode-css-language-server = {
+        enable = true;
+        cmd = [(getVendorExe' config pkgs pkgs.vscode-langservers-extracted "vscode-css-language-server") "--stdio"];
+        root_markers = [".git" "package.json"];
+        init_options = {provideFormatter = true;};
+        settings = {
+          css.validate = true;
+          scss.validate = true;
+          less.validate = true;
+        };
       };
     };
   };

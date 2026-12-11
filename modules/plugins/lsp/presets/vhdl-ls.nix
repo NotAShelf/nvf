@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.vhdl-ls;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.vhdl-ls = {
-      enable = true;
-      cmd = [(getExe pkgs.vhdl-ls)];
-      root_markers = [".git" "vhdl_ls.toml"];
+    vim = {
+      vendor.executables.checks = [pkgs.vhdl-ls.meta.mainProgram];
+      lsp.servers.vhdl-ls = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.vhdl-ls)];
+        root_markers = [".git" "vhdl_ls.toml"];
+      };
     };
   };
 }

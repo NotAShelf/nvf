@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.phpactor;
 in {
@@ -18,11 +18,14 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.phpactor = {
-      enable = true;
-      cmd = [(getExe pkgs.phpactor) "language-server"];
-      root_markers = [".git" ".phpactor.json" ".phpactor.yml"];
-      workspace_required = true;
+    vim = {
+      vendor.executables.checks = [pkgs.phpactor.meta.mainProgram];
+      lsp.servers.phpactor = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.phpactor) "language-server"];
+        root_markers = [".git" ".phpactor.json" ".phpactor.yml"];
+        workspace_required = true;
+      };
     };
   };
 }

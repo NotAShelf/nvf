@@ -7,7 +7,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.stimulus-language-server;
 in {
@@ -19,11 +19,14 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.stimulus-language-server = {
-      enable = true;
-      cmd = [(getExe inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.stimulus-language-server) "--stdio"];
-      root_markers = [".git"];
-      workspace_required = true;
+    vim = {
+      vendor.executables.checks = [inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.stimulus-language-server.meta.mainProgram];
+      lsp.servers.stimulus-language-server = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.stimulus-language-server) "--stdio"];
+        root_markers = [".git"];
+        workspace_required = true;
+      };
     };
   };
 }

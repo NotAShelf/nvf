@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.marksman;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.marksman = {
-      enable = true;
-      cmd = [(getExe pkgs.marksman) "server"];
-      root_markers = [".git" ".marksman.toml"];
+    vim = {
+      vendor.executables.checks = [pkgs.marksman.meta.mainProgram];
+      lsp.servers.marksman = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.marksman) "server"];
+        root_markers = [".git" ".marksman.toml"];
+      };
     };
   };
 }
