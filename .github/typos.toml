@@ -1,5 +1,5 @@
 
-files.extend-exclude = ["npins/sources.json"]
+files.extend-exclude = [".tack/pins.lock.json"]
 default.extend-ignore-words-re = [
   "(?i)(noice)",
   "befores",

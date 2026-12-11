@@ -1,0 +1,963 @@
+# <https://docs.manic.systems/tack/pins-toml.html>
+
+[groups.plugins]
+type = 'fetch'
+
+[shorturls]
+codeberg = 'git+https://codeberg.org/{path}'
+
+[inputs.aerial-nvim]
+group = 'plugins'
+url   = 'github:stevearc/aerial.nvim/master'
+
+[inputs.alpha-nvim]
+group = 'plugins'
+url   = 'github:goolord/alpha-nvim/main'
+
+[inputs.auto-indent-nvim]
+group = 'plugins'
+url   = 'github:VidocqH/auto-indent.nvim/main'
+
+[inputs.base16]
+group = 'plugins'
+url   = 'github:rrethy/base16-nvim/master'
+
+[inputs.blink-cmp-spell]
+group = 'plugins'
+url   = 'github:ribru17/blink-cmp-spell/master'
+
+[inputs.blink-compat]
+group = 'plugins'
+url   = 'github:saghen/blink.compat/main'
+
+[inputs.blink-emoji-nvim]
+group = 'plugins'
+url   = 'github:moyiz/blink-emoji.nvim/master'
+
+[inputs.blink-indent]
+group = 'plugins'
+url   = 'github:saghen/blink.indent/main'
+
+[inputs.blink-ripgrep-nvim]
+group = 'plugins'
+url   = 'github:mikavilpas/blink-ripgrep.nvim/main'
+
+[inputs.bufdelete-nvim]
+group = 'plugins'
+url   = 'github:famiu/bufdelete.nvim/master'
+
+[inputs.bufferline-nvim]
+group = 'plugins'
+url   = 'github:akinsho/bufferline.nvim/v4.9.1'
+
+[inputs.catppuccin]
+group = 'plugins'
+url   = 'github:catppuccin/nvim/main'
+
+[inputs.ccc-nvim]
+group = 'plugins'
+url   = 'github:uga-rosa/ccc.nvim/main'
+
+[inputs.cellular-automaton-nvim]
+group = 'plugins'
+url   = 'github:Eandrju/cellular-automaton.nvim/main'
+
+[inputs.chatgpt-nvim]
+group = 'plugins'
+url   = 'github:jackMort/ChatGPT.nvim/main'
+
+[inputs.cheatsheet-nvim]
+group = 'plugins'
+url   = 'github:sudormrfbin/cheatsheet.nvim/master'
+
+[inputs.cinnamon-nvim]
+group = 'plugins'
+url   = 'github:declancm/cinnamon.nvim/master'
+
+[inputs.cmp-buffer]
+group = 'plugins'
+url   = 'github:hrsh7th/cmp-buffer/main'
+
+[inputs.cmp-luasnip]
+group = 'plugins'
+url   = 'github:saadparwaiz1/cmp_luasnip/master'
+
+[inputs.cmp-nvim-lsp]
+group = 'plugins'
+url   = 'github:hrsh7th/cmp-nvim-lsp/main'
+
+[inputs.cmp-path]
+group = 'plugins'
+url   = 'github:hrsh7th/cmp-path/main'
+
+[inputs.cmp-treesitter]
+group = 'plugins'
+url   = 'github:ray-x/cmp-treesitter/master'
+
+[inputs.codecompanion-nvim]
+group = 'plugins'
+url   = 'github:olimorris/codecompanion.nvim/main'
+
+[inputs.codewindow-nvim]
+group  = 'plugins'
+url    = 'github:gorbit99/codewindow.nvim/master'
+frozen = 'a8e175043ce3baaa89e0a6b5171bcd920aab3dad'
+
+[inputs.colorful-menu-nvim]
+group = 'plugins'
+url   = 'github:xzbdmw/colorful-menu.nvim/master'
+
+[inputs.comment-nvim]
+group = 'plugins'
+url   = 'github:numToStr/Comment.nvim/master'
+
+[inputs.conform-nvim]
+group = 'plugins'
+url   = 'github:stevearc/conform.nvim/master'
+
+[inputs.copilot-cmp]
+group = 'plugins'
+url   = 'github:zbirenbaum/copilot-cmp/master'
+
+[inputs.copilot-lua]
+group = 'plugins'
+url   = 'github:zbirenbaum/copilot.lua/master'
+
+[inputs.cord-nvim]
+group = 'plugins'
+url   = 'github:vyfor/cord.nvim/v2.3.29'
+
+[inputs.crates-nvim]
+group = 'plugins'
+url   = 'github:Saecki/crates.nvim/main'
+
+[inputs.crazy-coverage]
+group = 'plugins'
+url   = 'github:mr-u0b0dy/crazy-coverage.nvim/v2.4.0'
+
+[inputs.csharpls-extended-lsp-nvim]
+group = 'plugins'
+url   = 'github:Decodetalkers/csharpls-extended-lsp.nvim/master'
+
+[inputs.csvview-nvim]
+group = 'plugins'
+url   = 'github:hat0uma/csvview.nvim/main'
+
+[inputs.dashboard-nvim]
+group = 'plugins'
+url   = 'github:nvimdev/dashboard-nvim/master'
+
+[inputs.diffview-nvim]
+group = 'plugins'
+url   = 'github:sindrets/diffview.nvim/main'
+
+[inputs.direnv-vim]
+group = 'plugins'
+url   = 'github:direnv/direnv.vim/master'
+
+[inputs.dracula]
+group = 'plugins'
+url   = 'github:Mofiqul/dracula.nvim/main'
+
+[inputs.dressing-nvim]
+group = 'plugins'
+url   = 'github:stevearc/dressing.nvim/master'
+
+[inputs.dropbar-nvim]
+group = 'plugins'
+url   = 'github:Bekaboo/dropbar.nvim/master'
+
+[inputs.elixir-tools-nvim]
+group = 'plugins'
+url   = 'github:elixir-tools/elixir-tools.nvim/main'
+
+[inputs.everforest]
+group = 'plugins'
+url   = 'github:sainnhe/everforest/v0.3.0'
+
+[inputs.fastaction-nvim]
+group = 'plugins'
+url   = 'github:Chaitanyabsprip/fastaction.nvim/main'
+
+[inputs.ferris-nvim]
+group = 'plugins'
+url   = 'github:vxpm/ferris.nvim/0.5.0'
+
+[inputs.fidget-nvim]
+group = 'plugins'
+url   = 'github:j-hui/fidget.nvim/main'
+
+[inputs.flash-nvim]
+group = 'plugins'
+url   = 'github:folke/flash.nvim/main'
+
+[inputs.fluent-nvim]
+group = 'plugins'
+url   = 'github:projectfluent/fluent.vim/master'
+
+[inputs.flutter-tools-nvim]
+group = 'plugins'
+url   = 'github:nvim-flutter/flutter-tools.nvim/main'
+
+[inputs.friendly-snippets]
+group = 'plugins'
+url   = 'github:rafamadriz/friendly-snippets/main'
+
+[inputs.fzf-lua]
+group = 'plugins'
+url   = 'github:ibhagwan/fzf-lua/main'
+
+[inputs.gesture-nvim]
+group = 'plugins'
+url   = 'github:notomo/gesture.nvim/master'
+
+[inputs.git-conflict-nvim]
+group = 'plugins'
+url   = 'github:akinsho/git-conflict.nvim/main'
+
+[inputs.github]
+group = 'plugins'
+url   = 'github:projekt0n/github-nvim-theme/main'
+
+[inputs.gitlinker-nvim]
+group = 'plugins'
+url   = 'github:linrongbin16/gitlinker.nvim/master'
+
+[inputs.gitsigns-nvim]
+group = 'plugins'
+url   = 'github:lewis6991/gitsigns.nvim/main'
+
+[inputs.glow-nvim]
+group = 'plugins'
+url   = 'github:ellisonleao/glow.nvim/main'
+
+[inputs.gopher-nvim]
+group = 'plugins'
+url   = 'github:olexsmir/gopher.nvim/v0.7.0'
+
+[inputs.gradle-nvim]
+group = 'plugins'
+url   = 'github:oclay1st/gradle.nvim/main'
+
+[inputs.gruber-darker]
+group = 'plugins'
+url   = 'github:blazkowolf/gruber-darker.nvim/main'
+
+[inputs.grug-far-nvim]
+group = 'plugins'
+url   = 'github:MagicDuck/grug-far.nvim/main'
+
+[inputs.gruvbox]
+group = 'plugins'
+url   = 'github:ellisonleao/gruvbox.nvim/main'
+
+[inputs.guess-indent-nvim]
+group = 'plugins'
+url   = 'github:NMAC427/guess-indent.nvim/main'
+
+[inputs.hardtime-nvim]
+group = 'plugins'
+url   = 'github:m4xshen/hardtime.nvim/main'
+
+[inputs.harpoon]
+group = 'plugins'
+url   = 'github:ThePrimeagen/harpoon/harpoon2'
+
+[inputs.haskell-tools-nvim]
+group = 'plugins'
+url   = 'github:mrcjkb/haskell-tools.nvim/main'
+
+[inputs.highlight-undo-nvim]
+group = 'plugins'
+url   = 'github:tzachar/highlight-undo.nvim/main'
+
+[inputs.hlargs-nvim]
+group = 'plugins'
+url   = 'github:m-demare/hlargs.nvim/main'
+
+[inputs.hop-nvim]
+group = 'plugins'
+url   = 'github:smoka7/hop.nvim/v2.7.2'
+
+[inputs.hunk-nvim]
+group = 'plugins'
+url   = 'github:julienvincent/hunk.nvim/v1.10.0'
+
+[inputs.hydra-nvim]
+group = 'plugins'
+url   = 'github:nvimtools/hydra.nvim/v1.0.3'
+
+[inputs.icon-picker-nvim]
+group = 'plugins'
+url   = 'github:ziontee113/icon-picker.nvim/master'
+
+[inputs.image-nvim]
+group = 'plugins'
+url   = 'github:3rd/image.nvim/master'
+
+[inputs.img-clip]
+group = 'plugins'
+url   = 'github:hakonharnes/img-clip.nvim/main'
+
+[inputs.indent-blankline-nvim]
+group = 'plugins'
+url   = 'github:lukas-reineke/indent-blankline.nvim/master'
+
+[inputs.kanagawa]
+group = 'plugins'
+url   = 'github:rebelot/kanagawa.nvim/master'
+
+[inputs.kulala-nvim]
+group = 'plugins'
+url   = 'github:dont-be-evil-company/kulala.nvim/v6.31.0'
+
+[inputs.lazydev-nvim]
+group = 'plugins'
+url   = 'github:folke/lazydev.nvim/main'
+
+[inputs.leap-nvim]
+group = 'plugins'
+url   = 'codeberg:andyg/leap.nvim/main'
+
+[inputs.leetcode-nvim]
+group = 'plugins'
+url   = 'github:kawre/leetcode.nvim/master'
+
+[inputs.lsp-signature-nvim]
+group = 'plugins'
+url   = 'github:ray-x/lsp_signature.nvim/master'
+
+[inputs.lspkind-nvim]
+group = 'plugins'
+url   = 'github:onsails/lspkind.nvim/master'
+
+[inputs.lspsaga-nvim]
+group = 'plugins'
+url   = 'github:nvimdev/lspsaga.nvim/main'
+
+[inputs.lua-utils-nvim]
+group = 'plugins'
+url   = 'github:nvim-neorg/lua-utils.nvim/main'
+
+[inputs.lualine-nvim]
+group = 'plugins'
+url   = 'github:nvim-lualine/lualine.nvim/master'
+
+[inputs.luasnip]
+group = 'plugins'
+url   = 'github:L3MON4D3/LuaSnip/master'
+
+[inputs.lz-n]
+group = 'plugins'
+url   = 'github:lumen-oss/lz.n/main'
+
+[inputs.lzn-auto-require]
+group = 'plugins'
+url   = 'github:horriblename/lzn-auto-require/master'
+
+[inputs.markview-nvim]
+group = 'plugins'
+url   = 'github:OXY2DEV/markview.nvim/main'
+
+[inputs.maven-nvim]
+group = 'plugins'
+url   = 'github:oclay1st/maven.nvim/main'
+
+[inputs.mellow]
+group = 'plugins'
+url   = 'github:mellow-theme/mellow.nvim/main'
+
+[inputs.mini-ai]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.ai/main'
+
+[inputs.mini-align]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.align/main'
+
+[inputs.mini-animate]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.animate/main'
+
+[inputs.mini-base16]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.base16/main'
+
+[inputs.mini-basics]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.basics/main'
+
+[inputs.mini-bracketed]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.bracketed/main'
+
+[inputs.mini-bufremove]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.bufremove/main'
+
+[inputs.mini-clue]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.clue/main'
+
+[inputs.mini-cmdline]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.cmdline/main'
+
+[inputs.mini-colors]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.colors/main'
+
+[inputs.mini-comment]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.comment/main'
+
+[inputs.mini-completion]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.completion/main'
+
+[inputs.mini-cursorword]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.cursorword/v0.18.0'
+
+[inputs.mini-diff]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.diff/main'
+
+[inputs.mini-doc]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.doc/main'
+
+[inputs.mini-extra]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.extra/main'
+
+[inputs.mini-files]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.files/main'
+
+[inputs.mini-fuzzy]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.fuzzy/main'
+
+[inputs.mini-git]
+group = 'plugins'
+url   = 'github:nvim-mini/mini-git/main'
+
+[inputs.mini-hipatterns]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.hipatterns/main'
+
+[inputs.mini-hues]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.hues/main'
+
+[inputs.mini-icons]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.icons/main'
+
+[inputs.mini-indentscope]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.indentscope/main'
+
+[inputs.mini-jump]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.jump/main'
+
+[inputs.mini-jump2d]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.jump2d/main'
+
+[inputs.mini-map]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.map/main'
+
+[inputs.mini-misc]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.misc/main'
+
+[inputs.mini-move]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.move/main'
+
+[inputs.mini-notify]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.notify/main'
+
+[inputs.mini-operators]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.operators/main'
+
+[inputs.mini-pairs]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.pairs/main'
+
+[inputs.mini-pick]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.pick/main'
+
+[inputs.mini-sessions]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.sessions/main'
+
+[inputs.mini-snippets]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.snippets/main'
+
+[inputs.mini-splitjoin]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.splitjoin/main'
+
+[inputs.mini-starter]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.starter/main'
+
+[inputs.mini-statusline]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.statusline/main'
+
+[inputs.mini-surround]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.surround/main'
+
+[inputs.mini-tabline]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.tabline/main'
+
+[inputs.mini-test]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.test/main'
+
+[inputs.mini-trailspace]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.trailspace/main'
+
+[inputs.mini-visits]
+group = 'plugins'
+url   = 'github:nvim-mini/mini.visits/main'
+
+[inputs.minimap-vim]
+group = 'plugins'
+url   = 'github:wfxr/minimap.vim/master'
+
+[inputs.mkdir-nvim]
+group = 'plugins'
+url   = 'github:jghauser/mkdir.nvim/main'
+
+[inputs.modes-nvim]
+group = 'plugins'
+url   = 'github:mvllow/modes.nvim/main'
+
+[inputs.multicursors-nvim]
+group = 'plugins'
+url   = 'github:smoka7/multicursors.nvim/v2.0.0'
+
+[inputs.neo-tree-nvim]
+group = 'plugins'
+url   = 'github:nvim-neo-tree/neo-tree.nvim/main'
+
+[inputs.neocodeium]
+group = 'plugins'
+url   = 'github:monkoose/neocodeium/v1.19.1'
+
+[inputs.neocord]
+group = 'plugins'
+url   = 'github:IogaMaster/neocord/main'
+
+[inputs.neogit]
+group = 'plugins'
+url   = 'github:NeogitOrg/neogit/v3.0.0'
+
+[inputs.neorg]
+group = 'plugins'
+url   = 'github:nvim-neorg/neorg/main'
+
+[inputs.neorg-telescope]
+group = 'plugins'
+url   = 'github:nvim-neorg/neorg-telescope/main'
+
+[inputs.neoscroll-nvim]
+group = 'plugins'
+url   = 'github:karb94/neoscroll.nvim/0.2.0'
+
+[inputs.neovim-session-manager]
+group = 'plugins'
+url   = 'github:Shatur/neovim-session-manager/master'
+
+[inputs.new-file-template-nvim]
+group = 'plugins'
+url   = 'github:otavioschwanck/new-file-template.nvim/master'
+
+[inputs.nix-develop-nvim]
+group = 'plugins'
+url   = 'github:figsoda/nix-develop.nvim/main'
+
+[inputs.noice-nvim]
+group = 'plugins'
+url   = 'github:folke/noice.nvim/main'
+
+[inputs.none-ls-nvim]
+group = 'plugins'
+url   = 'github:nvimtools/none-ls.nvim/main'
+
+[inputs.nord]
+group = 'plugins'
+url   = 'github:gbprod/nord.nvim/main'
+
+[inputs.nui-nvim]
+group = 'plugins'
+url   = 'github:MunifTanjim/nui.nvim/main'
+
+[inputs.nvim-autopairs]
+group = 'plugins'
+url   = 'github:windwp/nvim-autopairs/master'
+
+[inputs.nvim-biscuits]
+group = 'plugins'
+url   = 'github:code-biscuits/nvim-biscuits/main'
+
+[inputs.nvim-cmp]
+group = 'plugins'
+url   = 'github:hrsh7th/nvim-cmp/main'
+
+[inputs.nvim-colorizer-lua]
+group = 'plugins'
+url   = 'github:catgoose/nvim-colorizer.lua/master'
+
+[inputs.nvim-cursorline]
+group = 'plugins'
+url   = 'github:ya2s/nvim-cursorline/main'
+
+[inputs.nvim-dap]
+group = 'plugins'
+url   = 'github:mfussenegger/nvim-dap/master'
+
+[inputs.nvim-dap-go]
+group = 'plugins'
+url   = 'github:leoluz/nvim-dap-go/main'
+
+[inputs.nvim-dap-odin]
+group = 'plugins'
+url   = 'github:NANDquark/nvim-dap-odin/main'
+
+[inputs.nvim-dap-ui]
+group = 'plugins'
+url   = 'github:rcarriga/nvim-dap-ui/master'
+
+[inputs.nvim-docs-view]
+group = 'plugins'
+url   = 'github:amrbashir/nvim-docs-view/master'
+
+[inputs.nvim-highlight-colors]
+group = 'plugins'
+url   = 'github:brenoprata10/nvim-highlight-colors/main'
+
+[inputs.nvim-lightbulb]
+group = 'plugins'
+url   = 'github:kosayoda/nvim-lightbulb/master'
+
+[inputs.nvim-lint]
+group = 'plugins'
+url   = 'github:mfussenegger/nvim-lint/master'
+
+[inputs.nvim-lspconfig]
+group = 'plugins'
+url   = 'github:neovim/nvim-lspconfig/master'
+
+[inputs.nvim-metals]
+group = 'plugins'
+url   = 'github:scalameta/nvim-metals/main'
+
+[inputs.nvim-navbuddy]
+group = 'plugins'
+url   = 'github:SmiteshP/nvim-navbuddy/master'
+
+[inputs.nvim-navic]
+group = 'plugins'
+url   = 'github:SmiteshP/nvim-navic/master'
+
+[inputs.nvim-neoclip-lua]
+group = 'plugins'
+url   = 'github:AckslD/nvim-neoclip.lua/main'
+
+[inputs.nvim-nio]
+group = 'plugins'
+url   = 'github:nvim-neotest/nvim-nio/master'
+
+[inputs.nvim-notify]
+group = 'plugins'
+url   = 'github:rcarriga/nvim-notify/master'
+
+[inputs.nvim-scrollbar]
+group = 'plugins'
+url   = 'github:petertriho/nvim-scrollbar/main'
+
+[inputs.nvim-surround]
+group  = 'plugins'
+url    = 'github:kylechui/nvim-surround/main'
+frozen = '75de1782c781961e392efcca57601bf436f4d550'
+
+[inputs.nvim-tree-lua]
+group = 'plugins'
+url   = 'github:nvim-tree/nvim-tree.lua/master'
+
+[inputs.nvim-treesitter-context]
+group = 'plugins'
+url   = 'github:nvim-treesitter/nvim-treesitter-context/master'
+
+[inputs.nvim-treesitter-textobjects]
+group = 'plugins'
+url   = 'github:nvim-treesitter/nvim-treesitter-textobjects/main'
+
+[inputs.nvim-ts-autotag]
+group = 'plugins'
+url   = 'github:windwp/nvim-ts-autotag/main'
+
+[inputs.nvim-ufo]
+group = 'plugins'
+url   = 'github:kevinhwang91/nvim-ufo/main'
+
+[inputs.nvim-web-devicons]
+group = 'plugins'
+url   = 'github:nvim-tree/nvim-web-devicons/master'
+
+[inputs.obsidian-nvim]
+group  = 'plugins'
+url    = 'github:obsidian-nvim/obsidian.nvim/v3.16.4'
+frozen = '190bcb5f6a6f36f69754cdddd1abf6cdb54641e7'
+
+[inputs.octo-nvim]
+group = 'plugins'
+url   = 'github:pwntester/octo.nvim/master'
+
+[inputs.oil-git-status-nvim]
+group = 'plugins'
+url   = 'github:refractalize/oil-git-status.nvim/main'
+
+[inputs.oil-nvim]
+group = 'plugins'
+url   = 'github:stevearc/oil.nvim/master'
+
+[inputs.omnisharp-extended-lsp-nvim]
+group = 'plugins'
+url   = 'github:Hoffs/omnisharp-extended-lsp.nvim/main'
+
+[inputs.onedark]
+group = 'plugins'
+url   = 'github:navarasu/onedark.nvim/master'
+
+[inputs.orgmode]
+group = 'plugins'
+url   = 'github:nvim-orgmode/orgmode/master'
+
+[inputs.otter-nvim]
+group = 'plugins'
+url   = 'github:jmbuhr/otter.nvim/main'
+
+[inputs.oxocarbon]
+group = 'plugins'
+url   = 'github:nyoom-engineering/oxocarbon.nvim/main'
+
+[inputs.pathlib-nvim]
+group = 'plugins'
+url   = 'github:pysan3/pathlib.nvim/main'
+
+[inputs.persisted]
+group = 'plugins'
+url   = 'github:olimorris/persisted.nvim/main'
+
+[inputs.plenary-nvim]
+group = 'plugins'
+url   = 'github:nvim-lua/plenary.nvim/master'
+
+[inputs.precognition-nvim]
+group = 'plugins'
+url   = 'github:tris203/precognition.nvim/main'
+
+[inputs.prettier-plugin-astro]
+group = 'plugins'
+url   = 'github:withastro/prettier-plugin-astro/v1.1.0'
+
+[inputs.prettier-plugin-pug]
+group = 'plugins'
+url   = 'github:prettier/plugin-pug/3.5.0'
+
+[inputs.prettier-plugin-svelte]
+group = 'plugins'
+url   = 'github:sveltejs/prettier-plugin-svelte/prettier-plugin-svelte@4.1.1'
+
+[inputs.project-nvim]
+group = 'plugins'
+url   = 'github:ahmedkhalf/project.nvim/main'
+
+[inputs.promise-async]
+group = 'plugins'
+url   = 'github:kevinhwang91/promise-async/main'
+
+[inputs.qmk-nvim]
+group = 'plugins'
+url   = 'github:codethread/qmk.nvim/main'
+
+[inputs.rainbow-delimiters-nvim]
+group = 'plugins'
+url   = 'github:HiPhish/rainbow-delimiters.nvim/master'
+
+[inputs.registers-nvim]
+group = 'plugins'
+url   = 'codeberg:fosk/registers.nvim/main'
+
+[inputs.render-markdown-nvim]
+group = 'plugins'
+url   = 'github:MeanderingProgrammer/render-markdown.nvim/main'
+
+[inputs.rose-pine]
+group = 'plugins'
+url   = 'github:rose-pine/neovim/main'
+
+[inputs.roslyn-nvim]
+group = 'plugins'
+url   = 'github:seblyng/roslyn.nvim/main'
+
+[inputs.rtp-nvim]
+group = 'plugins'
+url   = 'github:lumen-oss/rtp.nvim/main'
+
+[inputs.run-nvim]
+group = 'plugins'
+url   = 'github:diniamo/run.nvim/main'
+
+[inputs.rustaceanvim]
+group = 'plugins'
+url   = 'github:mrcjkb/rustaceanvim/main'
+
+[inputs.satellite-nvim]
+group = 'plugins'
+url   = 'github:lewis6991/satellite.nvim/main'
+
+[inputs.smart-paste-nvim]
+group = 'plugins'
+url   = 'github:nemanjamalesija/smart-paste.nvim/main'
+
+[inputs.smart-splits]
+group = 'plugins'
+url   = 'github:smart-splits-nvim/smart-splits.nvim/v2.1.0'
+
+[inputs.smartcolumn-nvim]
+group = 'plugins'
+url   = 'github:m4xshen/smartcolumn.nvim/main'
+
+[inputs.snacks-nvim]
+group = 'plugins'
+url   = 'github:folke/snacks.nvim/v2.31.0'
+
+[inputs.solarized]
+group = 'plugins'
+url   = 'github:maxmx03/solarized.nvim/v3.6.0'
+
+[inputs.solarized-osaka]
+group = 'plugins'
+url   = 'github:craftzdog/solarized-osaka.nvim/main'
+
+[inputs.sqls-nvim]
+group = 'plugins'
+url   = 'github:nanotee/sqls.nvim/main'
+
+[inputs.supermaven-nvim]
+group = 'plugins'
+url   = 'github:supermaven-inc/supermaven-nvim/main'
+
+[inputs.syntax-gaslighting]
+group = 'plugins'
+url   = 'github:NotAShelf/syntax-gaslighting.nvim/main'
+
+[inputs.tabular]
+group = 'plugins'
+url   = 'github:godlygeek/tabular/master'
+
+[inputs.telescope]
+group = 'plugins'
+url   = 'github:nvim-telescope/telescope.nvim/master'
+
+[inputs.tiny-devicons-auto-colors-nvim]
+group = 'plugins'
+url   = 'github:rachartier/tiny-devicons-auto-colors.nvim/main'
+
+[inputs.todo-comments-nvim]
+group = 'plugins'
+url   = 'github:folke/todo-comments.nvim/main'
+
+[inputs.toggleterm-nvim]
+group = 'plugins'
+url   = 'github:akinsho/toggleterm.nvim/main'
+
+[inputs.tokyonight]
+group = 'plugins'
+url   = 'github:folke/tokyonight.nvim/main'
+
+[inputs.trouble]
+group = 'plugins'
+url   = 'github:folke/trouble.nvim/main'
+
+[inputs.ts-error-translator-nvim]
+group = 'plugins'
+url   = 'github:dmmulroy/ts-error-translator.nvim/main'
+
+[inputs.twilight-nvim]
+group = 'plugins'
+url   = 'github:folke/twilight.nvim/v1.0.0'
+
+[inputs.typst-concealer]
+group = 'plugins'
+url   = 'github:PartyWumpus/typst-concealer/main'
+
+[inputs.typst-preview-nvim]
+group = 'plugins'
+url   = 'github:chomosuke/typst-preview.nvim/master'
+
+[inputs.undotree]
+group = 'plugins'
+url   = 'github:mbbill/undotree/master'
+
+[inputs.vim-dirtytalk]
+group = 'plugins'
+url   = 'github:psliwka/vim-dirtytalk/master'
+
+[inputs.vim-fugitive]
+group = 'plugins'
+url   = 'github:tpope/vim-fugitive/master'
+
+[inputs.vim-illuminate]
+group = 'plugins'
+url   = 'github:RRethy/vim-illuminate/master'
+
+[inputs.vim-markdown]
+group = 'plugins'
+url   = 'github:preservim/vim-markdown/master'
+
+[inputs.vim-repeat]
+group = 'plugins'
+url   = 'github:tpope/vim-repeat/master'
+
+[inputs.vim-sleuth]
+group = 'plugins'
+url   = 'github:tpope/vim-sleuth/master'
+
+[inputs.vim-startify]
+group = 'plugins'
+url   = 'github:mhinz/vim-startify/master'
+
+[inputs.vim-wakatime]
+group = 'plugins'
+url   = 'github:wakatime/vim-wakatime/master'
+
+[inputs.which-key-nvim]
+group = 'plugins'
+url   = 'github:folke/which-key.nvim/main'
+
+[inputs.yanky-nvim]
+group = 'plugins'
+url   = 'github:gbprod/yanky.nvim/main'
+
+[inputs.zen-nvim]
+group = 'plugins'
+url   = 'github:sand4rt/zen.nvim/main'
+

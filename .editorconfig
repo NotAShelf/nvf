@@ -24,7 +24,7 @@ end_of_line = unset
 insert_final_newline = unset
 trim_trailing_whitespace = unset
 
-[npins/sources.json]
+[.tack/pins.lock.json]
 indent_style = unset
 indent_size = unset
 trim_trailing_whitespace = unset
