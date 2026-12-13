@@ -2,20 +2,61 @@
   config,
   lib,
   ...
-}: let
-  inherit (lib.options) mkEnableOption;
+}:
+let
+  inherit (lib.types)
+    either
+    listOf
+    str
+    submodule
+    enum
+    ;
+  inherit (lib.options) mkEnableOption mkOption;
   inherit (lib.nvim.types) mkPluginSetupOption;
+  inherit (lib.types) package;
   mkMappingOption = config.vim.lib.mkMappingOption "Smart Splits";
-in {
+
+  officialBackends = [
+    "smart-splits-backend-zellij-lua"
+    # "smart-splits-backend-zellij-rs" currently unstable and throw errors
+    "smart-splits-backend-tmux-lua"
+    "smart-splits-backend-ghostty"
+    "smart-splits-backend-tmux"
+    "smart-splits-backend-kitty"
+    "smart-splits-backend-wezterm"
+  ];
+in
+{
   options.vim.utility.smart-splits = {
     enable = mkEnableOption ''
       smart-splits.nvim, a Neovim plugin for smart,
       seamless, directional navigation and resizing of splits.
 
-      Supports tmux, Wezterm, Kitty, and Zellij multiplexer integrations
+      Supports tmux, Wezterm, Kitty, Ghostty (MacOS), Zellij,... multiplexer integrations.
     '';
 
-    setupOpts = mkPluginSetupOption "smart-splits" {};
+    setupOpts = mkPluginSetupOption "smart-splits" { };
+
+    backends = mkOption {
+      default = [ ];
+      description = ''
+        List of backends for smart-splits.nvim, which will be checked in order for availability. The first available backend will be used.
+        See [smart-splits.nvim](https://github.com/smart-splits-nvim/smart-splits.nvim#backends) for list of available backends.'';
+      type = listOf (
+        submodule (
+          { config, ... }: {
+            options = {
+              package = mkOption {
+                type = either (enum officialBackends) package;
+                description = "Backend name";
+              };
+              setupOpts = mkPluginSetupOption (lib.strings.removePrefix "smart-splits-" config.name) { };
+            };
+          }
+        )
+      );
+      example = officialBackends;
+    };
 
     keymaps = {
       resize_left = mkMappingOption "Resize Window/Pane Left" "<A-h>";

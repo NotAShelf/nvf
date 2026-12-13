@@ -3,47 +3,87 @@
   options,
   lib,
   ...
-}: let
+}:
+let
+  inherit (lib) foldl' mkLuaInline;
   inherit (lib.modules) mkIf;
+  inherit (lib.generators) toLua;
 
   cfg = config.vim.utility.smart-splits;
   inherit (options.vim.utility.smart-splits) keymaps;
-  mkSmartSplitKey = act: let
-    key = cfg.keymaps.${act};
-  in
+
+  mkSmartSplitKey =
+    act:
+    let
+      key = cfg.keymaps.${act};
+    in
     lib.optional (key != null) {
       inherit key;
       desc = keymaps.${act}.description;
-      action = ''function() require('smart-splits').${act}() end'';
+      action = "function() require('smart-splits').${act}() end";
       mode = "n";
       lua = true;
     };
-in {
+
+  backendsList = map ({ package, ... }: package) cfg.backends;
+
+  backendsLazyOpts = foldl' (
+    acc:
+    { package, setupOpts }:
+    acc
+    // {
+      "${package}" = {
+        inherit package setupOpts;
+        setupModule = package;
+        lazy = true;
+      };
+    }
+  ) { } cfg.backends;
+
+  backendsListRequire = toLua { } (map (backend: mkLuaInline "require('${backend}')") backendsList);
+in
+{
   config = mkIf cfg.enable {
     vim = {
-      lazy.plugins.smart-splits = {
-        package = "smart-splits";
-        setupModule = "smart-splits";
-        inherit (cfg) setupOpts;
+      lazy.plugins = backendsLazyOpts // {
+        smart-splits = {
+          package = "smart-splits";
+          setupModule = "smart-splits";
+          setupOpts = {
+            mux = {
+              backend = mkLuaInline ''
+                function()
+                  return ${backendsListRequire}
+                end
+              '';
+            };
+          }
+          # Default to the specified backends, but allow the user to override
+          // cfg.setupOpts;
 
-        # plugin needs to be loaded right after startup so that the multiplexer detects vim running in the pane
-        event = ["DeferredUIEnter"];
+          # plugin needs to be loaded right after startup so that the multiplexer detects vim running in the pane
+          event = [ "DeferredUIEnter" ];
 
-        keys = lib.flatten [
-          (mkSmartSplitKey "resize_left")
-          (mkSmartSplitKey "resize_down")
-          (mkSmartSplitKey "resize_up")
-          (mkSmartSplitKey "resize_right")
-          (mkSmartSplitKey "move_cursor_left")
-          (mkSmartSplitKey "move_cursor_down")
-          (mkSmartSplitKey "move_cursor_up")
-          (mkSmartSplitKey "move_cursor_right")
-          (mkSmartSplitKey "move_cursor_previous")
-          (mkSmartSplitKey "swap_buf_left")
-          (mkSmartSplitKey "swap_buf_down")
-          (mkSmartSplitKey "swap_buf_up")
-          (mkSmartSplitKey "swap_buf_right")
-        ];
+          before = ''
+            require('lz.n').trigger_load(${toLua { } backendsList})
+          '';
+
+          keys = lib.flatten [
+            (mkSmartSplitKey "resize_left")
+            (mkSmartSplitKey "resize_down")
+            (mkSmartSplitKey "resize_up")
+            (mkSmartSplitKey "resize_right")
+            (mkSmartSplitKey "move_cursor_left")
+            (mkSmartSplitKey "move_cursor_down")
+            (mkSmartSplitKey "move_cursor_up")
+            (mkSmartSplitKey "move_cursor_right")
+            (mkSmartSplitKey "move_cursor_previous")
+            (mkSmartSplitKey "swap_buf_left")
+            (mkSmartSplitKey "swap_buf_down")
+            (mkSmartSplitKey "swap_buf_up")
+            (mkSmartSplitKey "swap_buf_right")
+          ];
+        };
       };
     };
   };
