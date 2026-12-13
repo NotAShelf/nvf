@@ -66,7 +66,6 @@ in {
     ./rust.nix
     ./scala.nix
     ./scss.nix
-    ./scss.nix
     ./sql.nix
     ./standard-ml.nix
     ./svelte.nix
