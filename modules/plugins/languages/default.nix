@@ -42,6 +42,7 @@ in {
     ./json5.nix
     ./julia.nix
     ./just.nix
+    ./lean.nix
     ./kotlin.nix
     ./liquid.nix
     ./lisp.nix
