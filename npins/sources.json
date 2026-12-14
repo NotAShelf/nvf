@@ -2840,22 +2840,6 @@
       "url": "https://api.github.com/repos/smart-splits-nvim/backend-zellij-lua/tarball/refs/tags/v1.0.0",
       "hash": "sha256-QAKX3jHYd2xHjhs8uf44OB04Q+Gl+wXVZOqS09IcRSk="
     },
-    "smart-splits-backend-zellij-rs": {
-      "type": "GitRelease",
-      "repository": {
-        "type": "GitHub",
-        "owner": "smart-splits-nvim",
-        "repo": "backend-zellij-rs"
-      },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
-      "submodules": false,
-      "version": "v0.1.0",
-      "revision": "95d7b38c1c3f941222176eaea2c62639021e508b",
-      "url": "https://api.github.com/repos/smart-splits-nvim/backend-zellij-rs/tarball/refs/tags/v0.1.0",
-      "hash": "sha256-NfpxtDcKMp8slW9sFjKvFjzI2qZzFCLf7MfE2VC+/eE="
-    },
     "smartcolumn-nvim": {
       "type": "Git",
       "repository": {

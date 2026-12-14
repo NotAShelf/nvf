@@ -2,9 +2,9 @@
   config,
   lib,
   ...
-}: let
-  inherit
-    (lib.types)
+}:
+let
+  inherit (lib.types)
     either
     listOf
     submodule
@@ -22,6 +22,9 @@
     "smart-splits-backend-tmux"
     "smart-splits-backend-kitty"
     "smart-splits-backend-wezterm"
+
+    # currently showing errors when moving cursor
+    # "smart-splits-backend-zellij-rs"
   ];
 
   backendsExample = literalExpression ''
@@ -59,7 +62,8 @@
       }
     ];
   '';
-in {
+in
+{
   options.vim.utility.smart-splits = {
     enable = mkEnableOption ''
       smart-splits.nvim, a Neovim plugin for smart,
@@ -68,10 +72,10 @@ in {
       Supports tmux, Wezterm, Kitty, Ghostty (MacOS), Zellij,... multiplexer integrations.
     '';
 
-    setupOpts = mkPluginSetupOption "smart-splits" {};
+    setupOpts = mkPluginSetupOption "smart-splits" { };
 
     backends = mkOption {
-      default = [];
+      default = [ ];
       description = ''
         List of backends for smart-splits.nvim, which will be checked in order for availability. The first available backend will be used.
         See [smart-splits.nvim](https://github.com/smart-splits-nvim/smart-splits.nvim#backends) for list of backends.'';
@@ -88,7 +92,7 @@ in {
             };
             setupOpts = mkOption {
               type = either (attrsOf anything) luaInline;
-              default = {};
+              default = { };
               description = ''
                 Options to pass to the setup function of the backend.
 
