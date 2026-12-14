@@ -8,18 +8,18 @@
   inherit (lib.nvim.types) mkLspPresetEnableOption;
   inherit (lib.meta) getExe';
 
-  cfg = config.vim.lsp.presets.leanls;
+  cfg = config.vim.lsp.presets.lake;
 in {
-  options.vim.lsp.presets.leanls = {
+  options.vim.lsp.presets.lake = {
     enable = mkLspPresetEnableOption {
-      option = "leanls";
-      display = "Lean";
+      option = "lake";
+      display = "Lake";
       defaultFiletypes = ["lean"];
     };
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.leanls = {
+    vim.lsp.servers.lake = {
       enable = true;
       cmd = [(getExe' pkgs.lean4 "lake") "serve" "--"];
       root_markers = ["lakefile.lean" "lakefile.toml" "lean-toolchain" ".git"];

@@ -12,8 +12,8 @@
 
   cfg = config.vim.languages.lean;
 
-  defaultServers = ["leanls"];
-  servers = ["leanls"];
+  defaultServers = ["lake"];
+  servers = ["lake"];
 in {
   options.vim.languages.lean = {
     enable = mkEnableOption "Lean language support";

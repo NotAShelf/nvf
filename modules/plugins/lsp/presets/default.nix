@@ -37,8 +37,8 @@
     ./jq-lsp.nix
     ./julia-languageserver.nix
     ./just-lsp.nix
-    ./leanls.nix
     ./kotlin-language-server.nix
+    ./lake.nix
     ./lemminx.nix
     ./lua-language-server.nix
     ./markdown-oxide.nix
