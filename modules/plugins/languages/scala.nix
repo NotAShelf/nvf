@@ -142,14 +142,6 @@ in {
             metals_config.settings = ${toLuaObject cfg.lsp.extraSettings}
             metals_config.settings.metalsBinaryPath = "${cfg.lsp.package}/bin/metals"
 
-            metals_config.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(
-              vim.lsp.diagnostic.on_publish_diagnostics, {
-                virtual_text = {
-                  prefix = '⚠',
-                }
-              }
-            )
-
             ${optionalString cfg.fixShortmess ''vim.opt_global.shortmess:remove("F")''}
 
             local lsp_group = vim.api.nvim_create_augroup('lsp', { clear = true })
