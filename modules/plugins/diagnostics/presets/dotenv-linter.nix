@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.diagnostics.presets.dotenv-linter;
 in {
@@ -18,6 +18,9 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.diagnostics.nvim-lint.linters.dotenv-linter.cmd = getExe pkgs.dotenv-linter;
+    vim = {
+      vendor.executables.checks = [pkgs.dotenv-linter.meta.mainProgram];
+      diagnostics.nvim-lint.linters.dotenv-linter.cmd = getVendorExe config pkgs pkgs.dotenv-linter;
+    };
   };
 }

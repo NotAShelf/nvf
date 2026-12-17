@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.diagnostics.presets.sqlfluff;
 in {
@@ -18,9 +18,12 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.diagnostics.nvim-lint.linters.sqlfluff = {
-      cmd = getExe pkgs.sqlfluff;
-      args = ["lint" "--format=json"];
+    vim = {
+      vendor.executables.checks = [pkgs.sqlfluff.meta.mainProgram];
+      diagnostics.nvim-lint.linters.sqlfluff = {
+        cmd = getVendorExe config pkgs pkgs.sqlfluff;
+        args = ["lint" "--format=json"];
+      };
     };
   };
 }
