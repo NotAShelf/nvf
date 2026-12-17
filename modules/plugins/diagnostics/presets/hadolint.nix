@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.diagnostics.presets.hadolint;
 in {
@@ -18,6 +18,9 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.diagnostics.nvim-lint.linters.hadolint.cmd = getExe pkgs.hadolint;
+    vim = {
+      vendor.executables.checks = [pkgs.hadolint.meta.mainProgram];
+      diagnostics.nvim-lint.linters.hadolint.cmd = getVendorExe config pkgs pkgs.hadolint;
+    };
   };
 }

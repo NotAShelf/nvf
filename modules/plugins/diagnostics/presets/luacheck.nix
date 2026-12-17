@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.diagnostics.presets.luacheck;
 in {
@@ -18,6 +18,9 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.diagnostics.nvim-lint.linters.luacheck.cmd = getExe pkgs.luajitPackages.luacheck;
+    vim = {
+      vendor.executables.checks = [pkgs.luajitPackages.luacheck.meta.mainProgram];
+      diagnostics.nvim-lint.linters.luacheck.cmd = getVendorExe config pkgs pkgs.luajitPackages.luacheck;
+    };
   };
 }
