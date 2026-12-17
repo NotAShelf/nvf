@@ -6,21 +6,24 @@
 }: let
   inherit (lib.generators) mkLuaInline;
   inherit (lib.modules) mkIf mkMerge;
-  inherit (lib.nvim.dag) entryAfter;
   inherit (lib.nvim.lua) toLuaObject;
-  inherit (lib.nvim.types) mkGrammarOption luaInline;
-  inherit (lib.options) mkOption mkEnableOption mkPackageOption literalExpression;
+  inherit (lib.nvim.types) mkGrammarOption mkPluginSetupOption;
+  inherit (lib.options) mkOption mkEnableOption literalExpression;
   inherit (lib.strings) optionalString;
-  inherit (lib.types) attrsOf anything bool;
+  inherit (lib.lists) optional;
+  inherit (lib.types) attrsOf anything bool listOf str;
+  inherit (lib.meta) getExe;
   mkMappingOption = config.vim.lib.mkMappingOption "Metals";
 
   listCommandsAction =
     if config.vim.telescope.enable
-    then ''require("telescope").extensions.metals.commands()''
-    else ''require("metals").commands()'';
+    then ''require("telescope").extensions.metals.commands''
+    else ''require("metals").commands'';
 
   cfg = config.vim.languages.scala;
+  metalsCfg = cfg.extensions.nvim-metals;
 
+  javaLspEnabled = config.vim.languages.java.enable && config.vim.languages.java.lsp.enable;
   usingDap = config.vim.debugger.nvim-dap.enable && cfg.dap.enable;
   usingLualine = config.vim.statusline.lualine.enable;
 in {
@@ -39,67 +42,64 @@ in {
 
     lsp = {
       enable =
-        mkEnableOption "Scala LSP support (metals)"
+        mkEnableOption "Scala LSP support (nvim-metals)"
         // {
           default = config.vim.lsp.enable;
           defaultText = literalExpression "config.vim.lsp.enable";
         };
-      package = mkPackageOption pkgs "metals" {
-        default = ["metals"];
-      };
-
-      extraMappings = {
-        listCommands = mkMappingOption "List Metals commands" "<leader>lc";
-      };
-
-      extraSettings = mkOption {
-        type = attrsOf anything;
-        description = "Extra settings passed to the metals config. Check nvim-metals docs for available options";
-        default = {
-          showImplicitArguments = true;
-          showImplicitConversionsAndClasses = true;
-          showInferredType = true;
-          excludedPackages = [
-            "akka.actor.typed.javadsl"
-            "com.github.swagger.akka.javadsl"
-          ];
-        };
-      };
     };
 
     dap = {
-      enable = mkEnableOption "Scala Debug Adapter support (metals)" // {default = config.vim.languages.enableDAP;};
-      config = mkOption {
-        description = "Lua configuration for dap";
-        type = luaInline;
-        default = mkLuaInline ''
-          dap.configurations.scala = {
-            {
-              type = "scala",
-              request = "launch",
-              name = "RunOrTest",
-              metals = {
-                runType = "runOrTestFile",
-                --args = { "firstArg", "secondArg", "thirdArg" }, -- here just as an example
-              },
-            },
-            {
-              type = "scala",
-              request = "launch",
-              name = "Test Target",
-              metals = {
-                runType = "testTarget",
-              },
-            },
-          }
-        '';
-      };
+      enable = mkEnableOption "Scala Debug Adapter support (nvim-metals)." // {default = config.vim.languages.enableDAP;};
     };
 
     fixShortmess = mkOption {
       type = bool;
       description = "Remove the 'F' flag from shortmess to allow messages to be shown. Without doing this, autocommands that deal with filetypes prohibit messages from being shown";
       default = true;
+    };
+
+    extensions = {
+      nvim-metals = {
+        filetypes = mkOption {
+          type = listOf str;
+          default = ["scala" "sbt"];
+          description = "List of filetypes to attach nvim-metals to.";
+        };
+
+        mappings = {
+          listCommands = mkMappingOption "List Metals commands" "<localleader>lc";
+        };
+
+        setupOpts = mkPluginSetupOption "nvim-metals" {
+          on_attach = mkOption {
+            default = mkLuaInline ''
+              function(client, buf)
+                ${optionalString (metalsCfg.mappings.listCommands != null) ''
+                vim.keymap.set('n', '${metalsCfg.mappings.listCommands}', ${listCommandsAction}, {buf=buf, desc='Show all Metals commands'})
+              ''}
+              end
+            '';
+            defaultText = "Creates nvim-metals keymaps.";
+            description = "Function that runs on LSP attach.";
+          };
+
+          settings = mkOption {
+            type = attrsOf anything;
+            description = "Passed to the LSP. See nvim-metals docs.";
+            default = {
+              metalsBinaryPath = getExe pkgs.metals;
+              showImplicitArguments = true;
+              showImplicitConversionsAndClasses = true;
+              showInferredType = true;
+              excludedPackages = [
+                "akka.actor.typed.javadsl"
+                "com.github.swagger.akka.javadsl"
+              ];
+            };
+          };
+        };
+      };
     };
   };
 
@@ -109,52 +109,57 @@ in {
         vim.treesitter.enable = true;
         vim.treesitter.grammars = [cfg.treesitter.package];
       })
+
       (mkIf (cfg.lsp.enable || cfg.dap.enable) {
         vim = {
-          startPlugins = ["nvim-metals"];
-          pluginRC.nvim-metals = entryAfter ["lsp-setup"] ''
-            local metals_caps = capabilities  -- from lsp-setup
+          lazy.plugins = {
+            nvim-metals = {
+              package = "nvim-metals";
+              ft = metalsCfg.filetypes;
+              after = ''
+                local metals = require("metals")
+                local config = vim.tbl_deep_extend(
+                  'force',
+                  metals.bare_config(),
+                  ${toLuaObject metalsCfg.setupOpts}
+                )
+                ${optionalString usingLualine "config.init_options.statusBarProvider = 'on'"}
+                ${optionalString usingDap "metals.setup_dap()"}
+                ${optionalString cfg.fixShortmess ''vim.opt_global.shortmess:remove("F")''}
 
-            local attach_metals_keymaps = function(client, bufnr)
-              attach_keymaps(client, bufnr)  -- from lsp-setup
-              ${optionalString (cfg.lsp.extraMappings.listCommands != null) ''
-              vim.api.nvim_buf_set_keymap(bufnr, 'n', '${cfg.lsp.extraMappings.listCommands}', '<cmd>lua ${listCommandsAction}<CR>', {noremap=true, silent=true, desc='Show all Metals commands'})
-            ''}
-            end
-
-            metals_config = require('metals').bare_config()
-            ${optionalString usingLualine "metals_config.init_options.statusBarProvider = 'on'"}
-
-            metals_config.capabilities = metals_caps
-            metals_config.on_attach = function(client, bufnr)
-              ${optionalString usingDap "require('metals').setup_dap()"}
-              attach_metals_keymaps(client, bufnr)
-            end
-
-            metals_config.settings = ${toLuaObject cfg.lsp.extraSettings}
-            metals_config.settings.metalsBinaryPath = "${cfg.lsp.package}/bin/metals"
-
-            metals_config.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(
-              vim.lsp.diagnostic.on_publish_diagnostics, {
-                virtual_text = {
-                  prefix = '⚠',
-                }
-              }
-            )
-
-            ${optionalString cfg.fixShortmess ''vim.opt_global.shortmess:remove("F")''}
-
-            local lsp_group = vim.api.nvim_create_augroup('lsp', { clear = true })
-
-            vim.api.nvim_create_autocmd('FileType', {
-                group = lsp_group,
-                pattern = {'java', 'scala', 'sbt'},
-                callback = function()
-                    require('metals').initialize_or_attach(metals_config)
-                end,
-            })
-          '';
+                local lsp_group = vim.api.nvim_create_augroup('nvf_metals', { clear = true })
+                vim.api.nvim_create_autocmd('FileType', {
+                    group = lsp_group,
+                    pattern = ${toLuaObject metalsCfg.filetypes},
+                    callback = function()
+                        metals.initialize_or_attach(config)
+                    end,
+                })
+              '';
+            };
+          };
         };
+      })
+
+      (mkIf cfg.dap.enable {
+        vim.debugger.nvim-dap.configurations.scala = [
+          {
+            type = "scala";
+            request = "launch";
+            name = "RunOrTest";
+            metals = {
+              runType = "runOrTestFile";
+            };
+          }
+          {
+            type = "scala";
+            request = "launch";
+            name = "Test Target";
+            metals = {
+              runType = "testTarget";
+            };
+          }
+        ];
       })
     ]
   );
