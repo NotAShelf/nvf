@@ -4,9 +4,9 @@
   pkgs,
   ...
 }: let
-  inherit (lib.modules) mkIf;
+  inherit (lib.modules) mkIf mkMerge;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.diagnostics.presets;
 in {
@@ -23,12 +23,19 @@ in {
     };
   };
 
-  config.vim.diagnostics.nvim-lint.linters = {
-    mago_lint = mkIf cfg.mago_lint.enable {
-      cmd = getExe pkgs.mago;
-    };
-    mago_analyze = mkIf cfg.mago_analyze.enable {
-      cmd = getExe pkgs.mago;
-    };
-  };
+  config = mkIf (cfg.mago_lint.enable || cfg.mago_analyze.enable) (
+    mkMerge [
+      {
+        vim.vendor.executables.checks = [pkgs.mago.meta.mainProgram];
+      }
+
+      (mkIf cfg.mago_lint.enable {
+        vim.diagnostics.nvim-lint.linters.mago_lint.cmd = getVendorExe config pkgs pkgs.mago;
+      })
+
+      (mkIf cfg.mago_analyze.enable {
+        vim.diagnostics.nvim-lint.linters.mago_analyze.cmd = getVendorExe config pkgs pkgs.mago;
+      })
+    ]
+  );
 }

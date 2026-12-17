@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.diagnostics.presets.statix;
 in {
@@ -18,6 +18,9 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.diagnostics.nvim-lint.linters.statix.cmd = getExe pkgs.statix;
+    vim = {
+      vendor.executables.checks = [pkgs.statix.meta.mainProgram];
+      diagnostics.nvim-lint.linters.statix.cmd = getVendorExe config pkgs pkgs.statix;
+    };
   };
 }
