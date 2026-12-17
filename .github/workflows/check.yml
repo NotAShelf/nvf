@@ -52,7 +52,7 @@ jobs:
             trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= feel-co.cachix.org-1:nwEFNnwZvtl4KKSH5LDg+/+K7bV0vcs6faMHAJ6xx0w=
 
       - name: Check formatting via Alejandra
-        run: nix run nixpkgs#alejandra -- --check . --exclude npins
+        run: nix run nixpkgs#alejandra -- --check . --exclude .tack
 
       - name: Check formatting via Deno
         run: nix run nixpkgs#deno -- fmt --check --ext md **/*.md

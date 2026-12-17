@@ -26,8 +26,8 @@ jobs:
           git checkout -b $BRANCH_NAME
           echo "BRANCH_NAME=$BRANCH_NAME" >> $GITHUB_ENV
 
-      - name: Update npins
-        run: nix run nixpkgs#npins update
+      - name: Update tack
+        run: nix run nixpkgs#tack update
 
       # Only update Nixpkgs. mnw might break on update, better to track it manually to avoid
       # unexpected breakage.
@@ -75,7 +75,7 @@ jobs:
           base: main
           labels: dependencies,automated pr
           token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "npins: bump all plugins (${{ env.DATE }})"
+          commit-message: "tack: bump all plugins (${{ env.DATE }})"
           title: "Weekly Dependency Updates: ${{ env.DATE }}"
           body: |
             > [!NOTE]
@@ -84,7 +84,7 @@ jobs:
 
             Updates Performed:
 
-            - Updated dependencies using `npins update`
+            - Updated dependencies using `tack update`
             - Updated nixpkgs using `nix flake update nixpkgs`
 
             If the verification steps have passed, updates should be safe to merge. For failing CI steps
