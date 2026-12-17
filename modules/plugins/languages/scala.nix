@@ -63,7 +63,13 @@ in {
       nvim-metals = {
         filetypes = mkOption {
           type = listOf str;
-          default = ["scala" "sbt"];
+          default =
+            ["scala" "sbt"]
+            ++ optional (!javaLspEnabled) "java";
+          defaultText = ''
+            "scala" and "sbt". "java" is only included if
+            {option}`vim.languages.java.lsp.enable` is false.
+          '';
           description = "List of filetypes to attach nvim-metals to.";
         };
 
