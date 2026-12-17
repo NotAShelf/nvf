@@ -116,7 +116,7 @@ isMaximal: {
       qml.enable = false;
       r.enable = false;
       ruby.enable = false;
-      scala.enable = false;
+      scala.enable = true;
       standard-ml.enable = false;
       svelte.enable = false;
       tera.enable = false;
