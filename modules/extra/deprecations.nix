@@ -124,5 +124,33 @@ in {
         ["vim" "languages" "dart" "flutter-tools" "flutterPackage"]
         ["vim" "languages" "dart" "extensions" "flutter-tools" "setupOpts" "flutter_path"])
     ]
+
+    # 2026-12-17
+    [
+      (
+        mkRenamedOptionModule
+        ["vim" "languages" "scala" "lsp" "extraMappings"]
+        ["vim" "languages" "scala" "extensions" "nvim-metals" "mappings"]
+      )
+      (
+        mkRenamedOptionModule
+        ["vim" "languages" "scala" "lsp" "extraSettings"]
+        ["vim" "languages" "scala" "extensions" "nvim-metals" "setupOpts" "settings"]
+      )
+      (
+        mkRemovedOptionModule
+        ["vim" "languages" "scala" "dap" "config"]
+        ''
+          Please use `vim.debugger.nvim-dap.configurations.scala` instead.
+        ''
+      )
+      (
+        mkRemovedOptionModule
+        ["vim" "languages" "scala" "lsp" "package"]
+        ''
+          Please use `vim.languages.scala.extensions.nvim-metals.setupOpts.settings.metalsBinaryPath` instead.
+        ''
+      )
+    ]
   ];
 }
