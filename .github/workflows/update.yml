@@ -27,7 +27,9 @@ jobs:
           echo "BRANCH_NAME=$BRANCH_NAME" >> $GITHUB_ENV
 
       - name: Update npins
-        run: nix run nixpkgs#npins update
+        run: |
+          nix run nixpkgs#npins --inputs-from . --override-input nixpkgs nixpkgs \
+            -- update
 
       # Only update Nixpkgs. mnw might break on update, better to track it manually to avoid
       # unexpected breakage.
