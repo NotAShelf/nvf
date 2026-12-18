@@ -6,6 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
+  inherit (lib.nvim.meta) getVendorExe';
 
   cfg = config.vim.formatter.conform-nvim.presets.bean-format;
 in {
@@ -17,8 +18,9 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.bean-format = {
-      command = "${pkgs.beancount}/bin/bean-format";
+    vim = {
+      vendor.executables.checks = ["bean-format"];
+      formatter.conform-nvim.setupOpts.formatters.bean-format.command = getVendorExe' config pkgs pkgs.beancount "bean-format";
     };
   };
 }

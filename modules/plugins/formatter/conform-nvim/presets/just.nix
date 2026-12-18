@@ -6,8 +6,8 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets.just;
 in {
@@ -19,20 +19,23 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.just = {
-      command = getExe pkgs.just;
-      stdin = false;
-      args = mkLuaInline ''
-        function(self, ctx)
-          local indent = not vim.bo[ctx.buf].expandtab and "\t" or string.rep(" ", vim.bo[ctx.buf].shiftwidth)
-          return {
-            "--fmt",
-            "--indentation", indent,
-            "--justfile",
-            "$FILENAME",
-          }
-        end
-      '';
+    vim = {
+      vendor.executables.checks = [pkgs.just.meta.mainProgram];
+      formatter.conform-nvim.setupOpts.formatters.just = {
+        command = getVendorExe config pkgs pkgs.just;
+        stdin = false;
+        args = mkLuaInline ''
+          function(self, ctx)
+            local indent = not vim.bo[ctx.buf].expandtab and "\t" or string.rep(" ", vim.bo[ctx.buf].shiftwidth)
+            return {
+              "--fmt",
+              "--indentation", indent,
+              "--justfile",
+              "$FILENAME",
+            }
+          end
+        '';
+      };
     };
   };
 }

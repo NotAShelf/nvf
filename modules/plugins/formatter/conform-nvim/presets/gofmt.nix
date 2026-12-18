@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe';
+  inherit (lib.nvim.meta) getVendorExe';
 
   cfg = config.vim.formatter.conform-nvim.presets.gofmt;
 in {
@@ -18,8 +18,9 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.gofmt = {
-      command = getExe' pkgs.go "gofmt";
+    vim = {
+      vendor.executables.checks = ["gofmt"];
+      formatter.conform-nvim.setupOpts.formatters.gofmt.command = getVendorExe' config pkgs pkgs.go "gofmt";
     };
   };
 }

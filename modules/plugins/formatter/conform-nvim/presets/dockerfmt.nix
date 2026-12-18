@@ -6,8 +6,8 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets.dockerfmt;
 in {
@@ -19,15 +19,18 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.dockerfmt = {
-      command = getExe pkgs.dockerfmt;
-      args = mkLuaInline ''
-        function(self, ctx)
-          return {
-            "--indent", ctx.shiftwidth,
-          }
-        end
-      '';
+    vim = {
+      vendor.executables.checks = [pkgs.dockerfmt.meta.mainProgram];
+      formatter.conform-nvim.setupOpts.formatters.dockerfmt = {
+        command = getVendorExe config pkgs pkgs.dockerfmt;
+        args = mkLuaInline ''
+          function(self, ctx)
+            return {
+              "--indent", ctx.shiftwidth,
+            }
+          end
+        '';
+      };
     };
   };
 }

@@ -6,8 +6,8 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets.nixfmt-rs;
 in {
@@ -19,13 +19,16 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.nixfmt-rs = {
-      command = getExe pkgs.nixfmt-rs;
-      args = mkLuaInline ''
-        function(self, ctx)
-          return {"--indent=" .. ctx.shiftwidth}
-        end
-      '';
+    vim = {
+      vendor.executables.checks = [pkgs.nixfmt-rs.meta.mainProgram];
+      formatter.conform-nvim.setupOpts.formatters.nixfmt-rs = {
+        command = getVendorExe config pkgs pkgs.nixfmt-rs;
+        args = mkLuaInline ''
+          function(self, ctx)
+            return {"--indent=" .. ctx.shiftwidth}
+          end
+        '';
+      };
     };
   };
 }
