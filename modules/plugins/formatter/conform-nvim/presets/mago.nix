@@ -4,9 +4,9 @@
   pkgs,
   ...
 }: let
-  inherit (lib.modules) mkIf;
+  inherit (lib.modules) mkIf mkMerge;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets;
 in {
@@ -26,28 +26,37 @@ in {
     };
   };
 
-  config = {
-    vim.formatter.conform-nvim.setupOpts.formatters = {
-      mago = mkIf cfg.mago.enable {
-        command = getExe pkgs.mago;
-        stdin = true;
-        args = [
-          "--colors=never"
-          "format"
-          "--stdin-input"
-        ];
-      };
-      mago-fix = mkIf cfg.mago-fix.enable {
-        command = getExe pkgs.mago;
-        stdin = true;
-        args = [
-          "--colors=never"
-          "lint"
-          "--stdin-input"
-          "--fix"
-          "--format-after-fix"
-        ];
-      };
-    };
-  };
+  config = mkIf (cfg.mago.enable || cfg.mago-fix.enable) (
+    mkMerge [
+      {
+        vim.vendor.executables.checks = [pkgs.mago.meta.mainProgram];
+      }
+
+      (mkIf cfg.mago.enable {
+        vim.formatter.conform-nvim.setupOpts.formatters.mago = {
+          command = getVendorExe config pkgs pkgs.mago;
+          stdin = true;
+          args = [
+            "--colors=never"
+            "format"
+            "--stdin-input"
+          ];
+        };
+      })
+
+      (mkIf cfg.mago-fix.enable {
+        vim.formatter.conform-nvim.setupOpts.formatters.mago-fix = {
+          command = getVendorExe config pkgs pkgs.mago;
+          stdin = true;
+          args = [
+            "--colors=never"
+            "lint"
+            "--stdin-input"
+            "--fix"
+            "--format-after-fix"
+          ];
+        };
+      })
+    ]
+  );
 }

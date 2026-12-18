@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe';
+  inherit (lib.nvim.meta) getVendorExe';
 
   cfg = config.vim.formatter.conform-nvim.presets.golines;
 in {
@@ -18,8 +18,9 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.golines = {
-      command = getExe' pkgs.go "golines";
+    vim = {
+      vendor.executables.checks = ["golines"];
+      formatter.conform-nvim.setupOpts.formatters.golines.command = getVendorExe' config pkgs pkgs.go "golines";
     };
   };
 }

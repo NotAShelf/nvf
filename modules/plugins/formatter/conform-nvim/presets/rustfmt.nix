@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets.rustfmt;
 in {
@@ -18,9 +18,12 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.rustfmt = {
-      command = getExe pkgs.rustfmt;
-      options.default_edition = "2024";
+    vim = {
+      vendor.executables.checks = [pkgs.rustfmt.meta.mainProgram];
+      formatter.conform-nvim.setupOpts.formatters.rustfmt = {
+        command = getVendorExe config pkgs pkgs.rustfmt;
+        options.default_edition = "2024";
+      };
     };
   };
 }

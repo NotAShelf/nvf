@@ -5,9 +5,9 @@
   ...
 }: let
   inherit (lib.modules) mkIf;
-  inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe';
   inherit (lib.generators) mkLuaInline;
+  inherit (lib.nvim.types) mkFormatterPresetEnableOption;
+  inherit (lib.nvim.meta) getVendorExe';
 
   cfg = config.vim.formatter.conform-nvim.presets.nimpretty;
 in {
@@ -19,16 +19,19 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.nimpretty = {
-      command = getExe' pkgs.nim "nimpretty";
-      args = mkLuaInline ''
-        function(self, ctx)
-          return {
-            "--indent:" .. ctx.shiftwidth,
-            "$FILENAME",
-          }
-        end
-      '';
+    vim = {
+      vendor.executables.checks = ["nimpretty"];
+      formatter.conform-nvim.setupOpts.formatters.nimpretty = {
+        command = getVendorExe' config pkgs pkgs.nim "nimpretty";
+        args = mkLuaInline ''
+          function(self, ctx)
+            return {
+              "--indent:" .. ctx.shiftwidth,
+              "$FILENAME",
+            }
+          end
+        '';
+      };
     };
   };
 }

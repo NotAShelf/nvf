@@ -6,8 +6,8 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets.gersemi;
 in {
@@ -19,18 +19,21 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.gersemi = {
-      command = getExe pkgs.gersemi;
-      args = mkLuaInline ''
-        function(self, ctx)
-          local indent = vim.bo[ctx.buf].expandtab and vim.bo[ctx.buf].shiftwidth or "tabs"
-          return {
-            "--quiet",
-            "--indent", indent,
-            "-",
-          }
-        end
-      '';
+    vim = {
+      vendor.executables.checks = [pkgs.gersemi.meta.mainProgram];
+      formatter.conform-nvim.setupOpts.formatters.gersemi = {
+        command = getVendorExe config pkgs pkgs.gersemi;
+        args = mkLuaInline ''
+          function(self, ctx)
+            local indent = vim.bo[ctx.buf].expandtab and vim.bo[ctx.buf].shiftwidth or "tabs"
+            return {
+              "--quiet",
+              "--indent", indent,
+              "-",
+            }
+          end
+        '';
+      };
     };
   };
 }
