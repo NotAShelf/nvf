@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets.ts-query-ls;
 in {
@@ -16,15 +16,18 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.ts-query-ls = {
-      stdin = false;
-      command = getExe pkgs.ts_query_ls;
-      args = [
-        "format"
-        "$FILENAME"
-      ];
-      # it only formats files ending in `.scm`
-      tmpfile_format = "conform.$RANDOM.$FILENAME.scm";
+    vim = {
+      vendor.executables.checks = [pkgs.ts_query_ls.meta.mainProgram];
+      formatter.conform-nvim.setupOpts.formatters.ts-query-ls = {
+        stdin = false;
+        command = getVendorExe config pkgs pkgs.ts_query_ls;
+        args = [
+          "format"
+          "$FILENAME"
+        ];
+        # it only formats files ending in `.scm`
+        tmpfile_format = "conform.$RANDOM.$FILENAME.scm";
+      };
     };
   };
 }

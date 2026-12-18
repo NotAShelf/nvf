@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets.terraform;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.terraform = {
-      command = getExe pkgs.terraform;
-      args = ["fmt" "-no-color" "$FILENAME"];
-      stdin = false;
+    vim = {
+      vendor.executables.checks = [pkgs.terraform.meta.mainProgram];
+      formatter.conform-nvim.setupOpts.formatters.terraform = {
+        command = getVendorExe config pkgs pkgs.terraform;
+        args = ["fmt" "-no-color" "$FILENAME"];
+        stdin = false;
+      };
     };
   };
 }

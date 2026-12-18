@@ -6,8 +6,8 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets.rumdl;
 in {
@@ -19,20 +19,23 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.rumdl = {
-      command = getExe pkgs.rumdl;
-      stdin = true;
-      args = mkLuaInline ''
-        function(self, ctx)
-          return {
-            "fmt",
-            "--stdin",
-            "--stdin-filename", "$FILENAME",
-            "--config", "MD007.indent = " .. vim.bo[ctx.buf].shiftwidth,
-            "-",
-          }
-        end
-      '';
+    vim = {
+      vendor.executables.checks = [pkgs.rumdl.meta.mainProgram];
+      formatter.conform-nvim.setupOpts.formatters.rumdl = {
+        command = getVendorExe config pkgs pkgs.rumdl;
+        stdin = true;
+        args = mkLuaInline ''
+          function(self, ctx)
+            return {
+              "fmt",
+              "--stdin",
+              "--stdin-filename", "$FILENAME",
+              "--config", "MD007.indent = " .. vim.bo[ctx.buf].shiftwidth,
+              "-",
+            }
+          end
+        '';
+      };
     };
   };
 }
