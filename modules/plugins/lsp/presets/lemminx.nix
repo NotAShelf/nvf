@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.lemminx;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.lemminx = {
-      enable = true;
-      cmd = [(getExe pkgs.lemminx)];
-      root_markers = [".git"];
+    vim = {
+      vendor.executables.checks = [pkgs.lemminx.meta.mainProgram];
+      lsp.servers.lemminx = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.lemminx)];
+        root_markers = [".git"];
+      };
     };
   };
 }

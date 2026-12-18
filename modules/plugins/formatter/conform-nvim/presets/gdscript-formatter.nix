@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets.gdscript-formatter;
 in {
@@ -18,8 +18,9 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.gdscript-formatter = {
-      command = getExe pkgs.gdscript-formatter;
+    vim = {
+      vendor.executables.checks = [pkgs.gdscript-formatter.meta.mainProgram];
+      formatter.conform-nvim.setupOpts.formatters.gdscript-formatter.command = getVendorExe config pkgs pkgs.gdscript-formatter;
     };
   };
 }

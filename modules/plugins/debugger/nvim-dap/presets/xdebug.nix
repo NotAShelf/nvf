@@ -5,8 +5,8 @@
   ...
 }: let
   inherit (lib.modules) mkIf;
-  inherit (lib.meta) getExe;
   inherit (lib.nvim.types) mkDapPresetEnableOption;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.debugger.nvim-dap.presets.xdebug;
 in {
@@ -17,13 +17,16 @@ in {
     };
   };
 
-  config.vim.debugger.nvim-dap.adapters = mkIf cfg.enable {
-    xdebug = {
-      type = "executable";
-      command = getExe pkgs.nodejs;
-      args = [
-        "${pkgs.vscode-extensions.xdebug.php-debug}/share/vscode/extensions/xdebug.php-debug/out/phpDebug.js"
-      ];
+  config = mkIf cfg.enable {
+    vim = {
+      vendor.executables.checks = [pkgs.nodejs.meta.mainProgram];
+      debugger.nvim-dap.adapters.xdebug = {
+        type = "executable";
+        command = getVendorExe pkgs.nodejs;
+        args = [
+          "${pkgs.vscode-extensions.xdebug.php-debug}/share/vscode/extensions/xdebug.php-debug/out/phpDebug.js"
+        ];
+      };
     };
   };
 }

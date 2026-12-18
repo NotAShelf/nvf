@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe';
+  inherit (lib.nvim.meta) getVendorExe';
   inherit (lib.generators) mkLuaInline;
   inherit (lib.nvim.dag) entryBefore;
 
@@ -21,9 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
+      vendor.executables.checks = ["pyright-langserver"];
       lsp.servers.pyright = {
         enable = true;
-        cmd = [(getExe' pkgs.pyright "pyright-langserver") "--stdio"];
+        cmd = [(getVendorExe' config pkgs pkgs.pyright "pyright-langserver") "--stdio"];
         root_markers = [".git" "pyrightconfig.json"];
         settings = {
           python = {

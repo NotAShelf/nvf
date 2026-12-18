@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.gitlab-ci-ls;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.gitlab-ci-ls = {
-      enable = true;
-      cmd = [(getExe pkgs.gitlab-ci-ls)];
-      root_markers = [".git" ".gitlab"];
+    vim = {
+      vendor.executables.checks = [pkgs.gitlab-ci-ls.meta.mainProgram];
+      lsp.servers.gitlab-ci-ls = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.gitlab-ci-ls)];
+        root_markers = [".git" ".gitlab"];
+      };
     };
   };
 }

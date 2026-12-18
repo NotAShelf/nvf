@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe';
+  inherit (lib.nvim.meta) getVendorExe';
 
   cfg = config.vim.formatter.conform-nvim.presets.latexindent;
+  pkg = pkgs.texlive.withPackages (p: [p.latexindent]);
 in {
   options.vim.formatter.conform-nvim.presets.latexindent = {
     enable = mkFormatterPresetEnableOption {
@@ -18,8 +19,9 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.latexindent = {
-      command = getExe' (pkgs.texlive.withPackages (p: [p.latexindent])) "latexindent";
+    vim = {
+      vendor.executables.checks = ["latexindent"];
+      formatter.conform-nvim.setupOpts.formatters.latexindent.command = getVendorExe' config pkgs pkg "latexindent";
     };
   };
 }

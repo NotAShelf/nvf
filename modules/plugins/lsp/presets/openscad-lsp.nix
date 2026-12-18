@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.openscad-lsp;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.openscad-lsp = {
-      enable = true;
-      cmd = [(getExe pkgs.openscad-lsp) "--stdio"];
-      root_markers = [".git"];
+    vim = {
+      vendor.executables.checks = [pkgs.openscad-lsp.meta.mainProgram];
+      lsp.servers.openscad-lsp = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.openscad-lsp) "--stdio"];
+        root_markers = [".git"];
+      };
     };
   };
 }

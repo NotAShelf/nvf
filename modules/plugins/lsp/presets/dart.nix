@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.dart;
 in {
@@ -18,21 +18,24 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.dart = {
-      enable = true;
-      cmd = [(getExe pkgs.dart) "language-server" "--protocol=lsp"];
-      root_markers = [".git" "pubspec.yaml"];
-      init_options = {
-        onlyAnalyzeProjectsWithOpenFiles = true;
-        suggestFromUnimportedLibraries = true;
-        closingLabels = true;
-        outline = true;
-        flutterOutline = true;
-      };
-      settings = {
-        dart = {
-          completeFunctionCalls = true;
-          showTodos = true;
+    vim = {
+      vendor.executables.checks = [pkgs.dart.meta.mainProgram];
+      lsp.servers.dart = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.dart) "language-server" "--protocol=lsp"];
+        root_markers = [".git" "pubspec.yaml"];
+        init_options = {
+          onlyAnalyzeProjectsWithOpenFiles = true;
+          suggestFromUnimportedLibraries = true;
+          closingLabels = true;
+          outline = true;
+          flutterOutline = true;
+        };
+        settings = {
+          dart = {
+            completeFunctionCalls = true;
+            showTodos = true;
+          };
         };
       };
     };

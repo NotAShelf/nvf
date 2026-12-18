@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets.gawk;
 in {
@@ -18,9 +18,12 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.gawk = {
-      command = getExe pkgs.gawk;
-      args = ["-f" "-" "-o-"];
+    vim = {
+      vendor.executables.checks = [pkgs.gawk.meta.mainProgram];
+      formatter.conform-nvim.setupOpts.formatters.gawk = {
+        command = getVendorExe config pkgs pkgs.gawk;
+        args = ["-f" "-" "-o-"];
+      };
     };
   };
 }
