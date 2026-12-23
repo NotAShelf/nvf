@@ -93,12 +93,16 @@ in {
         encoding = "utf-8";
         hidden = true;
         expandtab = true;
-
-        # Junkfile Behaviour
-        swapfile = !cfg.preventJunkFiles;
-        backup = !cfg.preventJunkFiles;
-        writebackup = !cfg.preventJunkFiles;
       }
+
+      (optionalAttrs cfg.preventJunkFiles {
+        # Junkfile Behaviour. Only set when preventing junk files; when
+        # disabled, Neovim's own defaults (swapfile=true, backup=false,
+        # writebackup=true) are left untouched instead of being inverted.
+        swapfile = false;
+        backup = false;
+        writebackup = false;
+      })
 
       (optionalAttrs cfg.undoFile.enable {
         undofile = true;
