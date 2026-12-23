@@ -39,10 +39,10 @@ in {
       default = true;
       example = false;
       description = ''
-        Prevent swapfile and backupfile from being created.
+        Disable swap files and backup files, including backups made during writes.
 
-        `false` is the default Neovim behaviour. If you wish to create
-        backup and swapfiles, set this option to `false`.
+        Set this to `false` to leave `swapfile`, `backup`, and `writebackup` at
+        Neovim's defaults. To change them individually, use `vim.options`.
       '';
     };
 
@@ -93,12 +93,13 @@ in {
         encoding = "utf-8";
         hidden = true;
         expandtab = true;
-
-        # Junkfile Behaviour
-        swapfile = !cfg.preventJunkFiles;
-        backup = !cfg.preventJunkFiles;
-        writebackup = !cfg.preventJunkFiles;
       }
+
+      (optionalAttrs cfg.preventJunkFiles {
+        swapfile = false;
+        backup = false;
+        writebackup = false;
+      })
 
       (optionalAttrs cfg.undoFile.enable {
         undofile = true;
