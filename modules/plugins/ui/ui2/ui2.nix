@@ -30,6 +30,21 @@ in {
   options.vim.ui.ui2 = {
     enable = mkEnableOption "the Neovim 0.12+ experimental built-in UI overhaul";
 
+    messageopts = {
+      maxheight = mkOption {
+        description = "ui2 only. Maximum height of the expanded cmdline for message display, as a percentage of 'lines'.";
+        type = int;
+        default = 50;
+        example = 40;
+      };
+      timeout = mkOption {
+        description = "ui2 only. Time in milliseconds that a message is visible in the message window.";
+        type = int;
+        default = 4000;
+        example = 1500;
+      };
+    };
+
     setupOpts = mkPluginSetupOption "ui2" {
       msg = {
         targets = mkOption {
@@ -53,20 +68,11 @@ in {
             quickfix = "msg";
           };
         };
-        cmd = {
-          height = heightOption "cmdline" 0.5;
-        };
         dialog = {
           height = heightOption "dialog" 0.5;
         };
         msg = {
           height = heightOption "msg" 0.5;
-          timeout = mkOption {
-            description = "Time a message is visible in the message window";
-            type = int;
-            default = 4000;
-            example = 1500;
-          };
         };
         pager = {
           height = heightOption "pager" 1;
