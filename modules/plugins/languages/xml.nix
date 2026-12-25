@@ -13,7 +13,7 @@
   cfg = config.vim.languages.xml;
 
   defaultServers = ["lemminx"];
-  servers = ["lemminx"];
+  servers = ["lemminx" "shopware-lsp"];
 in {
   options.vim.languages.xml = {
     enable = mkEnableOption "XML language support";
