@@ -703,9 +703,9 @@ in the docs.</p>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Prevent swapfile and backupfile from being created.</p>
-<p><code>false</code> is the default Neovim behaviour. If you wish to create
-backup and swapfiles, set this option to <code>false</code>.</p>
+  <div class="option-description"><html><head></head><body><p>Disable swap files and backup files, including backups made during writes.</p>
+<p>Set this to <code>false</code> to leave <code>swapfile</code>, <code>backup</code>, and <code>writebackup</code> at
+Neovim's defaults. To change them individually, use <code>vim.options</code>.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
