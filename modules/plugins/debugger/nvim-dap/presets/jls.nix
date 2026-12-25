@@ -6,8 +6,8 @@
   ...
 }: let
   inherit (lib.modules) mkIf;
-  inherit (lib.meta) getExe';
   inherit (lib.nvim.types) mkDapPresetEnableOption;
+  inherit (lib.nvim.meta) getVendorExe';
 
   cfg = config.vim.debugger.nvim-dap.presets.jls;
   pkg = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.jls;
@@ -19,10 +19,13 @@ in {
     };
   };
 
-  config.vim.debugger.nvim-dap.adapters = mkIf cfg.enable {
-    jls = {
-      type = "executable";
-      command = getExe' pkg "jls-dap";
+  config = mkIf cfg.enable {
+    vim = {
+      vendor.executables.checks = ["jls-dap"];
+      debugger.nvim-dap.adapters.jls = {
+        type = "executable";
+        command = getVendorExe' pkg "jls-dap";
+      };
     };
   };
 }

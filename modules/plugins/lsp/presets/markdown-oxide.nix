@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.markdown-oxide;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.markdown-oxide = {
-      enable = true;
-      cmd = [(getExe pkgs.markdown-oxide)];
-      root_markers = [".git" ".moxide.toml" ".obsidian"];
+    vim = {
+      vendor.executables.checks = [pkgs.markdown-oxide.meta.mainProgram];
+      lsp.servers.markdown-oxide = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.markdown-oxide)];
+        root_markers = [".git" ".moxide.toml" ".obsidian"];
+      };
     };
   };
 }

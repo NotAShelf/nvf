@@ -6,8 +6,8 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets.taplo;
 in {
@@ -19,21 +19,24 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.taplo = {
-      command = getExe pkgs.taplo;
-      args = mkLuaInline ''
-        function(self, ctx)
-          local indent = not vim.bo[ctx.buf].expandtab and "\t" or string.rep(" ", vim.bo[ctx.buf].shiftwidth)
-          return {
-            "format",
-            "--stdin-filepath",
-            "$FILENAME",
-            "--option=align_entries=true",
-            "--option=indent_string=" .. indent,
-            "-"
-          }
-        end
-      '';
+    vim = {
+      vendor.executables.checks = [pkgs.taplo.meta.mainProgram];
+      formatter.conform-nvim.setupOpts.formatters.taplo = {
+        command = getVendorExe config pkgs pkgs.taplo;
+        args = mkLuaInline ''
+          function(self, ctx)
+            local indent = not vim.bo[ctx.buf].expandtab and "\t" or string.rep(" ", vim.bo[ctx.buf].shiftwidth)
+            return {
+              "format",
+              "--stdin-filepath",
+              "$FILENAME",
+              "--option=align_entries=true",
+              "--option=indent_string=" .. indent,
+              "-"
+            }
+          end
+        '';
+      };
     };
   };
 }

@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets.tombi;
 in {
@@ -18,14 +18,17 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.tombi = {
-      command = getExe pkgs.tombi;
-      args = [
-        "format"
-        "--stdin-filepath"
-        "$FILENAME"
-        "-"
-      ];
+    vim = {
+      vendor.executables.checks = [pkgs.tombi.meta.mainProgram];
+      formatter.conform-nvim.setupOpts.formatters.tombi = {
+        command = getVendorExe config pkgs pkgs.tombi;
+        args = [
+          "format"
+          "--stdin-filepath"
+          "$FILENAME"
+          "-"
+        ];
+      };
     };
   };
 }

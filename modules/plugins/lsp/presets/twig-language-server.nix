@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.twig-language-server;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.twig-language-server = {
-      enable = true;
-      cmd = [(getExe pkgs.twig-language-server) "--stdio"];
-      root_markers = [".git"];
+    vim = {
+      vendor.executables.checks = [pkgs.twig-language-server.meta.mainProgram];
+      lsp.servers.twig-language-server = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.twig-language-server) "--stdio"];
+        root_markers = [".git"];
+      };
     };
   };
 }

@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.superhtml;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.superhtml = {
-      enable = true;
-      cmd = [(getExe pkgs.superhtml) "lsp"];
-      root_markers = [".git"];
+    vim = {
+      vendor.executables.checks = [pkgs.superhtml.meta.mainProgram];
+      lsp.servers.superhtml = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.superhtml) "lsp"];
+        root_markers = [".git"];
+      };
     };
   };
 }

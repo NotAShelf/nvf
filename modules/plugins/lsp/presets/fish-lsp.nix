@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.lsp.presets.fish-lsp;
 in {
@@ -18,10 +18,13 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.lsp.servers.fish-lsp = {
-      enable = true;
-      cmd = [(getExe pkgs.fish-lsp) "start"];
-      root_markers = ["config.fish" ".git"];
+    vim = {
+      vendor.executables.checks = [pkgs.fish-lsp.meta.mainProgram];
+      lsp.servers.fish-lsp = {
+        enable = true;
+        cmd = [(getVendorExe config pkgs pkgs.fish-lsp) "start"];
+        root_markers = ["config.fish" ".git"];
+      };
     };
   };
 }

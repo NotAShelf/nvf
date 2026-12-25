@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDapPresetEnableOption;
-  inherit (lib.meta) getExe';
+  inherit (lib.nvim.meta) getVendorExe';
 
   cfg = config.vim.debugger.nvim-dap.presets.lldb;
 in {
@@ -18,10 +18,13 @@ in {
     };
   };
 
-  config.vim.debugger.nvim-dap.adapters = mkIf cfg.enable {
-    lldb = {
-      type = "executable";
-      command = getExe' pkgs.lldb "lldb-dap";
+  config = mkIf cfg.enable {
+    vim = {
+      vendor.executables.checks = ["lldb-dap"];
+      debugger.nvim-dap.adapters.lldb = {
+        type = "executable";
+        command = getVendorExe' pkgs.lldb "lldb-dap";
+      };
     };
   };
 }

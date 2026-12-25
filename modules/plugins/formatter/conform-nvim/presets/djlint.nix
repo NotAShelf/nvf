@@ -6,8 +6,8 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets.djlint;
 in {
@@ -19,18 +19,21 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.djlint = {
-      command = getExe pkgs.djlint;
-      args = mkLuaInline ''
-        function(self, ctx)
-          return {
-            "--indent", ctx.shiftwidth,
-            "$FILENAME",
-            "--reformat",
-            "-",
-          }
-        end
-      '';
+    vim = {
+      vendor.executables.checks = [pkgs.djlint.meta.mainProgram];
+      formatter.conform-nvim.setupOpts.formatters.djlint = {
+        command = getVendorExe config pkgs pkgs.djlint;
+        args = mkLuaInline ''
+          function(self, ctx)
+            return {
+              "--indent", ctx.shiftwidth,
+              "$FILENAME",
+              "--reformat",
+              "-",
+            }
+          end
+        '';
+      };
     };
   };
 }

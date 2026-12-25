@@ -4,9 +4,9 @@
   pkgs,
   ...
 }: let
-  inherit (lib.modules) mkIf;
+  inherit (lib.modules) mkIf mkMerge;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets;
 in {
@@ -33,15 +33,23 @@ in {
     };
   };
 
-  config.vim.formatter.conform-nvim.setupOpts.formatters = {
-    biome = mkIf cfg.biome.enable {
-      command = getExe pkgs.biome;
-    };
-    biome-check = mkIf cfg.biome-check.enable {
-      command = getExe pkgs.biome;
-    };
-    biome-organize-imports = mkIf cfg.biome-organize-imports.enable {
-      command = getExe pkgs.biome;
-    };
-  };
+  config = mkIf (cfg.biome.enable || cfg.biome-check.enable || cfg.biome-organize-imports.enable) (
+    mkMerge [
+      {
+        vim.vendor.executables.checks = [pkgs.biome.meta.mainProgram];
+      }
+
+      (mkIf cfg.biome.enable {
+        vim.formatter.conform-nvim.setupOpts.formatters.biome.command = getVendorExe config pkgs pkgs.biome;
+      })
+
+      (mkIf cfg.biome-check.enable {
+        vim.formatter.conform-nvim.setupOpts.formatters.biome-check.command = getVendorExe config pkgs pkgs.biome;
+      })
+
+      (mkIf cfg.biome-organize-imports.enable {
+        vim.formatter.conform-nvim.setupOpts.formatters.biome-organize-imports.command = getVendorExe config pkgs pkgs.biome;
+      })
+    ]
+  );
 }

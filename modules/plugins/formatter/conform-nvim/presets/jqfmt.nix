@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.meta) getExe;
+  inherit (lib.nvim.meta) getVendorExe;
 
   cfg = config.vim.formatter.conform-nvim.presets.jqfmt;
 in {
@@ -18,14 +18,17 @@ in {
   };
 
   config = mkIf cfg.enable {
-    vim.formatter.conform-nvim.setupOpts.formatters.jqfmt = {
-      command = getExe pkgs.jqfmt;
-      args = [
-        "-ob"
-        "-ar"
-        "-op=pipe"
-      ];
-      stdio = true;
+    vim = {
+      vendor.executables.checks = [pkgs.jqfmt.meta.mainProgram];
+      formatter.conform-nvim.setupOpts.formatters.jqfmt = {
+        command = getVendorExe config pkgs pkgs.jqfmt;
+        args = [
+          "-ob"
+          "-ar"
+          "-op=pipe"
+        ];
+        stdio = true;
+      };
     };
   };
 }
