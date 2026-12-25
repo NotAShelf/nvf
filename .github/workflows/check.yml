@@ -39,7 +39,7 @@ jobs:
         uses: ./.github/actions/setup-nix
 
       - name: Check formatting via Alejandra
-        run: nix run nixpkgs#alejandra -- --check . --exclude npins
+        run: nix run nixpkgs#alejandra -- --check . --exclude .tack
 
       - name: Check formatting via Deno
         run: nix run nixpkgs#deno -- fmt --check --ext md **/*.md
