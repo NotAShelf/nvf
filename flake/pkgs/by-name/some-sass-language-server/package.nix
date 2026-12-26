@@ -23,10 +23,10 @@ buildNpmPackage (finalAttrs: {
 
   env.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
 
-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    # The npm build hook rebuilds dependencies after installation. Only the
-    # VS Code publishing tools use keytar; do not compile it on Darwin.
-    npm pkg set --json allowScripts.keytar=false
+  # Disable keytar (only needed for VS Code publishing) before npmConfigHook
+  # runs. buildNpmPackage also passes postPatch to fetchNpmDeps, which lacks npm.
+  postUnpack = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    npm --prefix "$sourceRoot" pkg set --json allowScripts.keytar=false
   '';
 
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [pkg-config];
