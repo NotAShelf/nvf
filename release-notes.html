@@ -149,7 +149,17 @@ current main current main branch</p>
 </li>
 <li>
 <p>Dropping all old deprecations from 26.07 backwards. This is done to keep the
-codebase maintainable.</p>
+codebase maintainable. Options that only printed a deprecation warning in
+26.07 now fail to evaluate, so resolve those warnings before upgrading. Also
+removed:</p>
+<ul>
+<li>The <code>neovim-flake</code> aliases in the <code>nixosModules</code> and <code>homeManagerModules</code>
+flake outputs. Use <code>default</code> or <code>nvf</code> instead.</li>
+<li>The <code>configuration</code> and <code>extraModules</code> arguments of <code>neovimConfiguration</code>.
+Use <code>modules</code> instead.</li>
+<li>The <code>prettierd</code> and <code>black-and-isort</code> formatters. Use <code>prettier</code>, or
+<code>["black" "isort"]</code>, in <code>vim.languages.&lt;lang&gt;.format.type</code> instead.</li>
+</ul>
 </li>
 <li>
 <p><code>theme</code>: replace the single-theme configuration with <code>vim.theme.themes</code> and
@@ -173,7 +183,7 @@ valid.</p>
 <p>Splitting <code>languages.json5</code> from <code>languages.json</code>, because most <code>json</code> and
 <code>jsonc</code> tools don't support it correctly, making it a bad fit to be combined
 into one module, because it creates scenarios where tools are connected to non
-supported filetypes.</p>
+supported filetypes. Enable <code>languages.json5</code> to keep JSON5 support.</p>
 </li>
 <li>
 <p><code>languages.lua</code></p>
@@ -187,15 +197,19 @@ being extremely weird and what most people would never want.</li>
 </li>
 <li>
 <p><code>lsp.presets.deno</code>: modified defaults; removed <code>.git</code> as a root marker and
-enabled <code>workspace_require</code>.</p>
+enabled <code>workspace_required</code>.</p>
 </li>
 <li>
 <p>Disabled/Dropped <code>minimap.codewindow</code> till it supports main branch
 tree-sitter.</p>
 </li>
 <li>
-<p><code>ui.breadcrumbs</code> was removed and completely rebuild under
-<code>statusline.lualine.integrations.breadcrumbs</code>.</p>
+<p><code>ui.breadcrumbs</code> was removed and completely rebuilt under
+<code>statusline.lualine.integrations.breadcrumbs</code>. The <code>enable</code> options and
+<code>lualine.winbar</code> are renamed automatically, but <code>navbuddy.mappings</code> and
+<code>navbuddy.setupOpts</code> must be moved to
+<code>statusline.lualine.integrations.breadcrumbs.navbuddy</code> by hand. <code>source</code> was
+removed, enable the integration you want to use instead.</p>
 </li>
 <li>
 <p>Removed <code>vim-dirtytalk</code> from <code>spellcheck</code> as it is unmaintained and no longer
@@ -204,7 +218,8 @@ works.</p>
 </ul>
 <p><a href="https://github.com/horriblename">horriblename</a></p>
 <ul>
-<li><code>nvimtree</code>: Removed a bunch of setupOpts options (many outdated)
+<li>
+<p><code>nvimtree</code>: Removed a bunch of setupOpts options (many outdated)</p>
 <ul>
 <li><code>actions.expand_all.exclude</code>: <code>[".git", "target", "build", "result"]</code> -&gt;
 <code>[]</code></li>
@@ -222,30 +237,82 @@ long)</li>
 <li><code>renderer.icons.bookmarks_placement</code>: "after" -&gt; "signcolumn"</li>
 <li><code>renderer.icons.diagnostics_placement</code>: "after" -&gt; "signcolumn"</li>
 <li><code>renderer.icons.show.git</code>: false -&gt; true</li>
-<li><code>renderer.root_folder_label</code>: <code>":~:s?$?/..?"</code> -&gt; <code>false</code></li>
-<li><code>renderer.root_folder_label</code>: false -&gt; plugin default</li>
+<li><code>renderer.root_folder_label</code>: <code>false</code> -&gt; <code>":~:s?$?/..?"</code></li>
 <li><code>renderer.special_files</code>: was plugin default + "flake.nix"</li>
 <li>Many more non-breaking option removals</li>
 </ul>
 </li>
-<li>Migrate <code>nvim-dap-go</code> and <code>flutter-tools</code> to setupOpts</li>
-<li>Migrate nvim-metals to extensions &amp; setupOpts
+<li>
+<p>Migrate <code>nvim-dap-go</code> and <code>flutter-tools</code> to setupOpts</p>
+<ul>
+<li><code>languages.dart.flutter-tools</code> moved to
+<code>languages.dart.extensions.flutter-tools</code>. <code>enableNoResolvePatch</code> must be
+moved by hand.</li>
+<li><code>flutterPackage</code> is now <code>setupOpts.flutter_path</code>, which takes the path to
+the <code>flutter</code> binary instead of a package, e.g., <code>lib.getExe pkgs.flutter</code>.</li>
+<li>The <code>color</code> options were removed, as they were removed upstream.</li>
+</ul>
+</li>
+<li>
+<p>Migrate nvim-metals to extensions &amp; setupOpts</p>
 <ul>
 <li>Mappings now use <code>&lt;localleader&gt;</code>, see <code>g:maplocalleader</code></li>
+<li><code>languages.scala.lsp.package</code> was removed. Use
+<code>languages.scala.extensions.nvim-metals.setupOpts.settings.metalsBinaryPath</code>
+instead.</li>
+<li><code>languages.scala.dap.config</code> was removed. Use
+<code>debugger.nvim-dap.configurations.scala</code> instead.</li>
+<li>nvim-metals no longer attaches to Java files if <code>languages.java.lsp</code> is
+enabled. This can be changed with
+<code>languages.scala.extensions.nvim-metals.filetypes</code>.</li>
 </ul>
 </li>
-<li>Fully migrate lualine to setupOpts.
+<li>
+<p><code>treesitter.textobjects</code>: <code>setupOpts</code> is now passed to
+<code>nvim-treesitter-textobjects</code> directly, which no longer creates keymaps from
+<code>select.keymaps</code>. Define them in <code>vim.keymaps</code> instead:</p>
+<pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">vim</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(97,175,239);">keymaps</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(132,139,152);">[</span><br>&nbsp;&nbsp;<span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(86,182,194);">mode</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(132,139,152);">[</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">o</span><span style="color:rgb(152,195,121);">"</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">x</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">]</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(86,182,194);">key</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">af</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(86,182,194);">lua</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(209,154,102);">true</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(86,182,194);">action</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">''</span><span style="color:rgb(152,195,121);"></span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function()</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;require("nvim-treesitter-textobjects.select").select_textobject(</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"@function.outer",&nbsp;"textobjects"</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end</span><br><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:rgb(152,195,121);">''</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(132,139,152);">}</span><br><span style="color:rgb(132,139,152);">]</span><span style="color:rgb(132,139,152);">;</span><br></code></pre>
+</li>
+<li>
+<p><code>notes.neorg</code>: <code>core.defaults</code> is no longer added to <code>setupOpts.load</code>. If you
+load other modules, add <code>"core.defaults" = {};</code> next to them.</p>
+</li>
+<li>
+<p>Fully migrate lualine to setupOpts.</p>
 <ul>
 <li>
+<p>Options such as <code>theme</code> and <code>globalStatus</code> are renamed to their upstream
+names in <code>setupOpts.options</code>, with a migration warning.</p>
+</li>
+<li>
 <p>For lualine sections, you can start by adding <code>map mkLuaInline</code> (use
-<code>mkDefault + mkAfter</code> if you are converting <code>extra*Section</code> instead):</p>
-<pre class="highlight"><code class="language-diff">vim.statusline.lualine&nbsp;=&nbsp;{<br><span style="color:rgb(92,99,112);font-style: italic;">#&nbsp;use&nbsp;`map&nbsp;mkLuaInline`&nbsp;to&nbsp;get&nbsp;something&nbsp;working&nbsp;quick,&nbsp;then</span><br><span style="color:rgb(92,99,112);font-style: italic;">#&nbsp;nixify&nbsp;each&nbsp;option&nbsp;at&nbsp;your&nbsp;own&nbsp;pace</span><br><span style="color:rgb(232,102,113);">-</span><span style="color:rgb(232,102,113);">&nbsp;&nbsp;activeSection.a&nbsp;=&nbsp;[</span><br><span style="color:rgb(232,102,113);">+</span><span style="color:rgb(152,195,121);">&nbsp;&nbsp;sections.lualine_a&nbsp;=&nbsp;map&nbsp;lib.generators.mkLuaInline&nbsp;[</span><br>&nbsp;&nbsp;&nbsp;&nbsp;"'filetype'"<br>&nbsp;&nbsp;&nbsp;&nbsp;"{'location',&nbsp;some_option&nbsp;=&nbsp;false}"<br>&nbsp;&nbsp;];<br><br><span style="color:rgb(92,99,112);font-style: italic;">#&nbsp;use&nbsp;mkDefault&nbsp;+&nbsp;mkAfter&nbsp;to&nbsp;extend&nbsp;NVF&nbsp;defaults&nbsp;instead&nbsp;of&nbsp;replace</span><br><span style="color:rgb(232,102,113);">-</span><span style="color:rgb(232,102,113);">&nbsp;&nbsp;extraInactiveSection.x&nbsp;=</span><br><span style="color:rgb(232,102,113);">+</span><span style="color:rgb(152,195,121);">&nbsp;&nbsp;inactive_sections.lualine_x&nbsp;=</span><br><span style="color:rgb(232,102,113);">+</span><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;mkDefault&nbsp;(mkAfter&nbsp;(map&nbsp;lib.generators.mkLuaInline</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"function()&nbsp;return&nbsp;'something'&nbsp;end"<br><span style="color:rgb(232,102,113);">-</span><span style="color:rgb(232,102,113);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;];</span><br><span style="color:rgb(232,102,113);">+</span><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]));</span><br>};<br></code></pre>
+<code>mkOptionDefault + mkAfter</code> if you are converting <code>extra*Section</code> instead):</p>
+<pre class="highlight"><code class="language-diff">vim.statusline.lualine&nbsp;=&nbsp;{<br><span style="color:rgb(92,99,112);font-style: italic;">#&nbsp;use&nbsp;`map&nbsp;mkLuaInline`&nbsp;to&nbsp;get&nbsp;something&nbsp;working&nbsp;quick,&nbsp;then</span><br><span style="color:rgb(92,99,112);font-style: italic;">#&nbsp;nixify&nbsp;each&nbsp;option&nbsp;at&nbsp;your&nbsp;own&nbsp;pace</span><br><span style="color:rgb(232,102,113);">-</span><span style="color:rgb(232,102,113);">&nbsp;&nbsp;activeSection.a&nbsp;=&nbsp;[</span><br><span style="color:rgb(232,102,113);">+</span><span style="color:rgb(152,195,121);">&nbsp;&nbsp;setupOpts.sections.lualine_a&nbsp;=&nbsp;map&nbsp;lib.generators.mkLuaInline&nbsp;[</span><br>&nbsp;&nbsp;&nbsp;&nbsp;"'filetype'"<br>&nbsp;&nbsp;&nbsp;&nbsp;"{'location',&nbsp;some_option&nbsp;=&nbsp;false}"<br>&nbsp;&nbsp;];<br><br><span style="color:rgb(92,99,112);font-style: italic;">#&nbsp;use&nbsp;mkOptionDefault&nbsp;+&nbsp;mkAfter&nbsp;to&nbsp;extend&nbsp;NVF&nbsp;defaults&nbsp;instead&nbsp;of&nbsp;replace</span><br><span style="color:rgb(232,102,113);">-</span><span style="color:rgb(232,102,113);">&nbsp;&nbsp;extraInactiveSection.x&nbsp;=</span><br><span style="color:rgb(232,102,113);">+</span><span style="color:rgb(152,195,121);">&nbsp;&nbsp;setupOpts.inactive_sections.lualine_x&nbsp;=</span><br><span style="color:rgb(232,102,113);">+</span><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;mkOptionDefault&nbsp;(mkAfter&nbsp;(map&nbsp;lib.generators.mkLuaInline</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"function()&nbsp;return&nbsp;'something'&nbsp;end"<br><span style="color:rgb(232,102,113);">-</span><span style="color:rgb(232,102,113);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;];</span><br><span style="color:rgb(232,102,113);">+</span><span style="color:rgb(152,195,121);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]));</span><br>};<br></code></pre>
 </li>
 </ul>
 </li>
-<li>Deprecate internal Lua variables <code>vim.g.formatsave</code> and
-<code>vim.b.disableFormatSave</code>. Replaced with <code>vim.g.nvf_format_save</code> and
-<code>vim.b.nvf_format_save</code>.</li>
+<li>
+<p>Replace the internal Lua variables <code>vim.g.formatsave</code> and
+<code>vim.b.disableFormatSave</code> with <code>vim.g.nvf_format_save</code> and
+<code>vim.b.nvf_format_save</code>. The old variables have no effect.</p>
+<ul>
+<li>The meaning of the buffer variable is inverted: use
+<code>vim.b.nvf_format_save = false</code> instead of <code>vim.b.disableFormatSave = true</code>.</li>
+</ul>
+</li>
+</ul>
+<p><a href="https://github.com/CaueAnjos">CaueAnjos</a></p>
+<ul>
+<li>Removed <code>languages.csharp.extensions.roslyn-nvim.setupOpts.extensions</code>, which
+configured the Razor extensions. Setting it is now an error.</li>
+</ul>
+<p><a href="https://github.com/sand4rt">sand4rt</a></p>
+<ul>
+<li><code>vim.lib.mkMappingOption</code> now takes the plugin name as its first argument:
+<code>mkMappingOption "Plugin" "Description" "&lt;key&gt;"</code>. Keymap descriptions of
+plugin modules now consistently use the <code>Description [Plugin]</code> format, making
+them searchable by plugin name in keymap pickers. Third-party modules calling
+<code>mkMappingOption</code> must be updated.</li>
 </ul>
 <p><a href="https://github.com/notashelf">NotAShelf</a></p>
 <ul>
@@ -261,12 +328,19 @@ top of Astro's Rust compiler. Formatting output may differ from 0.x; see the
 </li>
 </ul>
 <h2 id="sec-release-26-12-changelog">Changelog</h2>
+<p><a href="https://github.com/sand4rt">sand4rt</a></p>
 <ul>
-<li>Added <a href="https://github.com/sand4rt/zen.nvim">zen.nvim</a> under <code>vim.ui.zen-nvim</code>
+<li>
+<p>Added <a href="https://github.com/sand4rt/zen.nvim">zen.nvim</a> under <code>vim.ui.zen-nvim</code>
 with <code>enable</code> and <code>setupOpts</code> for automatic buffer centering and side-buffer
 layouts. Defaults include built-in help, manual, commit, and quickfix buffers,
 plus enabled Fugitive, Neo-tree, Undotree, DAP/DAP UI, Trouble, Noice, and
-Kulala integrations. Explicit <code>setupOpts</code> side lists override these layouts.</li>
+Kulala integrations. Explicit <code>setupOpts</code> side lists override these layouts.</p>
+</li>
+<li>
+<p><code>lsp.presets.harper</code>: added missing filetypes, such as <code>typescript</code>, <code>toml</code>,
+<code>typst</code>, <code>tex</code> and <code>org</code>.</p>
+</li>
 </ul>
 <p><a href="https://github.com/connor-grady">connor-grady</a>:</p>
 <ul>
@@ -300,7 +374,14 @@ LSP.</li>
 </ul>
 <p><a href="https://github.com/snoweuph">Snoweuph</a></p>
 <ul>
-<li>Added <code>vendor.executables</code> to allow configuring how NVF vendors binaries.</li>
+<li>Added <code>vendor.executables</code> to allow configuring how NVF vendors binaries.
+<ul>
+<li>Set <code>variant = "path"</code> to prefer executables already on <code>PATH</code> over the
+vendored ones.</li>
+<li>Set <code>enable = false</code> to not vendor executables at all. <code>:checkhealth</code>
+reports the ones that are missing.</li>
+</ul>
+</li>
 </ul>
 <ul>
 <li>
@@ -327,7 +408,7 @@ LSP.</li>
 <li>Tree-sitter</li>
 <li>Formatter
 <ul>
-<li><code>sblc</code></li>
+<li><code>sbcl</code></li>
 <li><code>emacs</code></li>
 </ul>
 </li>
@@ -385,6 +466,11 @@ required order.</li>
 <li><code>go</code>
 <ul>
 <li>Added tree-sitter injections for <code>sqlx</code> queries.</li>
+</ul>
+</li>
+<li><code>typst</code>
+<ul>
+<li>Updated <code>typst-concealer</code> to fix previews with newer Typst versions.</li>
 </ul>
 </li>
 </ul>
@@ -491,13 +577,6 @@ error at runtime.</p>
 <p><code>languages.lua.extensions.lazydev</code>: fix mismatch between Lua LSP client names
 expected by <code>lazydev.nvim</code> and those defined in nvf.</p>
 </li>
-<li>
-<p><code>vim.lib.mkMappingOption</code> now takes the plugin name as its first argument:
-<code>mkMappingOption "Plugin" "Description" "&lt;key&gt;"</code>. Keymap descriptions of
-plugin modules now consistently use the <code>Description [Plugin]</code> format, making
-them searchable by plugin name in keymap pickers. Third-party modules calling
-<code>mkMappingOption</code> must be updated.</p>
-</li>
 </ul>
 <p><a href="https://github.com/AugustDeer">AugustDeer</a>:</p>
 <ul>
@@ -518,6 +597,7 @@ inferencing the <code>vim.keymaps.*.lua</code> option.</li>
 <li>Allow raw Lua values in <code>autocmds.pattern</code></li>
 <li>Strengthen autocmd check to disallow autocmds with no callback and command</li>
 <li>Fixed flipped logic of vim.b.nvf_format_save</li>
+<li><code>lualine</code>: fix diagnostics being shown twice in the default sections</li>
 </ul>
 <p><a href="https://github.com/myume">myume</a>:</p>
 <ul>
@@ -555,6 +635,21 @@ with LSP fallback when conform is enabled.</li>
 <ul>
 <li>Fix <code>nvim-dap-go</code> failing to load: its <code>setupModule</code> pointed to <code>nvim-dap</code>
 instead of <code>dap-go</code>, so <code>require("nvim-dap")</code> errored on startup.</li>
+</ul>
+<p><a href="https://github.com/Anninzy">Anninzy</a>:</p>
+<ul>
+<li><code>lsp.presets.nil</code>: fix <code>autoArchive</code> having no effect, as it was set under the
+wrong key.</li>
+</ul>
+<p><a href="https://github.com/itpropro">itpropro</a>:</p>
+<ul>
+<li><code>autocomplete.blink-cmp</code>: allow Lua functions in
+<code>setupOpts.completion.menu.auto_show</code>.</li>
+</ul>
+<p><a href="https://github.com/dathegreat">dathegreat</a>:</p>
+<ul>
+<li><code>languages.haskell</code>: prefer a <code>haskell-language-server</code> found in <code>PATH</code> over
+the one shipped by nvf, as it has to match the GHC version of the project.</li>
 </ul>
 <p><a href="https://github.com/recluse099">recluse099</a>:</p>
 <ul>
