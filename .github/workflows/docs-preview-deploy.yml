@@ -1,0 +1,96 @@
+name: Deploy Manual Preview
+
+on:
+  workflow_run:
+    workflows: ["Build and Preview Manual"]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
+
+jobs:
+  # The artifact is built from a pull request and must be treated as untrusted:
+  # publish its files, but never run or evaluate anything from it.
+  deploy-preview:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read # for downloading the artifact of another run
+      contents: write # for pushing to gh-pages
+      pull-requests: write # for commenting
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      # Looked up instead of being passed through the artifact, which could name
+      # any pull request. Finds nothing if the pull request was closed or updated
+      # since the build started.
+      - name: Find pull request
+        id: pr
+        env:
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          number="$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f head="$HEAD_OWNER:$HEAD_BRANCH" \
+            --jq 'map(select(.head.sha == env.HEAD_SHA)) | .[0].number // empty')"
+          if [ -z "$number" ]; then
+            echo "::notice::No open pull request at $HEAD_SHA, skipping the preview."
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Download built docs
+        if: steps.pr.outputs.number != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: docs-html
+          path: built-docs
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deploy to GitHub Pages preview
+        if: steps.pr.outputs.number != ''
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "actions@github.com"
+          gh auth setup-git
+
+          git clone --depth 1 --branch gh-pages "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" gh-pages
+          rm -rf "gh-pages/docs-preview-$PR_NUMBER"
+          cp -r built-docs "gh-pages/docs-preview-$PR_NUMBER"
+
+          cd gh-pages
+          git add --all
+          if git diff --cached --quiet; then
+            echo "Preview is already up to date"
+            exit 0
+          fi
+          git commit --quiet -m "Deploy PR #$PR_NUMBER preview"
+          # Another deployment may have been pushed in the meantime.
+          git push origin gh-pages || { git pull --rebase origin gh-pages && git push origin gh-pages; }
+
+      - name: Find Comment
+        if: steps.pr.outputs.number != ''
+        uses: peter-evans/find-comment@v4
+        id: fc
+        with:
+          comment-author: "github-actions[bot]"
+          issue-number: ${{ steps.pr.outputs.number }}
+          body-includes: "Live preview deployed"
+
+      - name: Post live preview comment
+        if: steps.pr.outputs.number != ''
+        uses: peter-evans/create-or-update-comment@v5
+        with:
+          comment-id: ${{ steps.fc.outputs.comment-id }}
+          issue-number: ${{ steps.pr.outputs.number }}
+          edit-mode: replace
+          body: |
+            ### :rocket: Live preview deployed from ${{ github.event.workflow_run.head_sha }}
+
+            View it [here](https://nvf.notashelf.dev/docs-preview-${{ steps.pr.outputs.number }}/).
