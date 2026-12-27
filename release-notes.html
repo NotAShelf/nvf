@@ -291,6 +291,10 @@ preset itself, shrinking their closures from hundreds of megabytes to a few.</li
 affected highlight groups, which made <code>indent-blankline.nvim</code> fail to load.</li>
 <li><code>vim.highlight</code> is applied again when the colorscheme changes, instead of
 being overridden by it.</li>
+<li>Add Lean support under <code>vim.languages.lean</code>, with tree-sitter and the <code>lake</code>
+LSP.</li>
+<li><code>lsp.presets.rust-analyzer</code>: fix an error when opening Rust files without
+<code>rustc</code> or <code>cargo</code> in <code>PATH</code>. The server is not started if <code>cargo</code> is missing.</li>
 </ul>
 <p><a href="https://github.com/snoweuph">Snoweuph</a></p>
 <ul>
