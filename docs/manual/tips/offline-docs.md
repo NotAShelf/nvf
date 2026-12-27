@@ -7,5 +7,5 @@ normally available at [https://nvf.notashelf.dev/options.html]. You may use the
 `man 5 nvf` command to view option documentation from the comfort of your
 terminal.
 
-Note that this is only available for NixOS and Home-Manager module
+Note that this is only available for NixOS, nix-darwin and Home-Manager module
 installations.

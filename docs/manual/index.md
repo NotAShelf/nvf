@@ -159,7 +159,7 @@ Below is a list of community configurations we want to highlight for reference.
 There are multiple ways of installing **nvf** on your system. You may either
 choose the standalone installation method, which does not depend on a module
 system and may be done on any system that has the Nix package manager or the
-appropriate modules for NixOS and Home Manager as described in the
+appropriate modules for NixOS, nix-darwin and Home Manager as described in the
 [module installation section].
 
 ```{=include=}
