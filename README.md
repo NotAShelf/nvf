@@ -29,7 +29,7 @@
 </div>
 
 <p align="center">
-    <img src="https://stars.medv.io/NotAShelf/nvf.svg", title="stars"/>
+    <img src="https://api.star-history.com/svg?repos=NotAShelf/nvf&type=Date" alt="Star history" title="stars"/>
 </p>
 
 <div align="center">
@@ -49,7 +49,7 @@
 [Documentation]: #documentation
 [Help]: #getting-help
 [Contribute]: #contributing
-[FAQ]: #frequently-asked-questions
+[FAQ]: https://nvf.notashelf.dev/faq.html
 [Credits]: #credits
 
 **[<kbd><br> Features <br></kbd>][Features]**
@@ -66,11 +66,13 @@
 ## Features
 
 [standalone]: https://nvf.notashelf.dev/#ch-standalone-installation
-[NixOS module]: https://nvf.notashelf.dev/#ch-standalone-nixos
-[Home-Manager module]: https://nvf.notashelf.dev/#ch-standalone-hm
+[NixOS module]: https://nvf.notashelf.dev/#ch-nixos-module
+[Home-Manager module]: https://nvf.notashelf.dev/#ch-hm-module
+[without flakes]: https://nvf.notashelf.dev/#sec-nixos-flakeless
+[options page]: https://nvf.notashelf.dev/options.html
 [release notes]: https://notashelf.github.io/nvf/release-notes.html
 [discussions tab]: https://github.com/notashelf/nvf/discussions
-[FAQ section]: #frequently-asked-questions
+[FAQ section]: https://nvf.notashelf.dev/faq.html
 [DAG]: https://en.wikipedia.org/wiki/Directed_acyclic_graph
 
 - **Simple**: One language to rule them all! Use Nix to configure everything,
@@ -78,8 +80,19 @@
 - **Reproducible**: Your configuration will behave the same _anywhere_. No
   surprises, promise!
 - **Portable**: nvf depends _solely_ on your Nix store, and nothing else. No
-  more global binaries! Works on all platforms, without hassle.
-  - Options to install [standalone], [NixOS module] or [Home-Manager module].
+  more global binaries! Works on Linux and Darwin, without hassle.
+  - Options to install [standalone], [NixOS module], nix-darwin module or
+    [Home-Manager module]. You can also use nvf [without flakes].
+  - Prefer the tools from your development shell? nvf can use the language
+    servers, formatters, linters and debuggers in your `PATH` instead of its
+    own.
+  - Stable `release/YY.MM` branches are available if you would rather not follow
+    `main`.
+- **Batteries included**: Over 80 language modules and 90 LSP presets, with
+  Tree-sitter, formatters, linters and debuggers where available. Enable what
+  you need, and nvf sets up the tools for you.
+  - Set up multiple themes side by side, and pick the default one.
+  - Modules for completion, Git, notes, AI assistants and more.
 - **Customizable**: There are _almost no defaults_ to annoy you. nvf is fully
   customizable through the Nix module system.
   - Not comfortable with a full-nix config or want to bring your Lua config? You
@@ -98,10 +111,12 @@
   undocumented, obscure behaviour.
   - Any and all changes, breaking or otherwise, will be communicated in the
     [release notes].
+  - Search every available option on the [options page], or inspect the
+    generated Lua configuration with `nvf-print-config`.
   - Refer to the [FAQ section] for answers to common questions.
     - Your question not there? Head to the [discussions tab]!
 - **Idiomatic**: nvf does things ✨ _the right way_ ✨ - the codebase is, and
-  will, remain maintainable for myself and any contributors.
+  will remain, maintainable for myself and any contributors.
 - **Community-Led**: we would like nvf to be fully capable of accomplishing what
   you really want it to do. If you have a use case that is not made possible by
   nvf, please open an issue (or a pull request!)
@@ -131,7 +146,7 @@ configurable.
 
 > [!TIP]
 > The flake exposes `nix` as the default package, which will be evaluated when
-> you run `nix build` or `nix run` on this repo. It is minimal, and providing
+> you run `nix build` or `nix run` on this repo. It is minimal, providing
 > limited language support and various utilities. We also expose the `maximal`
 > package, which you may choose to build if you'd like to see more of nvf's
 > built-in modules. Please keep in mind that those are demo packages, nvf does
@@ -155,6 +170,13 @@ recommended to instead use the module system as described in the [nvf manual].
 > To get a feel for the configuration, use the default `nix` configuration.
 > Should you choose to try out the `maximal` configuration, using the binary
 > cache as described in the manual is _strongly_ recommended.
+
+To start your own standalone configuration, use the template:
+
+```bash
+# Create a flake.nix and configuration.nix in the current directory
+$ nix flake init -t github:notashelf/nvf#standalone
+```
 
 If you are convinced, proceed to the next section to view the installation
 instructions.
@@ -216,7 +238,8 @@ contributions.
   planned features and quality of life updates.
 - [**@Soliprem**](https://github.com/soliprem) - For rigorously implementing
   missing features and excellent work on new language modules.
-- [**@Snoweuph**](https://github.com/snoweuph)
+- [**@Snoweuph**](https://github.com/snoweuph) - For reworking the language
+  modules and introducing LSP presets.
 
 Please do remember to extend your thanks (financially or otherwise) if this
 project has been helpful to you.
