@@ -171,9 +171,26 @@ isMaximal: {
 
     theme = {
       enable = true;
-      name = "catppuccin";
-      style = "mocha";
-      transparent = false;
+      default = "catppuccin";
+      themes.catppuccin = {
+        enable = true;
+        setupOpts.flavour = "mocha";
+      };
+
+      catppuccin.integrations = {
+        alpha.enable = isMaximal;
+        bufferline.enable = isMaximal;
+        fidget.enable = true;
+        gitsigns.enable = true;
+        hop.enable = isMaximal;
+        leap.enable = isMaximal;
+        navic.enable = isMaximal;
+        noice.enable = true;
+        notify.enable = true;
+        telescope.enable = true;
+        treesitter_context.enable = true;
+        which_key.enable = true;
+      };
     };
 
     autopairs.nvim-autopairs.enable = true;
