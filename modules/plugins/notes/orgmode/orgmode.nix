@@ -4,8 +4,8 @@
   pkgs,
   ...
 }: let
-  inherit (lib.options) mkEnableOption mkOption;
-  inherit (lib.types) str listOf;
+  inherit (lib.options) mkEnableOption mkOption literalExpression;
+  inherit (lib.types) bool str listOf;
   inherit (lib.nvim.types) mkTreesitterGrammarOption mkPluginSetupOption;
 in {
   options.vim.notes.orgmode = {
@@ -26,7 +26,15 @@ in {
     };
 
     treesitter = {
-      enable = mkEnableOption "Orgmode treesitter" // {default = config.vim.languages.enableTreesitter;};
+      enable = mkOption {
+        type = bool;
+        default = config.vim.languages.enableTreesitter;
+        defaultText = literalExpression "config.vim.languages.enableTreesitter";
+        description = ''
+          Whether to enable {option}`vim.treesitter.enable` alongside Orgmode.
+          Org files always use Treesitter, as Orgmode requires it.
+        '';
+      };
       orgPackage = mkTreesitterGrammarOption pkgs "org";
     };
   };
