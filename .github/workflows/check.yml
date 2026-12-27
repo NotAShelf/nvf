@@ -75,11 +75,12 @@ jobs:
 
   check-packages:
     name: "Build compiled packages"
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
     if: "!contains(github.event.pull_request.title, '[skip ci]')"
     strategy:
       fail-fast: false
       matrix:
+        runner: [ubuntu-latest, macos-26]
         package:
         - blink-cmp
         - cord-nvim
