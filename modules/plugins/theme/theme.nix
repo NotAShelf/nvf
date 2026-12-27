@@ -16,9 +16,7 @@
   inherit (lib.nvim.types) hexColor mkPluginSetupOption;
 
   cfg = config.vim.theme;
-  supportedThemes = import ./supported-themes.nix {
-    inherit lib config;
-  };
+  supportedThemes = import ./supported-themes.nix {inherit lib;};
 
   numbers = ["0" "1" "2" "3" "4" "5" "6" "7" "8" "9" "A" "B" "C" "D" "E" "F"];
   base16Options = genAttrs (map (n: "base0${n}") numbers) (name:
@@ -64,7 +62,7 @@
     then {
       ${cfg.name} =
         if cfg.name == "base16" || cfg.name == "mini-base16"
-        then cfg.base16-colors
+        then cfg.base16-colors // {inherit (cfg) transparent;}
         else filterAttrs (_: v: v != null) {inherit (cfg) style transparent;};
     }
     else mapAttrs (_: theme: theme.setupOpts) enabledThemes;
