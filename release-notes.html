@@ -282,6 +282,8 @@ remains as a deprecated alias that warns when evaluated.</li>
 <li>Fix <code>some-sass-language-server</code> builds on Darwin by skipping the native
 <code>keytar</code> build, which is only needed to publish the VS Code extension.</li>
 <li><code>cord.nvim</code> now tracks upstream releases instead of the default branch.</li>
+<li><code>notes.orgmode</code>: fix startup failing without tree-sitter enabled. The org
+grammar is now always installed, as Orgmode requires it.</li>
 <li>The prettier plugins used by <code>formatter.conform-nvim.presets.prettier</code> no
 longer ship their development dependencies and use the same <code>prettier</code> as the
 preset itself, shrinking their closures from hundreds of megabytes to a few.</li>
@@ -558,6 +560,12 @@ instead of <code>dap-go</code>, so <code>require("nvim-dap")</code> errored on s
 <ul>
 <li><code>vim.preventJunkFiles = false</code> now preserves Neovim's defaults instead of
 enabling persistent <code>file~</code> backups.</li>
+</ul>
+<p><a href="https://github.com/kruziikrel13">kruziikrel13</a>:</p>
+<ul>
+<li>Add <a href="https://github.com/romgrk/barbar.nvim">barbar.nvim</a> plugin in <code>vim.tabline.barbar</code> with <code>enable</code>, <code>mappings</code> and
+<code>setupOpts</code>. With <code>persistedCompat</code>, the buffer order is saved in
+persisted.nvim sessions if <code>sessionoptions</code> contains <code>globals</code>.</li>
 </ul>
 <h1 id="sec-release-26-07">Release 26.07</h1>
 <h2 id="sec-release-26-07-breaking-changes">Breaking changes</h2>

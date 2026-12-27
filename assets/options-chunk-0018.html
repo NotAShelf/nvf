@@ -1490,13 +1490,13 @@ in the docs.</p>
     <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/neovim/init/basic.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/neovim/init/basic.nix&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-vim.tabline.nvimBufferline.enable">
+<div class="option" id="option-vim.tabline.barbar.enable">
   <h3 class="option-name">
-    <a href="#option-vim.tabline.nvimBufferline.enable" class="option-anchor">vim.tabline.nvimBufferline.enable</a>
+    <a href="#option-vim.tabline.barbar.enable" class="option-anchor">vim.tabline.barbar.enable</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Whether to enable neovim bufferline.</p>
+  <div class="option-description"><html><head></head><body><p>Whether to enable barbar.</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
@@ -1506,33 +1506,50 @@ in the docs.</p>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/barbar/barbar.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/barbar/barbar.nix&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-vim.tabline.nvimBufferline.mappings.closeCurrent">
+<div class="option" id="option-vim.tabline.barbar.mappings.closeAllButVisible">
   <h3 class="option-name">
-    <a href="#option-vim.tabline.nvimBufferline.mappings.closeCurrent" class="option-anchor">vim.tabline.nvimBufferline.mappings.closeCurrent</a>
+    <a href="#option-vim.tabline.barbar.mappings.closeAllButVisible" class="option-anchor">vim.tabline.barbar.mappings.closeAllButVisible</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Close buffer [Bufferline]</p>
+  <div class="option-description"><html><head></head><body><p>Close all non-visible buffers [Barbar]</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(209,154,102);">null</span></code></pre></body></html>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">&lt;leader&gt;bo</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/barbar/barbar.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/barbar/barbar.nix&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-vim.tabline.nvimBufferline.mappings.cycleNext">
+<div class="option" id="option-vim.tabline.barbar.mappings.closeCurrent">
   <h3 class="option-name">
-    <a href="#option-vim.tabline.nvimBufferline.mappings.cycleNext" class="option-anchor">vim.tabline.nvimBufferline.mappings.cycleNext</a>
+    <a href="#option-vim.tabline.barbar.mappings.closeCurrent" class="option-anchor">vim.tabline.barbar.mappings.closeCurrent</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Next buffer [Bufferline]</p>
+  <div class="option-description"><html><head></head><body><p>Close buffer [Barbar]</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">&lt;leader&gt;bd</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/barbar/barbar.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/barbar/barbar.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-vim.tabline.barbar.mappings.cycleNext">
+  <h3 class="option-name">
+    <a href="#option-vim.tabline.barbar.mappings.cycleNext" class="option-anchor">vim.tabline.barbar.mappings.cycleNext</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Next buffer [Barbar]</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
@@ -1540,16 +1557,16 @@ in the docs.</p>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/barbar/barbar.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/barbar/barbar.nix&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-vim.tabline.nvimBufferline.mappings.cyclePrevious">
+<div class="option" id="option-vim.tabline.barbar.mappings.cyclePrevious">
   <h3 class="option-name">
-    <a href="#option-vim.tabline.nvimBufferline.mappings.cyclePrevious" class="option-anchor">vim.tabline.nvimBufferline.mappings.cyclePrevious</a>
+    <a href="#option-vim.tabline.barbar.mappings.cyclePrevious" class="option-anchor">vim.tabline.barbar.mappings.cyclePrevious</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Previous buffer [Bufferline]</p>
+  <div class="option-description"><html><head></head><body><p>Previous buffer [Barbar]</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
@@ -1557,67 +1574,16 @@ in the docs.</p>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/barbar/barbar.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/barbar/barbar.nix&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-vim.tabline.nvimBufferline.mappings.moveNext">
+<div class="option" id="option-vim.tabline.barbar.mappings.sortByDirectory">
   <h3 class="option-name">
-    <a href="#option-vim.tabline.nvimBufferline.mappings.moveNext" class="option-anchor">vim.tabline.nvimBufferline.mappings.moveNext</a>
+    <a href="#option-vim.tabline.barbar.mappings.sortByDirectory" class="option-anchor">vim.tabline.barbar.mappings.sortByDirectory</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Move next buffer [Bufferline]</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">&lt;leader&gt;bmn</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-vim.tabline.nvimBufferline.mappings.movePrevious">
-  <h3 class="option-name">
-    <a href="#option-vim.tabline.nvimBufferline.mappings.movePrevious" class="option-anchor">vim.tabline.nvimBufferline.mappings.movePrevious</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Move previous buffer [Bufferline]</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">&lt;leader&gt;bmp</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-vim.tabline.nvimBufferline.mappings.pick">
-  <h3 class="option-name">
-    <a href="#option-vim.tabline.nvimBufferline.mappings.pick" class="option-anchor">vim.tabline.nvimBufferline.mappings.pick</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Pick buffer [Bufferline]</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">&lt;leader&gt;bc</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-vim.tabline.nvimBufferline.mappings.sortByDirectory">
-  <h3 class="option-name">
-    <a href="#option-vim.tabline.nvimBufferline.mappings.sortByDirectory" class="option-anchor">vim.tabline.nvimBufferline.mappings.sortByDirectory</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Sort buffers by directory [Bufferline]</p>
+  <div class="option-description"><html><head></head><body><p>Sort buffers by directory [Barbar]</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
@@ -1625,33 +1591,16 @@ in the docs.</p>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/barbar/barbar.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/barbar/barbar.nix&gt;</a></code></dd>
   </dl>
 </div>
-<div class="option" id="option-vim.tabline.nvimBufferline.mappings.sortByExtension">
+<div class="option" id="option-vim.tabline.barbar.mappings.sortById">
   <h3 class="option-name">
-    <a href="#option-vim.tabline.nvimBufferline.mappings.sortByExtension" class="option-anchor">vim.tabline.nvimBufferline.mappings.sortByExtension</a>
+    <a href="#option-vim.tabline.barbar.mappings.sortById" class="option-anchor">vim.tabline.barbar.mappings.sortById</a>
     <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
     <span class="copy-feedback">Link copied!</span>
   </h3>
-  <div class="option-description"><html><head></head><body><p>Sort buffers by extension [Bufferline]</p>
-</body></html></div>
-  <dl class="option-details">
-    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
-    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">&lt;leader&gt;bse</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
-</body></html></dd>
-  </dl>
-  <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix&gt;</a></code></dd>
-  </dl>
-</div>
-<div class="option" id="option-vim.tabline.nvimBufferline.mappings.sortById">
-  <h3 class="option-name">
-    <a href="#option-vim.tabline.nvimBufferline.mappings.sortById" class="option-anchor">vim.tabline.nvimBufferline.mappings.sortById</a>
-    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
-    <span class="copy-feedback">Link copied!</span>
-  </h3>
-  <div class="option-description"><html><head></head><body><p>Sort buffers by ID [Bufferline]</p>
+  <div class="option-description"><html><head></head><body><p>Sort buffers by ID [Barbar]</p>
 </body></html></div>
   <dl class="option-details">
     <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
@@ -1659,6 +1608,63 @@ in the docs.</p>
 </body></html></dd>
   </dl>
   <dl class="option-details option-sources">
-    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/nvim-bufferline/nvim-bufferline.nix&gt;</a></code></dd>
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/barbar/barbar.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/barbar/barbar.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-vim.tabline.barbar.mappings.sortByLanguage">
+  <h3 class="option-name">
+    <a href="#option-vim.tabline.barbar.mappings.sortByLanguage" class="option-anchor">vim.tabline.barbar.mappings.sortByLanguage</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Sort buffers by extension [Barbar]</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>null or string</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">&lt;leader&gt;bse</span><span style="color:rgb(152,195,121);">"</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/barbar/barbar.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/barbar/barbar.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-vim.tabline.barbar.persistedCompat">
+  <h3 class="option-name">
+    <a href="#option-vim.tabline.barbar.persistedCompat" class="option-anchor">vim.tabline.barbar.persistedCompat</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Whether to save the buffer order in persisted.nvim sessions. Requires
+<code>globals</code> to be present in <code class="nixos-option">vim.options.sessionoptions</code>.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>boolean</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">config</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">vim</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">session</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">persisted</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">enable</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/barbar/barbar.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/barbar/barbar.nix&gt;</a></code></dd>
+  </dl>
+</div>
+<div class="option" id="option-vim.tabline.barbar.setupOpts">
+  <h3 class="option-name">
+    <a href="#option-vim.tabline.barbar.setupOpts" class="option-anchor">vim.tabline.barbar.setupOpts</a>
+    <button type="button" class="copy-link" aria-label="Copy link to this option" title="Copy link to this option"></button>
+    <span class="copy-feedback">Link copied!</span>
+  </h3>
+  <div class="option-description"><html><head></head><body><p>Option table to pass into the setup function of barbar-nvim.</p>
+<p>Accepts either an attribute set of options, or a raw Lua expression
+via <code>lib.mkLuaInline</code>. When set to a <code>luaInline</code> value, the
+expression is passed verbatim as the argument to <code>setup()</code>.</p>
+<p>You can pass in any additional options even if they're not listed
+in the docs.</p>
+</body></html></div>
+  <dl class="option-details">
+    <dt>Type</dt><dd class="option-value"><code>(luaInline) or (open submodule of anything)</code></dd>
+    <dt>Default</dt><dd class="option-value"><html><head></head><body><html><head></head><body><pre class="highlight"><code class="language-nix"><span style="color:rgb(132,139,152);">{</span>&nbsp;<span style="color:rgb(132,139,152);">}</span></code></pre></body></html>
+</body></html></dd>
+  </dl>
+  <dl class="option-details option-sources">
+    <dt>Declared in</dt><dd class="option-value"><code><a href="https://github.com/NotAShelf/nvf/blob/main/modules/plugins/tabline/barbar/barbar.nix" target="_blank" rel="noopener noreferrer">&lt;nvf/modules/plugins/tabline/barbar/barbar.nix&gt;</a></code></dd>
   </dl>
 </div>
