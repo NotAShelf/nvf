@@ -67,6 +67,7 @@
 
 [standalone]: https://nvf.notashelf.dev/#ch-standalone-installation
 [NixOS module]: https://nvf.notashelf.dev/#ch-nixos-module
+[nix-darwin module]: https://nvf.notashelf.dev/#ch-darwin-module
 [Home-Manager module]: https://nvf.notashelf.dev/#ch-hm-module
 [without flakes]: https://nvf.notashelf.dev/#sec-nixos-flakeless
 [options page]: https://nvf.notashelf.dev/options.html
@@ -81,7 +82,7 @@
   surprises, promise!
 - **Portable**: nvf depends _solely_ on your Nix store, and nothing else. No
   more global binaries! Works on Linux and Darwin, without hassle.
-  - Options to install [standalone], [NixOS module], nix-darwin module or
+  - Options to install [standalone], [NixOS module], [nix-darwin module] or
     [Home-Manager module]. You can also use nvf [without flakes].
   - Prefer the tools from your development shell? nvf can use the language
     servers, formatters, linters and debuggers in your `PATH` instead of its
