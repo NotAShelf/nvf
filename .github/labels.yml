@@ -15,7 +15,7 @@
   - any:
     - changed-files:
       - any-glob-to-any-file:
-        - npins
+        - .tack
         - flake.lock
 
 "topic: CI":

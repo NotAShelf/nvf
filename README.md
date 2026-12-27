@@ -92,7 +92,7 @@
   - nvf exposes everything you need to avoid a vendor lock-in. Which means you
     can add new modules, plugins and so on without relying on us adding a module
     for them! Though, of course, feel free to request them.
-    - Use plugins from anywhere: inputs, npins, nixpkgs... You name it.
+    - Use plugins from anywhere: inputs, tack, nixpkgs, npins... You name it.
     - Add your own modules with ease. It's all built-in!
 - **Well-documented**: Documentation is priority. You will _never_ face
   undocumented, obscure behaviour.

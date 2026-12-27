@@ -13,7 +13,7 @@
 in {
   config = mkIf cfg.enable {
     vim = {
-      startPlugins = ["oil-nvim"] ++ (optionals cfg.gitStatus.enable ["oil-git-status.nvim"]);
+      startPlugins = ["oil-nvim"] ++ (optionals cfg.gitStatus.enable ["oil-git-status-nvim"]);
 
       pluginRC.oil-nvim = let
         gitStatusDefaultOpts = {
