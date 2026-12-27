@@ -39,6 +39,22 @@
       "url": "https://github.com/VidocqH/auto-indent.nvim/archive/46801cf8857d42a20a73c40b0a5d3dfe8b2b6192.tar.gz",
       "hash": "sha256-dubpVupLfc81Jvb4woSQ63n2+VsJCRjnvDzkFTQE2MQ="
     },
+    "barbar": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "romgrk",
+        "repo": "barbar.nvim"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v1.9.1",
+      "revision": "791123b5a511b8a59713b530a26288b54b22a357",
+      "url": "https://api.github.com/repos/romgrk/barbar.nvim/tarball/refs/tags/v1.9.1",
+      "hash": "sha256-XEHEK2Z97YSS4/flsXSdle/mHKhp6maEg4uXwst88m8="
+    },
     "base16": {
       "type": "Git",
       "repository": {
