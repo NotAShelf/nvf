@@ -5,7 +5,7 @@
 }: let
   inherit (lib.options) mkOption;
   inherit (lib.types) nullOr attrsOf listOf submodule bool ints str enum;
-  inherit (lib.strings) concatLines;
+  inherit (lib.strings) concatLines optionalString;
   inherit (lib.attrsets) mapAttrsToList;
   inherit (lib.nvim.dag) entryBetween;
   inherit (lib.nvim.lua) toLuaObject;
@@ -102,7 +102,10 @@ in {
         bg = "#282828";
       };
     };
-    description = "Custom highlights to apply";
+    description = ''
+      Custom highlights to apply. They are applied again whenever the
+      colorscheme changes.
+    '';
   };
 
   config = {
@@ -113,6 +116,19 @@ in {
         )
         cfg;
     in
-      entryBetween ["lazyConfigs" "pluginConfigs" "extraPluginConfigs"] ["theme"] (concatLines highlights);
+      entryBetween ["lazyConfigs" "pluginConfigs" "extraPluginConfigs"] ["theme"] (optionalString (cfg != {}) ''
+        do
+          local function set_highlights()
+            ${concatLines highlights}
+          end
+
+          set_highlights()
+          vim.api.nvim_create_autocmd("ColorScheme", {
+            group = vim.api.nvim_create_augroup("nvf_highlight", { clear = true }),
+            desc = "Reapply custom highlights",
+            callback = set_highlights,
+          })
+        end
+      '');
   };
 }
