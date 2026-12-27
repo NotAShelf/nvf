@@ -151,6 +151,16 @@ current main current main branch</p>
 <p>Dropping all old deprecations from 26.07 backwards. This is done to keep the
 codebase maintainable.</p>
 </li>
+<li>
+<p><code>theme</code>: replace the single-theme configuration with <code>vim.theme.themes</code> and
+<code>vim.theme.default</code>. The legacy <code>name</code>, <code>style</code>, and <code>transparent</code> options
+remain available temporarily with a migration warning.</p>
+<p>Themes configured through <code>vim.theme.themes</code> pass <code>setupOpts</code> to the plugin,
+overriding the defaults set by nvf. Their plugin integrations are opt-in
+through <code>vim.theme.&lt;theme&gt;.integrations.&lt;plugin&gt;.enable</code>, for <code>catppuccin</code>,
+<code>tokyonight</code> and <code>solarized-osaka</code>.</p>
+<pre class="highlight"><code class="language-nix"><span style="color:rgb(171,178,191);">vim</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(97,175,239);">theme</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">enable</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(209,154,102);">true</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">default</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">catppuccin</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">themes</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">catppuccin</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(132,139,152);">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(86,182,194);">enable</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(209,154,102);">true</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(86,182,194);">setupOpts</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">flavour</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(152,195,121);">"</span><span style="color:rgb(152,195,121);">mocha</span><span style="color:rgb(152,195,121);">"</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(132,139,152);">}</span><span style="color:rgb(132,139,152);">;</span><br>&nbsp;&nbsp;<span style="color:rgb(86,182,194);">catppuccin</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">integrations</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">telescope</span><span style="color:rgb(132,139,152);">.</span><span style="color:rgb(86,182,194);">enable</span>&nbsp;<span style="color:rgb(171,178,191);">=</span>&nbsp;<span style="color:rgb(209,154,102);">true</span><span style="color:rgb(132,139,152);">;</span><br><span style="color:rgb(132,139,152);">}</span><span style="color:rgb(132,139,152);">;</span><br></code></pre>
+</li>
 </ul>
 <p><a href="https://github.com/snoweuph">Snoweuph</a></p>
 <ul>
@@ -275,6 +285,12 @@ remains as a deprecated alias that warns when evaluated.</li>
 <li>The prettier plugins used by <code>formatter.conform-nvim.presets.prettier</code> no
 longer ship their development dependencies and use the same <code>prettier</code> as the
 preset itself, shrinking their closures from hundreds of megabytes to a few.</li>
+<li><code>theme</code>: support <code>transparent</code> for the <code>base16</code> and <code>mini-base16</code> themes, and
+<code>setupOpts</code> for <code>everforest</code> and <code>mellow</code>.</li>
+<li><code>theme</code>: fix transparency in <code>oxocarbon</code> discarding the text color of the
+affected highlight groups, which made <code>indent-blankline.nvim</code> fail to load.</li>
+<li><code>vim.highlight</code> is applied again when the colorscheme changes, instead of
+being overridden by it.</li>
 </ul>
 <p><a href="https://github.com/snoweuph">Snoweuph</a></p>
 <ul>
