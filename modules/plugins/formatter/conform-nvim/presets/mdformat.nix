@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe';
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.mdformat;
   pkg = pkgs.python314Packages.python.withPackages (py:
@@ -17,6 +17,10 @@
       mdformat-footnote
       mdformat-wikilink
     ]);
+  tool = mkVendorTool {
+    package = pkg;
+    executable = "mdformat";
+  };
 in {
   options.vim.formatter.conform-nvim.presets.mdformat = {
     enable = mkFormatterPresetEnableOption {
@@ -27,8 +31,8 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = ["mdformat"];
-      formatter.conform-nvim.setupOpts.formatters.mdformat.command = getVendorExe' config pkgs pkg "mdformat";
+      vendor.executables.tools = [tool];
+      formatter.conform-nvim.setupOpts.formatters.mdformat.command = tool.command;
     };
   };
 }

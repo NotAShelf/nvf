@@ -7,9 +7,10 @@
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
   inherit (lib.generators) mkLuaInline;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.nasmfmt;
+  tool = mkVendorTool {package = pkgs.nasmfmt;};
 in {
   options.vim.formatter.conform-nvim.presets.nasmfmt = {
     enable = mkFormatterPresetEnableOption {
@@ -20,9 +21,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.nasmfmt.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.nasmfmt = {
-        command = getVendorExe config pkgs pkgs.nasmfmt;
+        command = tool.command;
         args = mkLuaInline ''
           function(self, ctx)
             return {

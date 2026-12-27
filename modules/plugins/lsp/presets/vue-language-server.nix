@@ -6,10 +6,12 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.vue-language-server;
+
+  tool = mkVendorTool {package = pkgs.vue-language-server;};
 in {
   options.vim.lsp.presets.vue-language-server = {
     enable = mkLspPresetEnableOption {
@@ -27,10 +29,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.vue-language-server.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.vue-language-server = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.vue-language-server) "--stdio"];
+        cmd = [tool.command "--stdio"];
         root_markers = [".git" "tsconfig.json" "package.json"];
         on_init =
           mkLuaInline

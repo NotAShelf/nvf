@@ -6,10 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.styler;
   pkg = pkgs.rWrapper.override {packages = [pkgs.rPackages.styler];};
+  tool = mkVendorTool {package = pkg;};
 in {
   options.vim.formatter.conform-nvim.presets.styler = {
     enable = mkFormatterPresetEnableOption {
@@ -20,8 +21,8 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkg.meta.mainProgram];
-      formatter.conform-nvim.setupOpts.formatters.styler.command = getVendorExe config pkgs pkg;
+      vendor.executables.tools = [tool];
+      formatter.conform-nvim.setupOpts.formatters.styler.command = tool.command;
     };
   };
 }

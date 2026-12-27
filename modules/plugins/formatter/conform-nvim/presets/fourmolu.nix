@@ -7,9 +7,10 @@
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
   inherit (lib.generators) mkLuaInline;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.fourmolu;
+  tool = mkVendorTool {package = pkgs.haskellPackages.fourmolu;};
 in {
   options.vim.formatter.conform-nvim.presets.fourmolu = {
     enable = mkFormatterPresetEnableOption {
@@ -20,9 +21,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.haskellPackages.fourmolu.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.fourmolu = {
-        command = getVendorExe config pkgs pkgs.haskellPackages.fourmolu;
+        command = tool.command;
         stdin = true;
         args = mkLuaInline ''
           function(self, ctx)

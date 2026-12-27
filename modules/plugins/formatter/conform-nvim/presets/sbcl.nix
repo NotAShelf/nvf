@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.sbcl;
+  tool = mkVendorTool {package = pkgs.sbcl;};
 in {
   options.vim.formatter.conform-nvim.presets.sbcl = {
     enable = mkFormatterPresetEnableOption {
@@ -19,9 +20,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.sbcl.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.sbcl = {
-        command = getVendorExe config pkgs pkgs.sbcl;
+        command = tool.command;
         args = [
           "--noinform"
           "--disable-debugger"

@@ -7,10 +7,13 @@
   inherit (lib.modules) mkIf;
   inherit (lib.generators) mkLuaInline;
   inherit (lib.nvim.types) mkDapPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.debugger.nvim-dap.presets.debugpy;
-  package = pkgs.python3.withPackages (ps: with ps; [debugpy]);
+  tool = mkVendorTool {
+    package = pkgs.python3.withPackages (ps: [ps.debugpy]);
+    executable = "python3";
+  };
 in {
   options.vim.debugger.nvim-dap.presets.debugpy = {
     enable = mkDapPresetEnableOption {
@@ -25,7 +28,7 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [package.meta.mainProgram];
+      vendor.executables.tools = [tool];
       debugger.nvim-dap.adapters = {
         debugpy = mkLuaInline ''
           function(cb, config)
@@ -43,7 +46,7 @@ in {
             else
               cb({
                 type = "executable",
-                command = "${getVendorExe package}",
+                command = "${tool.command}",
                 args = { "-m", "debugpy.adapter" },
                 options = {
                   source_filetype = "python",

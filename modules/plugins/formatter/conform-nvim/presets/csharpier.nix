@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.csharpier;
+  tool = mkVendorTool {package = pkgs.csharpier;};
 in {
   options.vim.formatter.conform-nvim.presets.csharpier = {
     enable = mkFormatterPresetEnableOption {
@@ -19,9 +20,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.csharpier.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.csharpier = {
-        command = getVendorExe config pkgs pkgs.csharpier;
+        command = tool.command;
         stdin = true;
         args = ["format"];
       };

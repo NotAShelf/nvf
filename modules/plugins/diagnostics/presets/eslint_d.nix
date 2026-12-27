@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.diagnostics.presets.eslint_d;
+  tool = mkVendorTool {package = pkgs.eslint_d;};
 in {
   options.vim.diagnostics.presets.eslint_d = {
     enable = mkDiagnosticsPresetEnableOption {
@@ -19,9 +20,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.eslint_d.meta.mainProgram];
+      vendor.executables.tools = [tool];
       diagnostics.nvim-lint.linters.eslint_d = {
-        cmd = getVendorExe config pkgs pkgs.eslint_d;
+        cmd = tool.command;
         required_files = [
           "eslint.config.js"
           "eslint.config.mjs"

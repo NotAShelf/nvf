@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.gleam;
+
+  tool = mkVendorTool {package = pkgs.gleam;};
 in {
   options.vim.lsp.presets.gleam = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.gleam.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.gleam = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.gleam) "lsp"];
+        cmd = [tool.command "lsp"];
         root_markers = [".git" "gleam.toml"];
       };
     };

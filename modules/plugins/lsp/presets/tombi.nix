@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.tombi;
+
+  tool = mkVendorTool {package = pkgs.tombi;};
 in {
   options.vim.lsp.presets.tombi = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.tombi.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.tombi = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.tombi) "lsp"];
+        cmd = [tool.command "lsp"];
         root_markers = [".git" "tombi.toml"];
       };
     };

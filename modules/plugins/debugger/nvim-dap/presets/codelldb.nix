@@ -6,10 +6,13 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDapPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.debugger.nvim-dap.presets.codelldb;
-  codelldb = pkgs.vscode-extensions.vadimcn.vscode-lldb.adapter;
+  tool = mkVendorTool {
+    package = pkgs.vscode-extensions.vadimcn.vscode-lldb.adapter;
+    executable = "codelldb";
+  };
 in {
   options.vim.debugger.nvim-dap.presets.codelldb = {
     enable = mkDapPresetEnableOption {
@@ -21,13 +24,13 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.codelldb.meta.mainProgram];
+      vendor.executables.tools = [tool];
       debugger.nvim-dap.adapters.codelldb = {
         type = "server";
         port = "\${port}";
         executable = {
-          command = "${getVendorExe codelldb}/bin/codelldb";
-          args = ["--liblldb" "${codelldb}/share/lldb/lib/liblldb.so" "--port" "\${port}"];
+          command = tool.command;
+          args = ["--port" "\${port}"];
         };
       };
     };

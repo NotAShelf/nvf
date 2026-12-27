@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf mkMerge;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets;
+  tool = mkVendorTool {package = pkgs.mago;};
 in {
   options.vim.formatter.conform-nvim.presets = {
     mago = {
@@ -29,12 +30,12 @@ in {
   config = mkIf (cfg.mago.enable || cfg.mago-fix.enable) (
     mkMerge [
       {
-        vim.vendor.executables.checks = [pkgs.mago.meta.mainProgram];
+        vim.vendor.executables.tools = [tool];
       }
 
       (mkIf cfg.mago.enable {
         vim.formatter.conform-nvim.setupOpts.formatters.mago = {
-          command = getVendorExe config pkgs pkgs.mago;
+          command = tool.command;
           stdin = true;
           args = [
             "--colors=never"
@@ -46,7 +47,7 @@ in {
 
       (mkIf cfg.mago-fix.enable {
         vim.formatter.conform-nvim.setupOpts.formatters.mago-fix = {
-          command = getVendorExe config pkgs pkgs.mago;
+          command = tool.command;
           stdin = true;
           args = [
             "--colors=never"

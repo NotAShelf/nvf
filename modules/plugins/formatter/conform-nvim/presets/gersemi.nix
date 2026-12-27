@@ -7,9 +7,10 @@
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
   inherit (lib.generators) mkLuaInline;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.gersemi;
+  tool = mkVendorTool {package = pkgs.gersemi;};
 in {
   options.vim.formatter.conform-nvim.presets.gersemi = {
     enable = mkFormatterPresetEnableOption {
@@ -20,9 +21,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.gersemi.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.gersemi = {
-        command = getVendorExe config pkgs pkgs.gersemi;
+        command = tool.command;
         args = mkLuaInline ''
           function(self, ctx)
             local indent = vim.bo[ctx.buf].expandtab and vim.bo[ctx.buf].shiftwidth or "tabs"

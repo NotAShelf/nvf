@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.lua-language-server;
+
+  tool = mkVendorTool {package = pkgs.lua-language-server;};
 in {
   options.vim.lsp.presets.lua-language-server = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.lua-language-server.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.lua-language-server = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.lua-language-server)];
+        cmd = [tool.command];
         root_markers = [
           ".luarc.json"
           ".luarc.jsonc"

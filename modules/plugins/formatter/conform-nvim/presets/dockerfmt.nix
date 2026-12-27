@@ -7,9 +7,10 @@
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
   inherit (lib.generators) mkLuaInline;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.dockerfmt;
+  tool = mkVendorTool {package = pkgs.dockerfmt;};
 in {
   options.vim.formatter.conform-nvim.presets.dockerfmt = {
     enable = mkFormatterPresetEnableOption {
@@ -20,9 +21,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.dockerfmt.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.dockerfmt = {
-        command = getVendorExe config pkgs pkgs.dockerfmt;
+        command = tool.command;
         args = mkLuaInline ''
           function(self, ctx)
             return {

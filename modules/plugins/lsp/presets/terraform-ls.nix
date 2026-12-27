@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.terraform-ls;
+
+  tool = mkVendorTool {package = pkgs.terraform-ls;};
 in {
   options.vim.lsp.presets.terraform-ls = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.terraform-ls.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.terraform-ls = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.terraform-ls) "serve"];
+        cmd = [tool.command "serve"];
         root_markers = [".git"];
       };
     };

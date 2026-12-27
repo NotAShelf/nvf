@@ -6,10 +6,12 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.svelte-language-server;
+
+  tool = mkVendorTool {package = pkgs.svelte-language-server;};
 in {
   options.vim.lsp.presets.svelte-language-server = {
     enable = mkLspPresetEnableOption {
@@ -20,10 +22,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.svelte-language-server.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.svelte-language-server = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.svelte-language-server) "--stdio"];
+        cmd = [tool.command "--stdio"];
         root_dir = mkLuaInline ''
           function(bufnr, on_dir)
             local root_files = { 'package.json', '.git' }

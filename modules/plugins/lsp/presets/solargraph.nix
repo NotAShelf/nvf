@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.solargraph;
+
+  tool = mkVendorTool {package = pkgs.rubyPackages.solargraph;};
 in {
   options.vim.lsp.presets.solargraph = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.rubyPackages.solargraph.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.solargraph = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.rubyPackages.solargraph) "stdio"];
+        cmd = [tool.command "stdio"];
         root_markers = [".git"];
         settings = {
           solargraph = {

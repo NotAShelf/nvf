@@ -6,10 +6,12 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.elixir-ls;
+
+  tool = mkVendorTool {package = pkgs.beamPackages.elixir-ls;};
 in {
   options.vim.lsp.presets.elixir-ls = {
     enable = mkLspPresetEnableOption {
@@ -20,10 +22,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.beamPackages.elixir-ls.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.elixir-ls = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.beamPackages.elixir-ls)];
+        cmd = [tool.command];
         root_dir = mkLuaInline ''
           function(bufnr, on_dir)
             local fname = vim.api.nvim_buf_get_name(bufnr)

@@ -6,10 +6,12 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.kotlin-language-server;
+
+  tool = mkVendorTool {package = pkgs.kotlin-language-server;};
 in {
   options.vim.lsp.presets.kotlin-language-server = {
     enable = mkLspPresetEnableOption {
@@ -20,10 +22,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.kotlin-language-server.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.kotlin-language-server = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.kotlin-language-server)];
+        cmd = [tool.command];
         root_markers = [
           "settings.gradle" # Gradle (multi-project)
           "settings.gradle.kts" # Gradle (multi-project)

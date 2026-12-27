@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.diagnostics.presets.rubocop;
+  tool = mkVendorTool {package = pkgs.rubocop;};
 in {
   options.vim.diagnostics.presets.rubocop = {
     enable = mkDiagnosticsPresetEnableOption {
@@ -19,8 +20,8 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.rubocop.meta.mainProgram];
-      diagnostics.nvim-lint.linters.rubocop.cmd = getVendorExe config pkgs pkgs.rubocop;
+      vendor.executables.tools = [tool];
+      diagnostics.nvim-lint.linters.rubocop.cmd = tool.command;
     };
   };
 }

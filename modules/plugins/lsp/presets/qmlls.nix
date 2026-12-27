@@ -6,9 +6,14 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe';
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.qmlls;
+
+  tool = mkVendorTool {
+    package = pkgs.kdePackages.qtdeclarative;
+    executable = "qmlls";
+  };
 in {
   options.vim.lsp.presets.qmlls = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +24,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = ["qmlls"];
+      vendor.executables.tools = [tool];
       lsp.servers.qmlls = {
         enable = true;
-        cmd = [(getVendorExe' config pkgs pkgs.kdePackages.qtdeclarative "qmlls")];
+        cmd = [tool.command];
         root_markers = [".git"];
       };
     };

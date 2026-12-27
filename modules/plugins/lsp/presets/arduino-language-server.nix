@@ -6,10 +6,17 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe getVendorExe';
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.arduino-language-server;
+
+  tool = mkVendorTool {package = pkgs.arduino-language-server;};
+  clangd = mkVendorTool {
+    package = pkgs.clang-tools;
+    executable = "clangd";
+  };
+  cli = mkVendorTool {package = pkgs.arduino-cli;};
 in {
   options.vim.lsp.presets.arduino-language-server = {
     enable = mkLspPresetEnableOption {
@@ -20,19 +27,15 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [
-        pkgs.arduino-language-server.meta.mainProgram
-        "clangd"
-        pkgs.arduino-cli.meta.mainProgram
-      ];
+      vendor.executables.tools = [tool clangd cli];
       lsp.servers.arduino-language-server = {
         enable = true;
         cmd = [
-          (getVendorExe config pkgs pkgs.arduino-language-server)
+          tool.command
           "-clangd"
-          (getVendorExe' config pkgs pkgs.clang-tools "clangd")
+          clangd.command
           "-cli"
-          (getVendorExe config pkgs pkgs.arduino-cli)
+          cli.command
           "-cli-config"
           "$HOME/.arduino15/arduino-cli.yaml"
         ];

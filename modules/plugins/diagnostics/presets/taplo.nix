@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.diagnostics.presets.taplo;
+  tool = mkVendorTool {package = pkgs.taplo;};
 in {
   options.vim.diagnostics.presets.taplo = {
     enable = mkDiagnosticsPresetEnableOption {
@@ -19,9 +20,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.taplo.meta.mainProgram];
+      vendor.executables.tools = [tool];
       diagnostics.nvim-lint.linters.taplo = {
-        cmd = getVendorExe config pkgs pkgs.taplo;
+        cmd = tool.command;
         args = ["lint"];
       };
     };

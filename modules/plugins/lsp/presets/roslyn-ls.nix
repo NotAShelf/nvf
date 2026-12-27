@@ -6,10 +6,12 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.roslyn-ls;
+
+  tool = mkVendorTool {package = pkgs.roslyn-ls;};
 in {
   options.vim.lsp.presets.roslyn-ls = {
     enable = mkLspPresetEnableOption {
@@ -20,11 +22,11 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.roslyn-ls.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.roslyn-ls = {
         cmd = mkLuaInline ''
           {
-            '${getVendorExe config pkgs pkgs.roslyn-ls}',
+            '${tool.command}',
             '--logLevel',
             'Information',
             '--extensionLogDirectory',

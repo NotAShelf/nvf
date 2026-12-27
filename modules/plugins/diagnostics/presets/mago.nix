@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf mkMerge;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.diagnostics.presets;
+  tool = mkVendorTool {package = pkgs.mago;};
 in {
   options.vim.diagnostics.presets = {
     mago_lint.enable = mkDiagnosticsPresetEnableOption {
@@ -26,15 +27,15 @@ in {
   config = mkIf (cfg.mago_lint.enable || cfg.mago_analyze.enable) (
     mkMerge [
       {
-        vim.vendor.executables.checks = [pkgs.mago.meta.mainProgram];
+        vim.vendor.executables.tools = [tool];
       }
 
       (mkIf cfg.mago_lint.enable {
-        vim.diagnostics.nvim-lint.linters.mago_lint.cmd = getVendorExe config pkgs pkgs.mago;
+        vim.diagnostics.nvim-lint.linters.mago_lint.cmd = tool.command;
       })
 
       (mkIf cfg.mago_analyze.enable {
-        vim.diagnostics.nvim-lint.linters.mago_analyze.cmd = getVendorExe config pkgs pkgs.mago;
+        vim.diagnostics.nvim-lint.linters.mago_analyze.cmd = tool.command;
       })
     ]
   );

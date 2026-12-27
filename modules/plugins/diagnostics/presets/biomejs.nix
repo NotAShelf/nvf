@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.diagnostics.presets.biomejs;
+  tool = mkVendorTool {package = pkgs.biome;};
 in {
   options.vim.diagnostics.presets.biomejs = {
     enable = mkDiagnosticsPresetEnableOption {
@@ -19,8 +20,8 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.biome.meta.mainProgram];
-      diagnostics.nvim-lint.linters.biomejs.cmd = getVendorExe config pkgs pkgs.biome;
+      vendor.executables.tools = [tool];
+      diagnostics.nvim-lint.linters.biomejs.cmd = tool.command;
     };
   };
 }

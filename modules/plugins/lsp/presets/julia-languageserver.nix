@@ -6,11 +6,16 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
   inherit (lib.nvim.dag) entryBefore;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.julia-languageserver;
+
+  tool = mkVendorTool {
+    package = pkgs.julia.withPackages ["LanguageServer"];
+    executable = "julia";
+  };
 in {
   options.vim.lsp.presets.julia-languageserver = {
     enable = mkLspPresetEnableOption {
@@ -21,13 +26,13 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.julia.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.julia-languageserver = {
         enable = true;
         root_markers = ["Project.toml" "JuliaProject.toml"];
         cmd = mkLuaInline ''
           {
-            '${getVendorExe config pkgs (pkgs.julia.withPackages ["LanguageServer"])}',
+            '${tool.command}',
             '--startup-file=no',
             '--history-file=no',
             '-e',

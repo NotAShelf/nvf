@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.diagnostics.presets.phpstan;
+  tool = mkVendorTool {package = pkgs.phpstan;};
 in {
   options.vim.diagnostics.presets.phpstan = {
     enable = mkDiagnosticsPresetEnableOption {
@@ -19,8 +20,8 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.phpstan.meta.mainProgram];
-      diagnostics.nvim-lint.linters.phpstan.cmd = getVendorExe config pkgs pkgs.phpstan;
+      vendor.executables.tools = [tool];
+      diagnostics.nvim-lint.linters.phpstan.cmd = tool.command;
     };
   };
 }

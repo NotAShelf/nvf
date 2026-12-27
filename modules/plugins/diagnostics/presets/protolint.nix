@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.diagnostics.presets.protolint;
+  tool = mkVendorTool {package = pkgs.protolint;};
 in {
   options.vim.diagnostics.presets.protolint = {
     enable = mkDiagnosticsPresetEnableOption {
@@ -19,8 +20,8 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.protolint.meta.mainProgram];
-      diagnostics.nvim-lint.linters.protolint.cmd = getVendorExe config pkgs pkgs.protolint;
+      vendor.executables.tools = [tool];
+      diagnostics.nvim-lint.linters.protolint.cmd = tool.command;
     };
   };
 }

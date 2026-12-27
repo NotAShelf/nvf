@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.superhtml;
+  tool = mkVendorTool {package = pkgs.superhtml;};
 in {
   options.vim.formatter.conform-nvim.presets.superhtml = {
     enable = mkFormatterPresetEnableOption {
@@ -19,9 +20,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.superhtml.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.superhtml = {
-        command = getVendorExe config pkgs pkgs.superhtml;
+        command = tool.command;
         args = ["fmt" "--stdin"];
       };
     };

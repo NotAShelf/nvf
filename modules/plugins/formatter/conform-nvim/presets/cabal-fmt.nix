@@ -7,9 +7,10 @@
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
   inherit (lib.generators) mkLuaInline;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.cabal-fmt;
+  tool = mkVendorTool {package = pkgs.haskellPackages.cabal-fmt;};
 in {
   options.vim.formatter.conform-nvim.presets.cabal-fmt = {
     enable = mkFormatterPresetEnableOption {
@@ -20,9 +21,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.haskellPackages.cabal-fmt.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.cabal-fmt = {
-        command = getVendorExe config pkgs pkgs.haskellPackages.cabal-fmt;
+        command = tool.command;
         stdin = false;
         args = mkLuaInline ''
           function(self, ctx)

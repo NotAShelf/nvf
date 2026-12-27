@@ -7,9 +7,10 @@
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
   inherit (lib.generators) mkLuaInline;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.rumdl;
+  tool = mkVendorTool {package = pkgs.rumdl;};
 in {
   options.vim.formatter.conform-nvim.presets.rumdl = {
     enable = mkFormatterPresetEnableOption {
@@ -20,9 +21,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.rumdl.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.rumdl = {
-        command = getVendorExe config pkgs pkgs.rumdl;
+        command = tool.command;
         stdin = true;
         args = mkLuaInline ''
           function(self, ctx)

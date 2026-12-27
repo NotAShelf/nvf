@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.diagnostics.presets.mypy;
+  tool = mkVendorTool {package = pkgs.mypy;};
 in {
   options.vim.diagnostics.presets.mypy = {
     enable = mkDiagnosticsPresetEnableOption {
@@ -19,8 +20,8 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.mypy.meta.mainProgram];
-      diagnostics.nvim-lint.linters.mypy.cmd = getVendorExe config pkgs pkgs.mypy;
+      vendor.executables.tools = [tool];
+      diagnostics.nvim-lint.linters.mypy.cmd = tool.command;
     };
   };
 }

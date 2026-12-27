@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.vtsls;
+
+  tool = mkVendorTool {package = pkgs.vtsls;};
 in {
   options.vim.lsp.presets.vtsls = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.vtsls.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.vtsls = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.vtsls) "--stdio"];
+        cmd = [tool.command "--stdio"];
         root_markers = [".git" "tsconfig.json" "package.json"];
         settings = {
           vtsls = {

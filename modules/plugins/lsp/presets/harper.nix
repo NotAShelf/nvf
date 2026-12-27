@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.harper;
+
+  tool = mkVendorTool {package = pkgs.harper;};
   filetypes = [
     # <https://writewithharper.com/docs/integrations/language-server#Supported-Languages>
     "asciidoc"
@@ -47,10 +49,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.harper.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.harper = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.harper) "--stdio"];
+        cmd = [tool.command "--stdio"];
         root_markers = [".git" ".harper-dictionary.txt"];
         # Make Harper shut up in the logs, that its key is required, when nothing is configured.
         settings.harper-ls = {};

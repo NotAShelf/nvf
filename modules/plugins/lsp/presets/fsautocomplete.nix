@@ -6,10 +6,12 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.fsautocomplete;
+
+  tool = mkVendorTool {package = pkgs.fsautocomplete;};
 in {
   options.vim.lsp.presets.fsautocomplete = {
     enable = mkLspPresetEnableOption {
@@ -20,10 +22,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.fsautocomplete.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.fsautocomplete = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.fsautocomplete) "--adaptive-lsp-server-enabled"];
+        cmd = [tool.command "--adaptive-lsp-server-enabled"];
         root_dir = mkLuaInline ''
           function(bufnr, on_dir)
             on_dir(vim.fs.root(bufnr, function(name, path)

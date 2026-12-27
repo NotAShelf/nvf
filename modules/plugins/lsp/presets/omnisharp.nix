@@ -6,10 +6,12 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.omnisharp;
+
+  tool = mkVendorTool {package = pkgs.omnisharp-roslyn;};
 in {
   # HACK: this server should be named `omnisharp-roslyn`, but the extension `omnisharp-extended-lsp-nvim` only works if it is named `omnisharp`
   options.vim.lsp.presets.omnisharp = {
@@ -21,11 +23,11 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.omnisharp-roslyn.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.omnisharp = {
         cmd = mkLuaInline ''
           {
-            '${getVendorExe config pkgs pkgs.omnisharp-roslyn}',
+            '${tool.command}',
             '-z', -- https://github.com/OmniSharp/omnisharp-vscode/pull/4300
             '--hostPID',
             tostring(vim.fn.getpid()),

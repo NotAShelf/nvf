@@ -7,9 +7,11 @@
   inherit (lib.modules) mkIf;
   inherit (lib.generators) mkLuaInline;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.diagnostics.presets.golangci-lint;
+  tool = mkVendorTool {package = pkgs.golangci-lint;};
+  go = mkVendorTool {package = pkgs.go;};
 in {
   options.vim.diagnostics.presets.golangci-lint = {
     enable = mkDiagnosticsPresetEnableOption {
@@ -20,12 +22,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [
-        pkgs.golangci-lint.meta.mainProgram
-        pkgs.go.meta.mainProgram
-      ];
+      vendor.executables.tools = [tool go];
       diagnostics.nvim-lint.linters.golangci-lint = {
-        cmd = getVendorExe config pkgs pkgs.golangci-lint;
+        cmd = tool.command;
         args = [
           "run"
           "--output.json.path=stdout"
@@ -46,7 +45,7 @@ in {
             -- Run on current file only if go.mod is missing
             function()
               local fnmod = ":p";
-              local cmd = {"${getVendorExe config pkgs pkgs.go}", "env", "GOMOD"};
+              local cmd = {"${go.command}", "env", "GOMOD"};
               local ok, gomod = pcall(vim.fn.system, cmd);
               gomod = gomod:gsub("%s+", "")
               if ok and gomod ~= "" and gomod ~= "/dev/null" then

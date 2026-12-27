@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.diagnostics.presets.tombi;
+  tool = mkVendorTool {package = pkgs.tombi;};
 in {
   options.vim.diagnostics.presets.tombi = {
     enable = mkDiagnosticsPresetEnableOption {
@@ -19,9 +20,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.tombi.meta.mainProgram];
+      vendor.executables.tools = [tool];
       diagnostics.nvim-lint.linters.tombi = {
-        cmd = getVendorExe config pkgs pkgs.tombi;
+        cmd = tool.command;
         args = ["lint"];
       };
     };

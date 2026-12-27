@@ -6,10 +6,15 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe';
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.clangd;
+
+  tool = mkVendorTool {
+    package = pkgs.clang-tools;
+    executable = "clangd";
+  };
 in {
   options.vim.lsp.presets.clangd = {
     enable = mkLspPresetEnableOption {
@@ -20,10 +25,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = ["clangd"];
+      vendor.executables.tools = [tool];
       lsp.servers.clangd = {
         enable = true;
-        cmd = [(getVendorExe' config pkgs pkgs.clang-tools "clangd")];
+        cmd = [tool.command];
         root_markers = [
           ".git"
           ".clangd"

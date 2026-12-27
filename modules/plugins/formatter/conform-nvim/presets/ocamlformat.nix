@@ -7,9 +7,10 @@
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
   inherit (lib.generators) mkLuaInline;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.ocamlformat;
+  tool = mkVendorTool {package = pkgs.ocamlformat;};
 in {
   options.vim.formatter.conform-nvim.presets.ocamlformat = {
     enable = mkFormatterPresetEnableOption {
@@ -20,9 +21,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.ocamlformat.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.ocamlformat = {
-        command = getVendorExe config pkgs pkgs.ocamlformat;
+        command = tool.command;
         args = mkLuaInline ''
           function(self, ctx)
             return {
