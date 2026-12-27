@@ -24,7 +24,7 @@ in
     pnpmDeps = fetchPnpmDeps {
       inherit (finalAttrs) pname version src;
       pnpm = pnpm_11;
-      hash = "sha256-XgPnyFbA0ZjDh0uGUH1uOaMZas9QjQp8m7I2BgeBy3Q=";
+      hash = "sha256-HzBJGy44OkauNRytgkrE/lKHNKqPWkLGA2kOrZd3DY8=";
       fetcherVersion = 4;
     };
 
