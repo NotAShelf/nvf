@@ -14,18 +14,6 @@ jobs:
       - name: Setup Nix
         uses: ./.github/actions/setup-nix
 
-      - name: Set up Git
-        run: |
-          git config user.name "GitHub Actions Bot"
-          git config user.email "actions@github.com"
-
-      - name: Create branch for updates
-        run: |
-          DATE=$(date +%Y-%m-%d)
-          BRANCH_NAME="update/dependencies-$DATE"
-          git checkout -b $BRANCH_NAME
-          echo "BRANCH_NAME=$BRANCH_NAME" >> $GITHUB_ENV
-
       - name: Update npins
         run: nix run nixpkgs#npins update
 
@@ -56,26 +44,21 @@ jobs:
           # Run verification tests to ensure updates don't break anything
           nix flake check
 
-
       - name: Set date variable
         run: echo "DATE=$(date +%Y-%m-%d)" >> "$GITHUB_ENV"
 
-      - name: Commit and push changes
-        if: steps.check_changes.outputs.changes_detected == 'true'
-        run: |
-          git add .
-          git commit -m "pins: bump all plugins (${{ env.DATE }})"
-          git push -u origin $BRANCH_NAME
-
+      # This action creates the branch and commits the changes itself. Committing
+      # to the branch beforehand makes it reset the branch to main.
       - name: Create Pull Request
         if: steps.check_changes.outputs.changes_detected == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
-          branch: ${{ env.BRANCH_NAME }}
+          branch: update/dependencies-${{ env.DATE }}
           base: main
           labels: dependencies,automated pr
           token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "npins: bump all plugins (${{ env.DATE }})"
+          author: GitHub Actions Bot <actions@github.com>
+          commit-message: "pins: bump all plugins (${{ env.DATE }})"
           title: "Weekly Dependency Updates: ${{ env.DATE }}"
           body: |
             > [!NOTE]
@@ -88,4 +71,4 @@ jobs:
             - Updated nixpkgs using `nix flake update nixpkgs`
 
             If the verification steps have passed, updates should be safe to merge. For failing CI steps
-            submit a Pull Request targetting ${{ env.BRANCH_NAME }}
+            submit a Pull Request targetting update/dependencies-${{ env.DATE }}
