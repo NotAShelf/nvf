@@ -3,45 +3,30 @@
   lib,
   ...
 }: let
-  inherit (lib.modules) mkIf mkMerge;
+  inherit (lib.modules) mkIf;
   inherit (lib.nvim.dag) entryAnywhere;
   inherit (lib.nvim.binds) pushDownDefault;
   inherit (lib.nvim.lua) toLuaObject;
 
   cfg = config.vim.notes.orgmode;
 in {
-  config = mkIf cfg.enable (mkMerge [
-    {
-      vim = {
-        startPlugins = ["orgmode"];
-
-        binds.whichKey.register = pushDownDefault {
-          "<leader>o" = "+Notes";
-        };
-
-        pluginRC.orgmode = entryAnywhere ''
-          -- Treesitter configuration
-          require('nvim-treesitter.config').setup {
-
-            -- If TS highlights are not enabled at all, or disabled via `disable` prop,
-            -- highlighting will fallback to default Vim syntax highlighting
-            highlight = {
-              enable = true,
-              -- Required for spellcheck, some LaTex highlights and
-              -- code block highlights that do not have ts grammar
-              additional_vim_regex_highlighting = {'org'},
-            },
-          }
-
-          require('orgmode').setup(${toLuaObject cfg.setupOpts})
-        '';
+  config = mkIf cfg.enable {
+    vim = {
+      # Orgmode cannot run without its grammar, and tries to compile it at
+      # startup if it is missing.
+      startPlugins = ["orgmode" "nvim-treesitter"];
+      treesitter = {
+        enable = mkIf cfg.treesitter.enable true;
+        grammars = [cfg.treesitter.orgPackage];
       };
-    }
 
-    (mkIf cfg.treesitter.enable {
-      vim.treesitter.enable = true;
+      binds.whichKey.register = pushDownDefault {
+        "<leader>o" = "+Notes";
+      };
 
-      vim.treesitter.grammars = [cfg.treesitter.orgPackage];
-    })
-  ]);
+      pluginRC.orgmode = entryAnywhere ''
+        require('orgmode').setup(${toLuaObject cfg.setupOpts})
+      '';
+    };
+  };
 }
