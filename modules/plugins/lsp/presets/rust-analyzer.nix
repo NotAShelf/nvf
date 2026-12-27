@@ -54,8 +54,8 @@ in {
         -- Determine location of sysroot for stdlib
         local function rust_default_sysroot_src()
           local sysroot = vim.tbl_get(vim.lsp.config['rust-analyzer'], 'settings', 'rust-analyzer', 'cargo', 'sysroot')
-          if not sysroot then
-            local rustc = os.getenv 'RUSTC' or 'rustc'
+          local rustc = os.getenv 'RUSTC' or 'rustc'
+          if not sysroot and vim.fn.executable(rustc) == 1 then
             local result = vim.system({ rustc, '--print', 'sysroot' }, { text = true }):wait()
 
             local stdout = result.stdout
@@ -140,6 +140,11 @@ in {
         # eval root dir taking workspaces into consideration
         root_dir = mkLuaInline ''
           function(bufnr, on_dir)
+            if vim.fn.executable('cargo') == 0 then
+              vim.notify_once('[rust-analyzer] cargo not found, the server will not be started.', vim.log.levels.WARN)
+              return
+            end
+
             local fname = vim.api.nvim_buf_get_name(bufnr)
             local reused_dir = rust_is_library(fname)
             if reused_dir then
