@@ -282,6 +282,8 @@ remains as a deprecated alias that warns when evaluated.</li>
 <li>Fix <code>some-sass-language-server</code> builds on Darwin by skipping the native
 <code>keytar</code> build, which is only needed to publish the VS Code extension.</li>
 <li><code>cord.nvim</code> now tracks upstream releases instead of the default branch.</li>
+<li><code>notes.orgmode</code>: fix startup failing without tree-sitter enabled. The org
+grammar is now always installed, as Orgmode requires it.</li>
 <li>The prettier plugins used by <code>formatter.conform-nvim.presets.prettier</code> no
 longer ship their development dependencies and use the same <code>prettier</code> as the
 preset itself, shrinking their closures from hundreds of megabytes to a few.</li>
