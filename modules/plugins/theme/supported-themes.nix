@@ -1,11 +1,8 @@
-{
-  config,
-  lib,
-}: let
+{lib}: let
   inherit (lib.attrsets) mapAttrs mapCartesianProduct;
   inherit (lib.lists) findFirst;
   inherit (lib.strings) concatStringsSep optionalString splitString;
-  inherit (lib.trivial) boolToString warnIf;
+  inherit (lib.trivial) warnIf;
   inherit (lib.nvim.lua) toLuaObject;
 
   # - `styles`: supported styles, the first one being the default.
@@ -20,16 +17,54 @@
   }: {
     inherit styles setupOpts setup load;
   };
+
+  # Setup for themes that read their options from prefixed global variables.
+  setGlobals = prefix: opts: ''
+    for name, value in pairs(${toLuaObject opts}) do
+      vim.g["${prefix}_" .. name] = value
+    end
+  '';
+
+  # Transparency for themes that do not support it. `nvim_set_hl` replaces the
+  # whole group, so the remaining attributes have to be carried over.
+  clearBackgrounds = ''
+    for _, group in ipairs({
+      "Normal", "NormalNC", "NormalFloat", "FloatBorder", "EndOfBuffer",
+      "LineNr", "LineNrAbove", "LineNrBelow", "SignColumn", "FoldColumn",
+      "NvimTreeNormal",
+    }) do
+      local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+      if next(hl) then
+        hl.bg = nil
+        hl.ctermbg = nil
+        vim.api.nvim_set_hl(0, group, hl)
+      end
+    end
+  '';
 in
   mapAttrs mkTheme {
     base16 = {
       setup = _: "";
-      load = {opts, ...}: "require('base16-colorscheme').setup(${toLuaObject opts})";
+      load = {
+        opts,
+        transparent,
+        ...
+      }: ''
+        require('base16-colorscheme').setup(${toLuaObject opts})
+        ${optionalString transparent clearBackgrounds}
+      '';
     };
 
     mini-base16 = {
       setup = _: "";
-      load = {opts, ...}: "require('mini.base16').setup({ palette = ${toLuaObject opts} })";
+      load = {
+        opts,
+        transparent,
+        ...
+      }: ''
+        require('mini.base16').setup({ palette = ${toLuaObject opts} })
+        ${optionalString transparent clearBackgrounds}
+      '';
     };
 
     onedark = {
@@ -88,15 +123,7 @@ in
       }: ''
         vim.o.background = "${warnIf (style == "light") "oxocarbon: light theme is not well-supported" style}"
         vim.cmd.colorscheme('oxocarbon')
-        ${optionalString transparent ''
-          vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-          vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
-          vim.api.nvim_set_hl(0, "LineNr", { bg = "none" })
-          vim.api.nvim_set_hl(0, "SignColumn", { bg = "none" })
-          ${optionalString config.vim.filetree.nvimTree.enable ''
-            vim.api.nvim_set_hl(0, "NvimTreeNormal", { bg = "none" })
-          ''}
-        ''}
+        ${optionalString transparent clearBackgrounds}
       '';
     };
 
@@ -180,28 +207,22 @@ in
 
     everforest = {
       styles = ["medium" "hard" "soft"];
-      setup = _: "";
-      load = {
+      setupOpts = {
         style,
         transparent,
-        ...
-      }: ''
-        vim.g.everforest_background = "${style}"
-        vim.g.everforest_transparent_background = ${
+      }: {
+        background = style;
+        transparent_background =
           if transparent
-          then "1"
-          else "0"
-        }
-        vim.cmd.colorscheme('everforest')
-      '';
+          then 1
+          else 0;
+      };
+      setup = setGlobals "everforest";
     };
 
     mellow = {
-      setup = _: "";
-      load = {transparent, ...}: ''
-        vim.g.mellow_transparent = ${boolToString transparent}
-        vim.cmd.colorscheme('mellow')
-      '';
+      setupOpts = {transparent, ...}: {inherit transparent;};
+      setup = setGlobals "mellow";
     };
 
     kanagawa = {
