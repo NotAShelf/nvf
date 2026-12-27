@@ -1,4 +1,4 @@
-name: Cut Release Branch
+name: Cut Release
 
 on:
   workflow_dispatch:
@@ -19,9 +19,22 @@ permissions:
 
 jobs:
   cut-release:
-    name: Cut v${{ github.event.inputs.version }} release branch
+    name: Cut v${{ github.event.inputs.version }}
     runs-on: ubuntu-latest
     steps:
+      # Release branches cannot be deleted, so catch typos before creating one.
+      - name: Validate versions
+        env:
+          VERSION: ${{ github.event.inputs.version }}
+          NEXT_DEV: ${{ github.event.inputs.next_dev }}
+        run: |
+          for version in "$VERSION" "$NEXT_DEV"; do
+            if [[ ! "$version" =~ ^[0-9]{2}\.[0-9]{2}$ ]]; then
+              echo "::error::'$version' is not a version in YY.MM format"
+              exit 1
+            fi
+          done
+
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
@@ -36,7 +49,11 @@ jobs:
       # Create the release branch from main and mark release.json as a release
       # branch. isReleaseBranch is true only on release branches; main keeps it
       # false (bumped below).
-      - name: Create release branch
+      #
+      # The rules for release/* allow creating a branch, but any later push has to
+      # go through a pull request. The branch must therefore be complete when it
+      # is first pushed; --atomic makes sure that the tag is pushed with it.
+      - name: Create release branch and tag
         env:
           VERSION: ${{ github.event.inputs.version }}
         run: |
@@ -47,7 +64,8 @@ jobs:
           mv release.json.tmp release.json
           git add release.json
           git commit -m "meta: mark v$VERSION as a release branch"
-          git push -u origin "release/$VERSION"
+          git tag -a "v$VERSION" -m "v$VERSION"
+          git push --atomic origin "release/$VERSION" "v$VERSION"
 
       # Create the per-release backport label so korthout/backport-action can be
       # triggered by 'backport: release/<version>'. See .github/workflows/backport.yml.
