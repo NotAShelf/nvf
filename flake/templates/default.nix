@@ -7,7 +7,7 @@
 
       Note that this is a very basic example to bootstrap nvf for you. Please edit your
       configuration as described in the nvf manual before using this template. The
-      configured packages will be ran with 'nix run .' or 'nix run .#neovimConfigured'
+      configured package will be ran with 'nix run .'
 
       Happy editing!
     '';
