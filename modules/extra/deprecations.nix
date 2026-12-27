@@ -58,8 +58,8 @@ in {
         '')
       (mkRemovedOptionModule ["vim" "statusline" "lualine" "extraActiveSection"]
         ''
-          Please use `vim.statusline.lualine.setupOpts.sections` with mkDefault
-          and mkAfter instead.
+          Please use `vim.statusline.lualine.setupOpts.sections` with
+          mkOptionDefault and mkAfter instead.
         '')
 
       (mkRemovedOptionModule ["vim" "statusline" "lualine" "inactiveSection"]
@@ -70,7 +70,7 @@ in {
       (mkRemovedOptionModule ["vim" "statusline" "lualine" "extraInactiveSection"]
         ''
           Please use `vim.statusline.lualine.setupOpts.inactive_sections`
-          with mkDefault and mkAfter instead.
+          with mkOptionDefault and mkAfter instead.
         '')
     ]
 
