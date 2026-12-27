@@ -7,9 +7,10 @@
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
   inherit (lib.generators) mkLuaInline;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.taplo;
+  tool = mkVendorTool {package = pkgs.taplo;};
 in {
   options.vim.formatter.conform-nvim.presets.taplo = {
     enable = mkFormatterPresetEnableOption {
@@ -20,9 +21,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.taplo.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.taplo = {
-        command = getVendorExe config pkgs pkgs.taplo;
+        command = tool.command;
         args = mkLuaInline ''
           function(self, ctx)
             local indent = not vim.bo[ctx.buf].expandtab and "\t" or string.rep(" ", vim.bo[ctx.buf].shiftwidth)

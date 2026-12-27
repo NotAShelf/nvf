@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.glsl_analyzer;
+
+  tool = mkVendorTool {package = pkgs.glsl_analyzer;};
 in {
   options.vim.lsp.presets.glsl_analyzer = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.glsl_analyzer.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.glsl_analyzer = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.glsl_analyzer)];
+        cmd = [tool.command];
         root_markers = [".git"];
       };
     };

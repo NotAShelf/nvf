@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.stylish-haskell;
+  tool = mkVendorTool {package = pkgs.haskellPackages.stylish-haskell;};
 in {
   options.vim.formatter.conform-nvim.presets.stylish-haskell = {
     enable = mkFormatterPresetEnableOption {
@@ -19,8 +20,8 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.haskellPackages.stylish-haskell.meta.mainProgram];
-      formatter.conform-nvim.setupOpts.formatters.stylish-haskell.command = getVendorExe config pkgs pkgs.haskellPackages.stylish-haskell;
+      vendor.executables.tools = [tool];
+      formatter.conform-nvim.setupOpts.formatters.stylish-haskell.command = tool.command;
     };
   };
 }

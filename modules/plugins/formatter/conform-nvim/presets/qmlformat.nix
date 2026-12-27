@@ -7,9 +7,13 @@
   inherit (lib.modules) mkIf;
   inherit (lib.generators) mkLuaInline;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe';
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.qmlformat;
+  tool = mkVendorTool {
+    package = pkgs.kdePackages.qtdeclarative;
+    executable = "qmlformat";
+  };
 in {
   options.vim.formatter.conform-nvim.presets.qmlformat = {
     enable = mkFormatterPresetEnableOption {
@@ -20,9 +24,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = ["qmlformat"];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.qmlformat = {
-        command = getVendorExe' config pkgs pkgs.kdePackages.qtdeclarative "qmlformat";
+        command = tool.command;
         stdin = false;
         args = mkLuaInline ''
           function(self, ctx)

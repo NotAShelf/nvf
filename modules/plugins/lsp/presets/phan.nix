@@ -6,10 +6,12 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.phan;
+
+  tool = mkVendorTool {package = pkgs.php85Packages.phan;};
 in {
   options.vim.lsp.presets.phan = {
     enable = mkLspPresetEnableOption {
@@ -20,11 +22,11 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.php85Packages.phan.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.phan = {
         enable = true;
         cmd = [
-          (getVendorExe config pkgs pkgs.php85Packages.phan)
+          tool.command
           "-m"
           "json"
           "--no-color"

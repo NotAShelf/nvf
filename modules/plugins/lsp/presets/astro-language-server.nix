@@ -6,10 +6,20 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.astro-language-server;
+
+  tool = mkVendorTool {
+    package = pkgs.symlinkJoin {
+      name = "astro-ls-wrapper";
+      paths = [pkgs.astro-language-server];
+      buildInputs = [pkgs.makeBinaryWrapper];
+      postBuild = "wrapProgram $out/bin/astro-ls --prefix NODE_PATH : '${pkgs.typescript}/lib/node_modules'";
+    };
+    executable = "astro-ls";
+  };
 in {
   options.vim.lsp.presets.astro-language-server = {
     enable = mkLspPresetEnableOption {
@@ -20,19 +30,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = ["astro-ls"];
+      vendor.executables.tools = [tool];
       lsp.servers.astro-language-server = {
         enable = true;
-        cmd = [
-          (getVendorExe config pkgs (pkgs.symlinkJoin {
-            name = "astro-ls-wrapper";
-            paths = [pkgs.astro-language-server];
-            meta.mainProgram = "astro-ls";
-            buildInputs = [pkgs.makeBinaryWrapper];
-            postBuild = "wrapProgram $out/bin/astro-ls --prefix NODE_PATH : '${pkgs.typescript}/lib/node_modules'";
-          }))
-          "--stdio"
-        ];
+        cmd = [tool.command "--stdio"];
         root_markers = [".git" "package.json" "tsconfig.json" "jsconfig.json"];
         init_options.typescript = {};
         before_init = mkLuaInline ''

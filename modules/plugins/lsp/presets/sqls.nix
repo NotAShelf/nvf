@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.sqls;
+
+  tool = mkVendorTool {package = pkgs.sqls;};
 in {
   options.vim.lsp.presets.sqls = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.sqls.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.sqls = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.sqls)];
+        cmd = [tool.command];
         root_markers = ["config.yml"];
       };
     };

@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.taplo;
+
+  tool = mkVendorTool {package = pkgs.taplo;};
 in {
   options.vim.lsp.presets.taplo = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.taplo.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.taplo = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.taplo) "lsp" "stdio"];
+        cmd = [tool.command "lsp" "stdio"];
         root_markers = [".git"];
       };
     };

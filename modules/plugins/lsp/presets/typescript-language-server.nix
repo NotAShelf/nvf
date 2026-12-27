@@ -6,10 +6,12 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.typescript-language-server;
+
+  tool = mkVendorTool {package = pkgs.typescript-language-server;};
 in {
   options.vim.lsp.presets.typescript-language-server = {
     enable = mkLspPresetEnableOption {
@@ -20,10 +22,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.typescript-language-server.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.typescript-language-server = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.typescript-language-server) "--stdio"];
+        cmd = [tool.command "--stdio"];
         root_markers = [".git" "tsconfig.json" "package.json"];
         init_options = {hostInfo = "neovim";};
         handlers = {

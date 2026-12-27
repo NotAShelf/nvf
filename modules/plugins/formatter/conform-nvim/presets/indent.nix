@@ -7,9 +7,10 @@
   inherit (lib.modules) mkIf;
   inherit (lib.generators) mkLuaInline;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.indent;
+  tool = mkVendorTool {package = pkgs.indent;};
 in {
   options.vim.formatter.conform-nvim.presets.indent = {
     enable = mkFormatterPresetEnableOption {
@@ -20,9 +21,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.indent.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.indent = {
-        command = getVendorExe config pkgs pkgs.indent;
+        command = tool.command;
         stdin = true;
         args = mkLuaInline ''
           function(self, ctx)

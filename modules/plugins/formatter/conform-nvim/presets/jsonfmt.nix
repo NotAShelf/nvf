@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.jsonfmt;
+  tool = mkVendorTool {package = pkgs.jsonfmt;};
 in {
   options.vim.formatter.conform-nvim.presets.jsonfmt = {
     enable = mkFormatterPresetEnableOption {
@@ -19,9 +20,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.jsonfmt.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.jsonfmt = {
-        command = getVendorExe config pkgs pkgs.jsonfmt;
+        command = tool.command;
         args = ["--write" "-"];
       };
     };

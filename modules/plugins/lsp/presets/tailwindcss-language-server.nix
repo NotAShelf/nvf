@@ -6,11 +6,13 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
   inherit (lib.nvim.lua) toLuaObject;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.tailwindcss-language-server;
+
+  tool = mkVendorTool {package = pkgs.tailwindcss-language-server;};
 
   filetypes = [
     # html
@@ -78,10 +80,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.tailwindcss-language-server.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.tailwindcss-language-server = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.tailwindcss-language-server) "--stdio"];
+        cmd = [tool.command "--stdio"];
         root_markers = [".git"];
         inherit filetypes;
         settings = {

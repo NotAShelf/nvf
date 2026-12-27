@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.helm-ls;
+
+  tool = mkVendorTool {package = pkgs.helm-ls;};
 in {
   options.vim.lsp.presets.helm-ls = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.helm-ls.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.helm-ls = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.helm-ls) "serve"];
+        cmd = [tool.command "serve"];
         root_markers = [".git" "Chart.yaml"];
         capabilities = {
           didChangeWatchedFiles = {

@@ -8,10 +8,11 @@
   inherit (lib.generators) mkLuaInline;
   inherit (lib.nvim.lua) toLuaObject;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.astyle;
   opts = config.vim.formatter.conform-nvim.setupOpts.formatters.astyle.options;
+  tool = mkVendorTool {package = pkgs.astyle;};
 in {
   options.vim.formatter.conform-nvim.presets.astyle = {
     enable = mkFormatterPresetEnableOption {
@@ -22,9 +23,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.astyle.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.astyle = {
-        command = getVendorExe config pkgs pkgs.astyle;
+        command = tool.command;
         stdin = false;
         options = {
           filetype_mode = {

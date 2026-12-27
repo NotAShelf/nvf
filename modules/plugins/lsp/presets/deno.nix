@@ -6,10 +6,12 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.deno;
+
+  tool = mkVendorTool {package = pkgs.deno;};
 in {
   options.vim.lsp.presets.deno = {
     enable = mkLspPresetEnableOption {
@@ -20,10 +22,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.deno.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.deno = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.deno) "lsp"];
+        cmd = [tool.command "lsp"];
         cmd_env = {NO_COLOR = true;};
         root_markers = ["deno.json" "deno.jsonc"];
         workspace_required = true;

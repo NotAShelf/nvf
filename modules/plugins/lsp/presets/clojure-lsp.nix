@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.clojure-lsp;
+
+  tool = mkVendorTool {package = pkgs.clojure-lsp;};
 in {
   options.vim.lsp.presets.clojure-lsp = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.clojure-lsp.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.clojure-lsp = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.clojure-lsp)];
+        cmd = [tool.command];
         root_markers = [".git" "project.clj"];
       };
     };

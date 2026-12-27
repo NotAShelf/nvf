@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.cue;
+
+  tool = mkVendorTool {package = pkgs.cue;};
 in {
   options.vim.lsp.presets.cue = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.cue.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.cue = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.cue) "lsp"];
+        cmd = [tool.command "lsp"];
         root_markers = [".git" "cue.mod"];
       };
     };

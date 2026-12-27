@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkDiagnosticsPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.diagnostics.presets.markdownlint-cli2;
+  tool = mkVendorTool {package = pkgs.markdownlint-cli2;};
 in {
   options.vim.diagnostics.presets.markdownlint-cli2 = {
     enable = mkDiagnosticsPresetEnableOption {
@@ -19,8 +20,8 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.markdownlint-cli2.meta.mainProgram];
-      diagnostics.nvim-lint.linters.markdownlint-cli2.cmd = getVendorExe config pkgs pkgs.markdownlint-cli2;
+      vendor.executables.tools = [tool];
+      diagnostics.nvim-lint.linters.markdownlint-cli2.cmd = tool.command;
     };
   };
 }

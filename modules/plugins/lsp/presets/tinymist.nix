@@ -6,10 +6,12 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.tinymist;
+
+  tool = mkVendorTool {package = pkgs.tinymist;};
 in {
   options.vim.lsp.presets.tinymist = {
     enable = mkLspPresetEnableOption {
@@ -20,10 +22,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.tinymist.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.tinymist = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.tinymist)];
+        cmd = [tool.command];
         root_markers = [".git"];
         on_attach = mkLuaInline ''
           function(client, bufnr)

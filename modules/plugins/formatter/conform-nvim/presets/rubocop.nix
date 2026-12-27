@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.rubocop;
+  tool = mkVendorTool {package = pkgs.rubocop;};
 in {
   options.vim.formatter.conform-nvim.presets.rubocop = {
     enable = mkFormatterPresetEnableOption {
@@ -19,8 +20,8 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.rubocop.meta.mainProgram];
-      formatter.conform-nvim.setupOpts.formatters.rubocop.command = getVendorExe config pkgs pkgs.rubocop;
+      vendor.executables.tools = [tool];
+      formatter.conform-nvim.setupOpts.formatters.rubocop.command = tool.command;
     };
   };
 }

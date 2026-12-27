@@ -6,7 +6,7 @@
 }: let
   inherit (lib.modules) mkIf mkMerge;
   inherit (lib.options) mkOption mkEnableOption literalMD literalExpression;
-  inherit (lib.meta) getExe getExe';
+  inherit (config.vim.lib) mkVendorTool;
   inherit (lib.attrsets) attrNames genAttrs;
   inherit (lib.lists) flatten;
   inherit (lib.generators) mkLuaInline;
@@ -17,6 +17,19 @@
   inherit (lib.nvim.types) mkGrammarOption mkPluginSetupOption;
 
   cfg = config.vim.languages.rust;
+  rustAnalyzer = mkVendorTool {package = pkgs.rust-analyzer;};
+  useLldb = builtins.elem "lldb" cfg.dap.debugger;
+  rustDebugger = mkVendorTool (
+    if useLldb
+    then {
+      package = pkgs.lldb;
+      executable = "lldb-dap";
+    }
+    else {
+      package = pkgs.vscode-extensions.vadimcn.vscode-lldb.adapter;
+      executable = "codelldb";
+    }
+  );
 
   servers = ["rust-analyzer"];
   defaultServers = ["rust-analyzer"];
@@ -200,7 +213,7 @@ in {
             description = "LSP configuration";
             default = {
               # For some reason rustaceanvim needs the command set explicitly, and does not pick up on vim.lsp.config settings.
-              cmd = [(getExe pkgs.rust-analyzer)];
+              cmd = [rustAnalyzer.command];
 
               on_attach = mkLuaInline ''
                 function(client, bufnr)
@@ -248,26 +261,22 @@ in {
             description = "DAP configuration";
             default = {
               adapter =
-                if builtins.elem "lldb" cfg.dap.debugger
+                if useLldb
                 then
                   mkLuaInline ''
                     {
                       type = "executable",
-                      command = "${getExe' pkgs.lldb "lldb-dap"}",
+                      command = "${rustDebugger.command}",
                       name = "rustacean_lldb",
                     }''
-                else let
-                  codelldb = pkgs.vscode-extensions.vadimcn.vscode-lldb.adapter;
-                  codelldbPath = "${codelldb}/bin/codelldb";
-                  liblldbPath = "${codelldb}/share/lldb/lib/liblldb.so";
-                in
+                else
                   mkLuaInline ''
                     {
                       type = "server",
                       port = "''${port}",
                       executable = {
-                        command = "${codelldbPath}",
-                        args = { "--liblldb", "${liblldbPath}", "--port", "''${port}" },
+                        command = "${rustDebugger.command}",
+                        args = { "--port", "''${port}" },
                       },
                     }
                   '';
@@ -366,6 +375,7 @@ in {
 
     (mkIf cfg.extensions.rustaceanvim.enable {
       vim = {
+        vendor.executables.tools = [rustAnalyzer rustDebugger];
         startPlugins = ["rustaceanvim"];
         pluginRC.rustaceanvim = entryAfter ["lsp-setup"] ''
           vim.g.rustaceanvim = function()

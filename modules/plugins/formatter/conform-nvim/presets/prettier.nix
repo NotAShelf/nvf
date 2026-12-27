@@ -13,7 +13,7 @@
   inherit (builtins) concatMap map;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
   inherit (lib.nvim.lua) toLuaObject;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.prettier;
 
@@ -33,6 +33,7 @@
       filetypes = ["pug"];
     };
   };
+  tool = mkVendorTool {package = pkgs.prettier;};
 in {
   options.vim.formatter.conform-nvim.presets.prettier = {
     enable = mkFormatterPresetEnableOption {
@@ -77,10 +78,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.prettier.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.prettier = {
         # extends <https://github.com/stevearc/conform.nvim/blob/master/lua/conform/formatters/prettier.lua>
-        command = getVendorExe config pkgs pkgs.prettier;
+        command = tool.command;
 
         # Due to the way conform does the parser options, we can always register the filetype parser,
         # even when we didn't load the plugin. This allows us to precompute this map.

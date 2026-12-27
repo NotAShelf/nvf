@@ -6,9 +6,14 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe';
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.typescript-go;
+
+  tool = mkVendorTool {
+    package = pkgs.typescript;
+    executable = "tsc";
+  };
 in {
   options.vim.lsp.presets.typescript-go = {
     enable = mkLspPresetEnableOption {
@@ -20,10 +25,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = ["tsc"];
+      vendor.executables.tools = [tool];
       lsp.servers.typescript-go = {
         enable = true;
-        cmd = [(getVendorExe' config pkgs pkgs.typescript "tsc") "--lsp" "--stdio"];
+        cmd = [tool.command "--lsp" "--stdio"];
         root_markers = [".git" "tsconfig.json" "package.json"];
       };
     };

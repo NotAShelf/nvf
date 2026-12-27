@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.texlab;
+
+  tool = mkVendorTool {package = pkgs.texlab;};
 in {
   options.vim.lsp.presets.texlab = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.texlab.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.texlab = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.texlab) "run"];
+        cmd = [tool.command "run"];
         root_markers = [".git" ".latexmkrc" "latexmkrc" ".texlabroot" "texlabroot" ".texstudio" "Tectonic.toml"];
       };
     };

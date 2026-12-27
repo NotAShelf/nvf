@@ -7,9 +7,13 @@
   inherit (lib.modules) mkIf;
   inherit (lib.generators) mkLuaInline;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe';
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.nimpretty;
+  tool = mkVendorTool {
+    package = pkgs.nim;
+    executable = "nimpretty";
+  };
 in {
   options.vim.formatter.conform-nvim.presets.nimpretty = {
     enable = mkFormatterPresetEnableOption {
@@ -20,9 +24,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = ["nimpretty"];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.nimpretty = {
-        command = getVendorExe' config pkgs pkgs.nim "nimpretty";
+        command = tool.command;
         args = mkLuaInline ''
           function(self, ctx)
             return {

@@ -6,9 +6,13 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe';
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.mix;
+  tool = mkVendorTool {
+    package = pkgs.beamPackages.elixir;
+    executable = "mix";
+  };
 in {
   options.vim.formatter.conform-nvim.presets.mix = {
     enable = mkFormatterPresetEnableOption {
@@ -19,8 +23,8 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = ["mix"];
-      formatter.conform-nvim.setupOpts.formatters.mix.command = getVendorExe' config pkgs pkgs.beamPackages.elixir "mix";
+      vendor.executables.tools = [tool];
+      formatter.conform-nvim.setupOpts.formatters.mix.command = tool.command;
     };
   };
 }

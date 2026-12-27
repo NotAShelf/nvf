@@ -8,7 +8,7 @@
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
   inherit (lib.generators) mkLuaInline;
   inherit (lib.nvim.lua) toLuaObject;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.deno;
 
@@ -32,6 +32,7 @@
     svelte = "svelte";
     vue = "vue";
   };
+  tool = mkVendorTool {package = pkgs.deno;};
 in {
   options.vim.formatter.conform-nvim.presets.deno = {
     enable = mkFormatterPresetEnableOption {
@@ -42,9 +43,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.deno.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.deno = {
-        command = getVendorExe config pkgs pkgs.deno;
+        command = tool.command;
         stdin = true;
         args = mkLuaInline ''
           function(self, ctx)

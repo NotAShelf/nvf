@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.rumdl;
+
+  tool = mkVendorTool {package = pkgs.rumdl;};
 in {
   options.vim.lsp.presets.rumdl = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.rumdl.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.rumdl = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.rumdl) "server"];
+        cmd = [tool.command "server"];
         root_markers = [".git" ".rumdl.toml" "rumdl.toml" ".config/rumdl.toml" "pyproject.toml"];
       };
     };

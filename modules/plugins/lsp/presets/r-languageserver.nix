@@ -6,10 +6,16 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.r-languageserver;
+
+  tool = mkVendorTool {
+    package = pkgs.rWrapper.override {
+      packages = [pkgs.rPackages.languageserver];
+    };
+  };
 in {
   options.vim.lsp.presets.r-languageserver = {
     enable = mkLspPresetEnableOption {
@@ -20,17 +26,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.rWrapper.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.r-languageserver = {
         enable = true;
-        cmd = [
-          (getVendorExe config pkgs (pkgs.rWrapper.override {
-            packages = [pkgs.rPackages.languageserver];
-          }))
-          "--no-echo"
-          "-e"
-          "languageserver::run()"
-        ];
+        cmd = [tool.command "--no-echo" "-e" "languageserver::run()"];
         root_markers = [".git"];
         root_dir = mkLuaInline ''
           function(bufnr, on_dir)

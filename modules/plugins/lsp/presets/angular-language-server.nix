@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.angular-language-server;
+
+  tool = mkVendorTool {package = pkgs.angular-language-server;};
 in {
   options.vim.lsp.presets.angular-language-server = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.angular-language-server.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.angular-language-server = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.angular-language-server) "--stdio"];
+        cmd = [tool.command "--stdio"];
         root_markers = ["angular.json" "nx.json"];
         workspace_required = true;
       };

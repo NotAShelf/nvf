@@ -7,9 +7,10 @@
   inherit (lib.modules) mkIf mkMerge;
   inherit (lib.generators) mkLuaInline;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets;
+  tool = mkVendorTool {package = pkgs.ruff;};
 in {
   options.vim.formatter.conform-nvim.presets = {
     ruff = {
@@ -37,12 +38,12 @@ in {
   config = mkIf (cfg.ruff.enable || cfg.ruff-fix.enable || cfg.ruff-organize-imports.enable) (
     mkMerge [
       {
-        vim.vendor.executables.checks = [pkgs.ruff.meta.mainProgram];
+        vim.vendor.executables.tools = [tool];
       }
 
       (mkIf cfg.ruff.enable {
         vim.formatter.conform-nvim.setupOpts.formatters.ruff = {
-          command = getVendorExe config pkgs pkgs.ruff;
+          command = tool.command;
           stdin = true;
           args = mkLuaInline ''
             function(self, ctx)
@@ -84,7 +85,7 @@ in {
 
       (mkIf cfg.ruff-fix.enable {
         vim.formatter.conform-nvim.setupOpts.formatters.ruff-fix = {
-          command = getVendorExe config pkgs pkgs.ruff;
+          command = tool.command;
           stdin = true;
           args = [
             "check"
@@ -101,7 +102,7 @@ in {
 
       (mkIf cfg.ruff-organize-imports.enable {
         vim.formatter.conform-nvim.setupOpts.formatters.ruff-organize-imports = {
-          command = getVendorExe config pkgs pkgs.ruff;
+          command = tool.command;
           stdin = true;
           args = [
             "check"

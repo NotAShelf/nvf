@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.sqruff;
+  tool = mkVendorTool {package = pkgs.sqruff;};
 in {
   options.vim.formatter.conform-nvim.presets.sqruff = {
     enable = mkFormatterPresetEnableOption {
@@ -19,8 +20,8 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.sqruff.meta.mainProgram];
-      formatter.conform-nvim.setupOpts.formatters.sqruff.command = getVendorExe config pkgs pkgs.sqruff;
+      vendor.executables.tools = [tool];
+      formatter.conform-nvim.setupOpts.formatters.sqruff.command = tool.command;
     };
   };
 }

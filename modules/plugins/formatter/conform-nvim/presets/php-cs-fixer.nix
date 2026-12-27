@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.php-cs-fixer;
+  tool = mkVendorTool {package = pkgs.php85Packages.php-cs-fixer;};
 in {
   options.vim.formatter.conform-nvim.presets.php-cs-fixer = {
     enable = mkFormatterPresetEnableOption {
@@ -19,9 +20,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.php85Packages.php-cs-fixer.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.php-cs-fixer = {
-        command = getVendorExe config pkgs pkgs.php85Packages.php-cs-fixer;
+        command = tool.command;
         stdin = false;
         args = ["fix" "$FILENAME"];
       };

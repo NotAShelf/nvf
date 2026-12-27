@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.elm-language-server;
+
+  tool = mkVendorTool {package = pkgs.elmPackages.elm-language-server;};
 in {
   options.vim.lsp.presets.elm-language-server = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.elmPackages.elm-language-server.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.elm-language-server = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.elmPackages.elm-language-server)];
+        cmd = [tool.command];
         root_markers = [".git" "elm.json"];
         workspace_required = false;
       };

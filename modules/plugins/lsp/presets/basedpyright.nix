@@ -6,11 +6,16 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe';
   inherit (lib.generators) mkLuaInline;
   inherit (lib.nvim.dag) entryBefore;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.basedpyright;
+
+  tool = mkVendorTool {
+    package = pkgs.basedpyright;
+    executable = "basedpyright-langserver";
+  };
 in {
   options.vim.lsp.presets.basedpyright = {
     enable = mkLspPresetEnableOption {
@@ -21,10 +26,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = ["basedpyright-langserver"];
+      vendor.executables.tools = [tool];
       lsp.servers.basedpyright = {
         enable = true;
-        cmd = [(getVendorExe' config pkgs pkgs.basedpyright "basedpyright-langserver") "--stdio"];
+        cmd = [tool.command "--stdio"];
         root_markers = [".git" "pyrightconfig.json"];
         settings = {
           basedpyright = {

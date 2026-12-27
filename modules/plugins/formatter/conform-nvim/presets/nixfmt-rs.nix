@@ -7,9 +7,10 @@
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
   inherit (lib.generators) mkLuaInline;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.nixfmt-rs;
+  tool = mkVendorTool {package = pkgs.nixfmt-rs;};
 in {
   options.vim.formatter.conform-nvim.presets.nixfmt-rs = {
     enable = mkFormatterPresetEnableOption {
@@ -20,9 +21,9 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.nixfmt-rs.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.nixfmt-rs = {
-        command = getVendorExe config pkgs pkgs.nixfmt-rs;
+        command = tool.command;
         args = mkLuaInline ''
           function(self, ctx)
             return {"--indent=" .. ctx.shiftwidth}

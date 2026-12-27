@@ -4,13 +4,15 @@
   pkgs,
   ...
 }: let
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
   inherit (lib.nvim.dag) entryBefore;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.rust-analyzer;
+
+  tool = mkVendorTool {package = pkgs.rust-analyzer;};
 in {
   options.vim.lsp.presets.rust-analyzer = {
     enable = mkLspPresetEnableOption {
@@ -26,7 +28,7 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.rust-analyzer.meta.mainProgram];
+      vendor.executables.tools = [tool];
       # Taken from https://github.com/neovim/nvim-lspconfig/blob/07dff35e7c95288861200b788ef32d6103f107f0/lsp/rust_analyzer.lua
 
       # This code provides utility for cargo workspace functionality, as it is not wired by default.
@@ -96,7 +98,7 @@ in {
 
       lsp.servers.rust-analyzer = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.rust-analyzer)];
+        cmd = [tool.command];
 
         on_attach = mkLuaInline ''
           function(client, bufnr)

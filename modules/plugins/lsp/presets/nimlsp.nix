@@ -6,10 +6,12 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.nimlsp;
+
+  tool = mkVendorTool {package = pkgs.nimlsp;};
 in {
   options.vim.lsp.presets.nimlsp = {
     enable = mkLspPresetEnableOption {
@@ -20,10 +22,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.nimlsp.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.nimlsp = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.nimlsp)];
+        cmd = [tool.command];
         root_dir = mkLuaInline ''
           function(bufnr, on_dir)
             local fname = vim.api.nvim_buf_get_name(bufnr)

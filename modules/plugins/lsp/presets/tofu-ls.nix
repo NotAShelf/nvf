@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.tofu-ls;
+
+  tool = mkVendorTool {package = pkgs.tofu-ls;};
 in {
   options.vim.lsp.presets.tofu-ls = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.tofu-ls.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.tofu-ls = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.tofu-ls) "serve"];
+        cmd = [tool.command "serve"];
         root_markers = [".git"];
       };
     };

@@ -6,10 +6,15 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe';
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.vscode-json-language-server;
+
+  tool = mkVendorTool {
+    package = pkgs.vscode-langservers-extracted;
+    executable = "vscode-json-language-server";
+  };
 in {
   options.vim.lsp.presets.vscode-json-language-server = {
     enable = mkLspPresetEnableOption {
@@ -20,10 +25,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = ["vscode-json-language-server"];
+      vendor.executables.tools = [tool];
       lsp.servers.vscode-json-language-server = {
         enable = true;
-        cmd = [(getVendorExe' config pkgs pkgs.vscode-langservers-extracted "vscode-json-language-server") "--stdio"];
+        cmd = [tool.command "--stdio"];
         root_markers = [".git"];
         init_options = {provideFormatter = true;};
         get_language_id = mkLuaInline ''

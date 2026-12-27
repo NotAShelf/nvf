@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.ormolu;
+  tool = mkVendorTool {package = pkgs.haskellPackages.ormolu;};
 in {
   options.vim.formatter.conform-nvim.presets.ormolu = {
     enable = mkFormatterPresetEnableOption {
@@ -19,8 +20,8 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.haskellPackages.ormolu.meta.mainProgram];
-      formatter.conform-nvim.setupOpts.formatters.ormolu.command = getVendorExe config pkgs pkgs.haskellPackages.ormolu;
+      vendor.executables.tools = [tool];
+      formatter.conform-nvim.setupOpts.formatters.ormolu.command = tool.command;
     };
   };
 }

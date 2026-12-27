@@ -6,9 +6,10 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkFormatterPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.formatter.conform-nvim.presets.ts-query-ls;
+  tool = mkVendorTool {package = pkgs.ts_query_ls;};
 in {
   options.vim.formatter.conform-nvim.presets.ts-query-ls.enable = mkFormatterPresetEnableOption {
     option = "ts-query-ls";
@@ -17,10 +18,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.ts_query_ls.meta.mainProgram];
+      vendor.executables.tools = [tool];
       formatter.conform-nvim.setupOpts.formatters.ts-query-ls = {
         stdin = false;
-        command = getVendorExe config pkgs pkgs.ts_query_ls;
+        command = tool.command;
         args = [
           "format"
           "$FILENAME"

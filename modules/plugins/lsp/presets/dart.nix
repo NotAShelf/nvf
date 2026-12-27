@@ -6,9 +6,11 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.dart;
+
+  tool = mkVendorTool {package = pkgs.dart;};
 in {
   options.vim.lsp.presets.dart = {
     enable = mkLspPresetEnableOption {
@@ -19,10 +21,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.dart.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.dart = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.dart) "language-server" "--protocol=lsp"];
+        cmd = [tool.command "language-server" "--protocol=lsp"];
         root_markers = [".git" "pubspec.yaml"];
         init_options = {
           onlyAnalyzeProjectsWithOpenFiles = true;

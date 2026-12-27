@@ -6,10 +6,12 @@
 }: let
   inherit (lib.modules) mkIf;
   inherit (lib.nvim.types) mkLspPresetEnableOption;
-  inherit (lib.nvim.meta) getVendorExe;
   inherit (lib.generators) mkLuaInline;
+  inherit (config.vim.lib) mkVendorTool;
 
   cfg = config.vim.lsp.presets.ccls;
+
+  tool = mkVendorTool {package = pkgs.ccls;};
 in {
   options.vim.lsp.presets.ccls = {
     enable = mkLspPresetEnableOption {
@@ -20,10 +22,10 @@ in {
 
   config = mkIf cfg.enable {
     vim = {
-      vendor.executables.checks = [pkgs.ccls.meta.mainProgram];
+      vendor.executables.tools = [tool];
       lsp.servers.ccls = {
         enable = true;
-        cmd = [(getVendorExe config pkgs pkgs.ccls)];
+        cmd = [tool.command];
         offset_encoding = "utf-32";
         root_markers = [".git" ".ccls" "compile_commands.json"];
         workspace_required = true;
