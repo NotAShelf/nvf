@@ -52,8 +52,8 @@ jobs:
       #
       # The rules for release/* allow creating a branch, but any later push has to
       # go through a pull request. The branch must therefore be complete when it
-      # is first pushed; --atomic makes sure that the tag is pushed with it.
-      - name: Create release branch and tag
+      # is first pushed.
+      - name: Create release branch
         env:
           VERSION: ${{ github.event.inputs.version }}
         run: |
@@ -64,8 +64,23 @@ jobs:
           mv release.json.tmp release.json
           git add release.json
           git commit -m "meta: mark v$VERSION as a release branch"
-          git tag -a "v$VERSION" -m "v$VERSION"
-          git push --atomic origin "release/$VERSION" "v$VERSION"
+          git push origin "release/$VERSION"
+
+      # Release tags are signed with a maintainer's key, which CI must not have.
+      - name: Print tagging instructions
+        env:
+          VERSION: ${{ github.event.inputs.version }}
+        run: |
+          commit="$(git rev-parse "release/$VERSION")"
+          cat >> "$GITHUB_STEP_SUMMARY" <<EOF
+          \`release/$VERSION\` was created. Sign and push the tag to finish the release:
+
+          \`\`\`sh
+          git fetch origin release/$VERSION
+          git tag -s v$VERSION -m v$VERSION $commit
+          git push origin v$VERSION
+          \`\`\`
+          EOF
 
       # Create the per-release backport label so korthout/backport-action can be
       # triggered by 'backport: release/<version>'. See .github/workflows/backport.yml.
