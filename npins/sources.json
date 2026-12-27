@@ -2757,17 +2757,88 @@
       "type": "GitRelease",
       "repository": {
         "type": "GitHub",
-        "owner": "mrjones2014",
+        "owner": "smart-splits-nvim",
         "repo": "smart-splits.nvim"
       },
       "pre_releases": false,
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "v2.1.0",
-      "revision": "8a59571f637df2a4d927da9a03539ed4406662d3",
-      "url": "https://api.github.com/repos/mrjones2014/smart-splits.nvim/tarball/refs/tags/v2.1.0",
-      "hash": "sha256-IuJNQT0bN68K5lnw0ixyU/heG8V1+zUwlvm0mNvvHOw="
+      "version": "v3.0.0",
+      "revision": "ff8815224db44ef58e367df69faecf84e1c5b55d",
+      "url": "https://api.github.com/repos/smart-splits-nvim/smart-splits.nvim/tarball/refs/tags/v3.0.0",
+      "hash": "sha256-IWkFxNGmxwHx9KFg9z9EnWhy3yp+kNMXKDmB0Qhxuic="
+    },
+    "smart-splits-backend-ghostty": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "smart-splits-nvim",
+        "repo": "backend-ghostty"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v1.0.1",
+      "revision": "1f201b9aee836fea6e2ba8da111f5071831ed2e0",
+      "url": "https://api.github.com/repos/smart-splits-nvim/backend-ghostty/tarball/refs/tags/v1.0.1",
+      "hash": "sha256-pAcYJJ+T6Fq/k2uTQ4cL7lKWz4NCnsX+EmUKh/5UwT4="
+    },
+    "smart-splits-backend-kitty": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "smart-splits-nvim",
+        "repo": "backend-kitty"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "a17ad9730a5e63f05f698d0cd797a73ba0f41bb8",
+      "url": "https://github.com/smart-splits-nvim/backend-kitty/archive/a17ad9730a5e63f05f698d0cd797a73ba0f41bb8.tar.gz",
+      "hash": "sha256-kvikhB1Q4Fl+UIdA5bDPj5DLgSq/4iI9+maTap8xbN8="
+    },
+    "smart-splits-backend-tmux": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "smart-splits-nvim",
+        "repo": "backend-tmux"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "9e9e6aa9b3eb7a8d3896a993611622ac97abff52",
+      "url": "https://github.com/smart-splits-nvim/backend-tmux/archive/9e9e6aa9b3eb7a8d3896a993611622ac97abff52.tar.gz",
+      "hash": "sha256-RcJdM6wFHZOEOK+cXVIT10anktqGgIilPmojFpdY+4g="
+    },
+    "smart-splits-backend-wezterm": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "smart-splits-nvim",
+        "repo": "backend-wezterm"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "ae840db696791f638c190c3e0534d2ddfcd5e6a7",
+      "url": "https://github.com/smart-splits-nvim/backend-wezterm/archive/ae840db696791f638c190c3e0534d2ddfcd5e6a7.tar.gz",
+      "hash": "sha256-9kDZAoYqQMtSGAE9w70UtkW/DLUmmwVAwCxDxk8om1E="
+    },
+    "smart-splits-backend-zellij-lua": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "smart-splits-nvim",
+        "repo": "backend-zellij-lua"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v1.0.0",
+      "revision": "4e3e588795efb95548dd2ebeaf385a7823821ceb",
+      "url": "https://api.github.com/repos/smart-splits-nvim/backend-zellij-lua/tarball/refs/tags/v1.0.0",
+      "hash": "sha256-QAKX3jHYd2xHjhs8uf44OB04Q+Gl+wXVZOqS09IcRSk="
     },
     "smartcolumn-nvim": {
       "type": "Git",
