@@ -88,19 +88,6 @@ in {
       default = true;
       description = "Disable spell checking in terminal.";
     };
-
-    programmingWordlist.enable = mkEnableOption ''
-      vim-dirtytalk, a wordlist for programmers containing
-      common programming terms.
-
-      ::: {.note}
-      Enabling this option will unconditionally set
-      {option}`vim.spellcheck.enable` to true as vim-dirtytalk
-      depends on spellchecking having been set up.
-
-      Run {command}`:DirtytalkUpdate` on first use to download the spellfile.
-      :::
-    '';
   };
 
   config = mkIf cfg.enable {
