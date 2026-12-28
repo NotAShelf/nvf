@@ -19,9 +19,9 @@ in {
       (mkKeymap "n" cfg.mappings.openPreview ":Glow<CR>" {desc = mappings.openPreview.description;})
     ];
 
-    binds.whichKey.register = pushDownDefault {
+    binds.whichKey.register = mkIf config.vim.vendoredKeymaps.enable (pushDownDefault {
       "<leader>pm" = "+Preview Markdown";
-    };
+    });
 
     pluginRC.glow = entryAnywhere ''
       require('glow').setup(${toLuaObject cfg.setupOpts})

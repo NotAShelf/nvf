@@ -55,12 +55,12 @@ in {
         (mkKeymap "n" cfg.mappings.movePrevious ":BufferLineMovePrev<CR>" {desc = mappings.movePrevious.description;})
       ];
 
-      binds.whichKey.register = pushDownDefault {
+      binds.whichKey.register = mkIf config.vim.vendoredKeymaps.enable (pushDownDefault {
         "<leader>b" = "+Buffer";
         "<leader>bm" = "BufferLineMove";
         "<leader>bs" = "BufferLineSort";
         "<leader>bsi" = "BufferLineSortById";
-      };
+      });
 
       pluginRC.nvimBufferline = entryAnywhere ''
         require("bufferline").setup(${toLuaObject cfg.setupOpts})
