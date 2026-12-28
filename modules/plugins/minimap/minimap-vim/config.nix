@@ -14,9 +14,9 @@ in {
       startPlugins = ["minimap-vim"];
       extraPackages = [pkgs.code-minimap];
 
-      binds.whichKey.register = pushDownDefault {
+      binds.whichKey.register = mkIf config.vim.vendoredKeymaps.enable (pushDownDefault {
         "<leader>m" = "+Minimap";
-      };
+      });
     };
   };
 }

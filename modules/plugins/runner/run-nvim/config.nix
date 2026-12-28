@@ -26,7 +26,7 @@ in {
         ];
       };
 
-      binds.whichKey.register."<leader>r" = mkDefault "+Run";
+      binds.whichKey.register."<leader>r" = mkIf config.vim.vendoredKeymaps.enable (mkDefault "+Run");
     };
   };
 }

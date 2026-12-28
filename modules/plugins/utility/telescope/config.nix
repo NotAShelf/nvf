@@ -74,13 +74,13 @@ in {
           ];
       };
 
-      binds.whichKey.register = pushDownDefault {
+      binds.whichKey.register = mkIf config.vim.vendoredKeymaps.enable (pushDownDefault {
         "<leader>f" = "+Telescope";
         "<leader>fl" = "Telescope LSP";
         "<leader>fm" = "Cellular Automaton";
         "<leader>fv" = "Telescope Git";
         "<leader>fvc" = "Commits";
-      };
+      });
     };
   };
 }
