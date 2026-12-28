@@ -15,9 +15,9 @@
 in {
   config = mkIf cfg.enable {
     vim = {
-      binds.whichKey.register = pushDownDefault {
+      binds.whichKey.register = mkIf config.vim.vendoredKeymaps.enable (pushDownDefault {
         "<leader>t" = "+NvimTree";
-      };
+      });
 
       visuals.fidget-nvim.setupOpts.notification.window.avoid = ["NvimTree"];
 
