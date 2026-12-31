@@ -2604,14 +2604,14 @@
       "type": "Git",
       "repository": {
         "type": "GitHub",
-        "owner": "ahmedkhalf",
+        "owner": "DrKJeff16",
         "repo": "project.nvim"
       },
       "branch": "main",
       "submodules": false,
-      "revision": "8c6bad7d22eef1b71144b401c9f74ed01526a4fb",
-      "url": "https://github.com/ahmedkhalf/project.nvim/archive/8c6bad7d22eef1b71144b401c9f74ed01526a4fb.tar.gz",
-      "hash": "sha256-avV3wMiDbraxW4mqlEsKy0oeewaRj9Q33K8NzWoaptU="
+      "revision": "8ced8be8996fc39ff5748d8f3fa7ea2f6c1d02cf",
+      "url": "https://github.com/DrKJeff16/project.nvim/archive/8ced8be8996fc39ff5748d8f3fa7ea2f6c1d02cf.tar.gz",
+      "hash": "sha256-39SZNZD3HZklXuIM647IV4RpIfWv5yZNCznkx7c0NLc="
     },
     "promise-async": {
       "type": "Git",
