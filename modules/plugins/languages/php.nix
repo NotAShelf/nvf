@@ -15,7 +15,7 @@
   cfg = config.vim.languages.php;
 
   defaultServers = ["phpactor"];
-  servers = ["phpactor" "phan" "intelephense" "phpantom"];
+  servers = ["phpactor" "phan" "intelephense" "phpantom" "shopware-lsp"];
 
   defaultFormat = ["php-cs-fixer"];
   formats = ["php-cs-fixer" "mago" "mago-fix" "injected"];
