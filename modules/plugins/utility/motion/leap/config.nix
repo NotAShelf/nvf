@@ -55,7 +55,7 @@ in {
         '';
       };
 
-      binds.whichKey.register."<leader>s" = mkDefault "+Leap";
+      binds.whichKey.register."<leader>s" = mkIf config.vim.vendoredKeymaps.enable (mkDefault "+Leap");
     };
   };
 }

@@ -36,9 +36,9 @@ in {
         ];
       };
 
-      binds.whichKey.register = mkIf config.vim.vendoredKeymaps.enable (pushDownDefault {
+      binds.whichKey.register = mkIf config.vim.vendoredKeymaps.enable (mkIf config.vim.vendoredKeymaps.enable (pushDownDefault {
         "<leader>o" = "+Octo";
-      });
+      }));
     };
   };
 }

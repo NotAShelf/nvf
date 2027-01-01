@@ -152,5 +152,14 @@ in {
         ''
       )
     ]
+
+    # 2026-12-28
+    [
+      (
+        mkRemovedOptionModule
+        ["vim" "spellcheck" "programmingWordlist" "enable"]
+        "Dirtytalk is unmaintained and no longer works."
+      )
+    ]
   ];
 }

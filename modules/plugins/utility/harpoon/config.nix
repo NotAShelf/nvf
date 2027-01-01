@@ -33,9 +33,9 @@ in {
         ];
       };
 
-      binds.whichKey.register = pushDownDefault {
+      binds.whichKey.register = mkIf config.vim.vendoredKeymaps.enable (pushDownDefault {
         "<leader>a" = "Harpoon Mark";
-      };
+      });
     };
   };
 }

@@ -29,9 +29,9 @@ in {
           cmd = ["Neorg"];
         };
 
-        binds.whichKey.register = pushDownDefault {
+        binds.whichKey.register = mkIf config.vim.vendoredKeymaps.enable (pushDownDefault {
           "<leader>o" = "+Notes";
-        };
+        });
       };
     }
 
